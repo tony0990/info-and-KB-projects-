@@ -1,0 +1,15 @@
+# Q4 (join): every alert with the reading that triggered it, the sensor that produced
+# the reading and the room the sensor is in. Uses only asserted triples.
+# Expected: Alert1 (high, Kitchen) and Alert2 (medium, LivingRoom)
+PREFIX sh:   <http://www.semanticweb.org/team/ontologies/smarthome#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?alert ?severity ?reading ?value ?sensor ?room WHERE {
+  ?reading sh:triggers ?alert ;
+           sh:producedBy ?sensor .
+  ?alert   sh:severity ?severity .
+  ?sensor  sh:installedIn ?room .
+  OPTIONAL { ?reading sh:readingValue ?value }
+}
+ORDER BY ?alert

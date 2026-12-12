@@ -1,0 +1,14 @@
+# Q5 (needs reasoning): devices located in Home1.
+# Nobody asserted "device locatedIn Home1"; it follows from installedIn (sub-property of
+# locatedIn) + the room's locatedIn Home1 + locatedIn being Transitive.
+# Without the reasoner: 0 rows. With --reason (HermiT): all 4 devices.
+PREFIX sh:   <http://www.semanticweb.org/team/ontologies/smarthome#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?device ?type WHERE {
+  ?device sh:locatedIn sh:Home1 ;
+          rdf:type ?type .
+  ?type rdfs:subClassOf* sh:Device .
+}
+ORDER BY ?device

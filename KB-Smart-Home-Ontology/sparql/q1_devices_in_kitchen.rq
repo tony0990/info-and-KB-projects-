@@ -1,0 +1,12 @@
+# Q1: devices installed in the kitchen  (Project 13: "List the devices in a specific room.")
+# Expected: KitchenLight (the kitchen motion sensor is a Sensor, not a Device, so it is left out)
+PREFIX sh:   <http://www.semanticweb.org/team/ontologies/smarthome#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?device ?type ?name WHERE {
+  ?device sh:installedIn sh:Kitchen ;
+          rdf:type ?type .
+  ?type rdfs:subClassOf* sh:Device .
+  OPTIONAL { ?device sh:deviceName ?name }
+}

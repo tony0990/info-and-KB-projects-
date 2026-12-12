@@ -1,0 +1,11 @@
+# Q3 (aggregate): number of equipment items per room (COUNT + GROUP BY)
+# Expected: one row per room - Kitchen 2, Hallway 2, LivingRoom 2, Bedroom 1
+PREFIX sh:   <http://www.semanticweb.org/team/ontologies/smarthome#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?room (COUNT(?item) AS ?items) WHERE {
+  ?item sh:installedIn ?room .
+}
+GROUP BY ?room
+ORDER BY DESC(?items) ?room

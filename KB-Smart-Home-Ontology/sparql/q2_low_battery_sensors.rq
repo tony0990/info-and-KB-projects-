@@ -1,0 +1,12 @@
+# Q2 (FILTER): sensors whose battery level is low  (Project 13: "List the sensors whose battery level is low.")
+# Expected: HallwayMotionSensor (8), KitchenMotionSensor (15)
+PREFIX sh:   <http://www.semanticweb.org/team/ontologies/smarthome#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?sensor ?level ?room WHERE {
+  ?sensor sh:batteryLevel ?level ;
+          sh:installedIn ?room .
+  FILTER (?level < 20)
+}
+ORDER BY ?level

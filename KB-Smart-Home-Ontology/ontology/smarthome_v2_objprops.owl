@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:nodeID="N0f1894768df84941bb38699a32102aa4">
+    <rdf:first rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Reading"/>
+    <rdf:rest rdf:nodeID="N973a4affa8c74f41a1807bc44e65dcb0"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1afbbca3936f43bba1847e470f4200a9">
+    <rdf:first rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Thermostat"/>
+    <rdf:rest rdf:nodeID="Nbf5ff7c80d0f4418a853c6481e394756"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#hasOwner">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">hasOwner</rdfs:label>
+    <rdfs:comment xml:lang="en">The owner of a home.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Home"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Person"/>
+    <owl:inverseOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#owns"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#producedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">producedBy</rdfs:label>
+    <rdfs:comment xml:lang="en">Inverse of produces.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Reading"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Sensor"/>
+    <owl:inverseOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#produces"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#Schedule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Schedule</rdfs:label>
+    <rdfs:comment xml:lang="en">A time window that devices can follow.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#monitors">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">monitors</rdfs:label>
+    <rdfs:comment xml:lang="en">A sensor watches a device.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Sensor"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Device"/>
+    <owl:inverseOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#monitoredBy"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#Device">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Device</rdfs:label>
+    <rdfs:comment xml:lang="en">Equipment that acts: lights, thermostats, cameras.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Equipment"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Sensor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#Light">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Light</rdfs:label>
+    <rdfs:comment xml:lang="en">A controllable light.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Device"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#locatedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:label xml:lang="en">locatedIn</rdfs:label>
+    <rdfs:comment xml:lang="en">Where something is. Transitive: a device in a room that is in a home is in the home.</rdfs:comment>
+    <rdfs:domain rdf:nodeID="N3cc6a6f9454d4ab2894f6ac45c327957"/>
+    <rdfs:range rdf:nodeID="N9964db5972284e8e8c7ad584ea4f3635"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#Home">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Home</rdfs:label>
+    <rdfs:comment xml:lang="en">A smart home: the building that contains the rooms.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#triggers">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">triggers</rdfs:label>
+    <rdfs:comment xml:lang="en">A reading triggers an alert.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Reading"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Alert"/>
+    <owl:inverseOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#triggeredBy"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#TemperatureSensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">TemperatureSensor</rdfs:label>
+    <rdfs:comment xml:lang="en">A sensor that measures temperature.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Sensor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#owns">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">owns</rdfs:label>
+    <rdfs:comment xml:lang="en">Inverse of hasOwner.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Person"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Home"/>
+    <owl:inverseOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#hasOwner"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#installedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">installedIn</rdfs:label>
+    <rdfs:comment xml:lang="en">The one room a piece of equipment is installed in. Functional; sub-property of locatedIn.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Equipment"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Room"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#locatedIn"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#LowBatterySensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">LowBatterySensor</rdfs:label>
+    <rdfs:comment xml:lang="en">Defined class: a sensor whose battery level is below 20. Members are inferred by the reasoner.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Sensor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#Reading">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Reading</rdfs:label>
+    <rdfs:comment xml:lang="en">A value produced by a sensor at a point in time.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbf5ff7c80d0f4418a853c6481e394756">
+    <rdf:first rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Camera"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#Camera">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Camera</rdfs:label>
+    <rdfs:comment xml:lang="en">A security camera.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Device"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3cc6a6f9454d4ab2894f6ac45c327957">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="N50e70d9d06b743f491da839229f119ec"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#TemperatureReading">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">TemperatureReading</rdfs:label>
+    <rdfs:comment xml:lang="en">A reading from a temperature sensor.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Reading"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#followsSchedule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">followsSchedule</rdfs:label>
+    <rdfs:comment xml:lang="en">A device follows a schedule.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Device"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Schedule"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#produces">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">produces</rdfs:label>
+    <rdfs:comment xml:lang="en">A sensor produces a reading.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Sensor"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Reading"/>
+    <owl:inverseOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#producedBy"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#MotionReading">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">MotionReading</rdfs:label>
+    <rdfs:comment xml:lang="en">A reading from a motion sensor.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Reading"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#TemperatureReading"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8452816aae3d4a37a9682923cdef6991">
+    <rdf:first rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Person"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#MotionSensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">MotionSensor</rdfs:label>
+    <rdfs:comment xml:lang="en">A sensor that detects motion.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Sensor"/>
+    <owl:disjointWith rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#TemperatureSensor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:comment xml:lang="en">Smart Home / IoT ontology (KBM Final Project, Project 13): rooms, devices, sensors, readings, alerts and schedules.</rdfs:comment>
+    <owl:versionInfo>v2</owl:versionInfo>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N64fdb69ea0e74f8190815df2c240a87c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="N622a13ed2bba4886bee3bc8c9b241056"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nabc6655fcded400d91c41efc1b9f8238">
+    <rdf:first rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Room"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#triggeredBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">triggeredBy</rdfs:label>
+    <rdfs:comment xml:lang="en">Inverse of triggers.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Alert"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Reading"/>
+    <owl:inverseOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#triggers"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N622a13ed2bba4886bee3bc8c9b241056">
+    <rdf:first rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Home"/>
+    <rdf:rest rdf:nodeID="N52f23144279e440daf20375693ad4a71"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N50e70d9d06b743f491da839229f119ec">
+    <rdf:first rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Equipment"/>
+    <rdf:rest rdf:nodeID="Nabc6655fcded400d91c41efc1b9f8238"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#adjacentTo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:label xml:lang="en">adjacentTo</rdfs:label>
+    <rdfs:comment xml:lang="en">Two rooms next to each other. Symmetric.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Room"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Room"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#Equipment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Equipment</rdfs:label>
+    <rdfs:comment xml:lang="en">Anything installed in a room: devices and sensors.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#monitoredBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">monitoredBy</rdfs:label>
+    <rdfs:comment xml:lang="en">Inverse of monitors.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Device"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Sensor"/>
+    <owl:inverseOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#monitors"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8719ec4fc56d40feb59557ba1202a8e4">
+    <rdf:first rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Home"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#Thermostat">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Thermostat</rdfs:label>
+    <rdfs:comment xml:lang="en">A device that controls the room temperature.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Device"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd64ea61e0e8c42f48c9de59914d0bfbe">
+    <rdf:first rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Equipment"/>
+    <rdf:rest rdf:nodeID="N0f1894768df84941bb38699a32102aa4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#Alert">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Alert</rdfs:label>
+    <rdfs:comment xml:lang="en">A warning triggered by a reading.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N328b75750e644b4fb750f4a2ce90688f">
+    <rdf:first rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Light"/>
+    <rdf:rest rdf:nodeID="N1afbbca3936f43bba1847e470f4200a9"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8d635a60e8be45ae9d3a7d3cc413200b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="N328b75750e644b4fb750f4a2ce90688f"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#Sensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Sensor</rdfs:label>
+    <rdfs:comment xml:lang="en">Equipment that measures something and monitors devices.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Equipment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#Person">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Person</rdfs:label>
+    <rdfs:comment xml:lang="en">A person, e.g. the owner of the home.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N973a4affa8c74f41a1807bc44e65dcb0">
+    <rdf:first rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Alert"/>
+    <rdf:rest rdf:nodeID="N30f78680ef6448b3a4f5c03b1fb8753a"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8c817d101d434b1994630e0dd46b590e">
+    <rdf:first rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Room"/>
+    <rdf:rest rdf:nodeID="N8719ec4fc56d40feb59557ba1202a8e4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9964db5972284e8e8c7ad584ea4f3635">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="N8c817d101d434b1994630e0dd46b590e"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/smarthome#Room">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Room</rdfs:label>
+    <rdfs:comment xml:lang="en">A room of the home, e.g. kitchen or bedroom.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N30f78680ef6448b3a4f5c03b1fb8753a">
+    <rdf:first rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Schedule"/>
+    <rdf:rest rdf:nodeID="N8452816aae3d4a37a9682923cdef6991"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N52f23144279e440daf20375693ad4a71">
+    <rdf:first rdf:resource="http://www.semanticweb.org/team/ontologies/smarthome#Room"/>
+    <rdf:rest rdf:nodeID="Nd64ea61e0e8c42f48c9de59914d0bfbe"/>
+  </rdf:Description>
+</rdf:RDF>
