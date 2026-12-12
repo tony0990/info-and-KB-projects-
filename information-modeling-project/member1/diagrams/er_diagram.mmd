@@ -1,0 +1,114 @@
+%% Museum Provenance - conceptual E-R diagram (Mermaid, Crow's Foot style).
+%% Paste into https://mermaid.live . Subtypes are shown as 'is a' links (Mermaid has no ISA symbol).
+erDiagram
+    SOURCE ||--o{ CLAIM : "(1) makes"
+    CLAIM }o--|| OBJECT : "(2) is about"
+    CLAIM }o--o| PARTY : "(3) names as owner"
+    CLAIM }o--o| EVENT : "(4) dates"
+    CLAIM }o--o{ OWNERSHIP_PERIOD : "(5) is evidence for [stance]"
+    OBJECT ||--o{ OWNERSHIP_PERIOD : "(6) has"
+    PARTY ||--o{ OWNERSHIP_PERIOD : "(7) owns in"
+    OBJECT }o--o| OBJECT : "(8) is part of"
+    INSTITUTION |o--o{ OBJECT : "(9) holds"
+    OBJECT }o--o| LOCATION : "(10) is kept at"
+    LOCATION }o--o| LOCATION : "(11) lies within"
+    OBJECT ||--o{ EVENT : "(12) undergoes"
+    EVENT |o--o| OWNERSHIP_PERIOD : "(13) starts"
+    EVENT |o--o| OWNERSHIP_PERIOD : "(14) ends"
+    ACQUISITION }o--|| PARTY : "(15a) transfers to"
+    ACQUISITION }o--o| PARTY : "(15b) transfers from"
+    LOAN }o--|| PARTY : "(16a) is lent by"
+    LOAN }o--|| INSTITUTION : "(16b) is borrowed by"
+    LOAN }o--o{ EXHIBITION : "(17) is shown at"
+    CONSERVATOR }o--o{ RESTORATION : "(18) carries out [role]"
+    EXHIBITION }o--|| LOCATION : "(19) is held at"
+    EVENT }o--o| LOCATION : "(20) takes place at"
+    INSTITUTION }o--o| LOCATION : "(21) is based at"
+    INSTITUTION |o--o{ EXHIBITION : "(22) organises"
+    EVENT ||--o| RESTORATION : "is a (disjoint)"
+    EVENT ||--o| LOAN : "is a (disjoint)"
+    EVENT ||--o| ACQUISITION : "is a (disjoint)"
+    PARTY ||--o| INSTITUTION : "is a (overlapping)"
+    PARTY ||--o| PERSON : "is a (overlapping)"
+    PARTY ||--o| CONSERVATOR : "is a (overlapping)"
+    SOURCE {
+        int source_id PK
+        string title
+        string source_type
+        string author
+        int pub_year
+        string reference
+        string reliability
+    }
+    CLAIM {
+        int claim_id PK
+        string claim_type "OWNERSHIP / EVENT"
+        int start_from "earliest possible year"
+        int start_to "latest possible year"
+        int end_from "earliest possible year"
+        int end_to "latest possible year"
+        string confidence
+        string wording
+        string page_ref
+    }
+    OWNERSHIP_PERIOD {
+        int period_id PK
+        int start_from "earliest possible year"
+        int start_to "latest possible year"
+        int end_from "earliest possible year"
+        int end_to "latest possible year"
+        string is_ongoing
+        string certainty
+    }
+    LOCATION {
+        int location_id PK
+        string name
+        string location_type
+    }
+    OBJECT {
+        int object_id PK
+        string accession_no "optional, unique"
+        string title
+        string object_type
+    }
+    EVENT {
+        int event_id PK
+        string event_type
+        int year_from "earliest possible year"
+        int year_to "latest possible year"
+        string notes
+    }
+    RESTORATION {
+        string treatment
+        string condition_before
+        string condition_after
+    }
+    LOAN {
+        int insurance_value
+    }
+    ACQUISITION {
+        string method
+        int price_amount
+        string currency
+    }
+    PARTY {
+        int party_id PK
+        string name
+        string party_type "PERSON/INSTITUTION/FAMILY"
+    }
+    INSTITUTION {
+        string institution_type
+    }
+    PERSON {
+        int birth_year
+        int death_year
+    }
+    CONSERVATOR {
+        string specialty
+    }
+    EXHIBITION {
+        int exhibition_id PK
+        string title
+        date start_date
+        date end_date
+    }

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Museum Provenance — Member 1 slides (Parts 1, 2, 8)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --navy: #1f3a5f; --navy-2: #2c4f7c; --teal: #0f766e; --teal-soft: #e6f4f1;
+    --ink: #1e293b; --muted: #64748b; --line: #cbd5e1; --paper: #ffffff; --wash: #f5f7fa; --amber: #b45309;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; background: var(--paper);
+           page-break-after: always; break-after: page; padding: 54px 64px 46px; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .kicker { font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+  h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 46px; line-height: 1.08; margin: 8px 0 0; color: var(--navy); letter-spacing: -.01em; }
+  h1.small { font-size: 32px; }
+  .foot { position: absolute; left: 64px; right: 64px; bottom: 22px; display: flex; justify-content: space-between;
+          font-size: 13px; color: var(--muted); border-top: 1px solid #e2e8f0; padding-top: 9px; }
+  .foot b { color: var(--navy); font-weight: 600; }
+
+  /* slide 1 */
+  .s1 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; margin-top: 22px; }
+  .story { list-style: none; margin: 0; padding: 0; }
+  .story li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 9px 0;
+              border-bottom: 1px solid #e8edf3; font-size: 21px; }
+  .story li q { font-family: "Source Serif 4", Georgia, serif; font-style: italic; color: var(--ink); quotes: "“" "”"; }
+  .story li span { flex: none; font-size: 14px; font-weight: 700; color: var(--teal); background: var(--teal-soft);
+                   border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+  .lead { font-size: 19px; color: var(--muted); margin: 16px 0 6px; line-height: 1.4; }
+  .idea { background: var(--wash); border-radius: 14px; padding: 20px 26px 18px; }
+  .idea h3 { margin: 0 0 12px; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); }
+  .flow { display: grid; grid-template-columns: 1fr; gap: 0; }
+  .ent { border: 2px solid var(--navy); border-radius: 10px; background: #fff; padding: 12px 16px; }
+  .ent b { display: block; font-size: 19px; color: var(--navy); letter-spacing: .02em; }
+  .ent small { font-size: 15.5px; color: var(--muted); }
+  .ent.key { border-color: var(--teal); background: #fff; box-shadow: inset 6px 0 0 var(--teal); }
+  .ent.key b { color: var(--teal); }
+  .arrow { font-size: 14.5px; color: var(--muted); padding: 5px 0 5px 22px; position: relative; font-weight: 600; }
+  .arrow::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; border-left: 2px solid var(--line); }
+  .punch { margin-top: 14px; font-family: "Source Serif 4", Georgia, serif; font-size: 19.5px; line-height: 1.3; color: var(--navy); }
+
+  /* slide 2 */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 30px; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 20px; display: flex; flex-direction: column; min-height: 430px; }
+  .card .n { font-size: 14px; font-weight: 700; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+  .card .q { font-family: "Source Serif 4", Georgia, serif; font-size: 24px; line-height: 1.22; color: var(--navy); margin: 10px 0 16px; min-height: 120px; }
+  .card .lbl { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin-top: 6px; }
+  .card p { font-size: 17.5px; line-height: 1.38; margin: 6px 0 14px; }
+  .card .model { margin-top: auto; background: var(--wash); border-radius: 10px; padding: 12px 14px; font-size: 16px; line-height: 1.35; }
+  .card .model code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 15px; color: var(--navy); font-weight: 600; }
+
+  /* slide 3 */
+  .s3 { position: absolute; inset: 0; padding: 26px 34px 40px; }
+  .s3 .top { display: flex; align-items: baseline; justify-content: space-between; }
+  .s3 h1 { font-size: 28px; margin: 4px 0 0; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .chips span { font-size: 13px; font-weight: 600; color: var(--navy); background: var(--wash); border: 1px solid #e2e8f0; border-radius: 999px; padding: 4px 11px; }
+  .s3 img { display: block; margin: 10px auto 0; max-height: 566px; max-width: 1212px; width: auto; height: auto; }
+
+  /* slide 4 */
+  .dec { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 30px; }
+  .d { border-radius: 14px; border: 1px solid var(--line); overflow: hidden; }
+  .d header { background: var(--navy); color: #fff; padding: 16px 22px; }
+  .d header .n { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; font-weight: 700; }
+  .d header h2 { margin: 4px 0 0; font-family: "Source Serif 4", Georgia, serif; font-size: 26px; font-weight: 700; }
+  .d .body { padding: 18px 22px 20px; }
+  .row { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid #edf1f5; font-size: 17.5px; line-height: 1.38; }
+  .row:last-child { border-bottom: 0; }
+  .row .k { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); padding-top: 3px; }
+  .row .k.no { color: #b91c1c; }
+  .ex { margin-top: 8px; background: var(--wash); border-radius: 10px; padding: 12px 14px; font-size: 16px; }
+  .ex code { font-family: Consolas, monospace; font-size: 15px; color: var(--navy); font-weight: 600; }
+
+  /* slide 5 backup */
+  table { border-collapse: collapse; width: 100%; margin-top: 24px; font-size: 16.5px; }
+  th { text-align: left; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--navy); padding: 10px 12px; }
+  td { padding: 9px 12px; border-bottom: 1px solid #e8edf3; vertical-align: top; line-height: 1.3; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  td q { font-family: "Source Serif 4", Georgia, serif; font-style: italic; }
+  td.qid { font-weight: 700; color: var(--teal); white-space: nowrap; }
+  .backup { position: absolute; top: 30px; right: 64px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); border: 1.5px solid var(--amber); border-radius: 6px; padding: 3px 9px; }
+</style>
+</head>
+<body>
+
+<!-- ============ SLIDE 1 : Part 1 — problem + key idea ============ -->
+<section class="slide">
+  <div class="kicker">Part 1 · The problem in our words</div>
+  <h1>Whose was it? A museum must answer ownership<br>questions it can't be sure about.</h1>
+  <div class="s1">
+    <div>
+      <p class="lead">80,000 objects. For each one the ownership history is incomplete — and every line of the story hides a modelling problem:</p>
+      <ul class="story">
+        <li><q>owned by a family until about 1920</q><span>approximate date</span></li>
+        <li><q>sold in 1935 or 1937</q><span>sources disagree</span></li>
+        <li><q>confiscated</q><span>a transfer, not a sale</span></li>
+        <li><q>restored three times</q><span>repeated events</span></li>
+        <li><q>loaned to six exhibitions</q><span>owner unchanged</span></li>
+        <li><q>fragments in other museums</q><span>one object, many holders</span></li>
+      </ul>
+    </div>
+    <div class="idea">
+      <h3>Our key idea</h3>
+      <div class="flow">
+        <div class="ent"><b>SOURCE</b><small>an archive record, catalogue, letter…</small></div>
+        <div class="arrow">makes</div>
+        <div class="ent key"><b>CLAIM</b><small>what one source says · confidence · original wording</small></div>
+        <div class="arrow">is evidence for — supports or contradicts</div>
+        <div class="ent"><b>OWNERSHIP PERIOD</b><small>what the museum concludes · year ranges</small></div>
+      </div>
+      <div class="punch">We store disagreement instead of hiding it — so the museum never claims to know more than it does.</div>
+    </div>
+  </div>
+  <div class="foot"><span><b>Museum Provenance</b> · Idea 4 · Information Modeling</span><span>Member 1 · Part 1 of 8</span></div>
+</section>
+
+<!-- ============ SLIDE 2 : Part 1 — client questions ============ -->
+<section class="slide">
+  <div class="kicker">Part 1 · Client interview</div>
+  <h1 class="small">We asked the client before modelling — three answers that shaped the model</h1>
+  <div class="cards">
+    <div class="card">
+      <div class="n">Question 2 of 16</div>
+      <div class="q">How precise are the dates — days, months or years?</div>
+      <div class="lbl">Our assumption</div>
+      <p>Mostly years, and often only a range: “about 1920”, “1935 or 1937”.</p>
+      <div class="model"><b>In the model:</b> every start and end is a range of years —<br><code>start_from – start_to</code>, <code>end_from – end_to</code>.</div>
+    </div>
+    <div class="card">
+      <div class="n">Question 7 of 16</div>
+      <div class="q">When sources disagree, does the museum keep one official version?</div>
+      <div class="lbl">Our assumption</div>
+      <p>Yes, a current best reconstruction — but every claim stays stored with its source.</p>
+      <div class="model"><b>In the model:</b> <code>CLAIM</code> and <code>OWNERSHIP_PERIOD</code> are separate entities, linked as evidence.</div>
+    </div>
+    <div class="card">
+      <div class="n">Question 9 of 16</div>
+      <div class="q">Can one loan travel to several exhibitions?</div>
+      <div class="lbl">Our assumption</div>
+      <p>Yes — a touring show. One loan agreement, several venues.</p>
+      <div class="model"><b>In the model:</b> <code>LOAN</code> — <code>EXHIBITION</code> is many-to-many (a link table in the logical model).</div>
+    </div>
+  </div>
+  <div class="foot"><span>All 16 questions and assumptions: <b>solution document, section 2</b></span><span>Member 1 · Part 1 of 8</span></div>
+</section>
+
+<!-- ============ SLIDE 3 : Part 2 — whole ERD ============ -->
+<section class="slide">
+  <div class="s3">
+    <div class="top">
+      <div>
+        <div class="kicker">Part 2 · The whole model</div>
+        <h1>Conceptual E-R diagram</h1>
+      </div>
+      <div class="chips"><span>14 entity classes</span><span>22 relationships</span><span>2 subtype groups</span><span>2 recursive</span><span>no foreign keys</span></div>
+    </div>
+    <img src="../diagrams/er_diagram_crowsfoot_tight.png" alt="Conceptual E-R diagram">
+  </div>
+  <div class="foot" style="bottom:12px"><span>Crow's Foot notation · Chen version and editable <b>er_diagram.drawio</b> in the hand-in</span><span>Member 1 · Part 2 of 8</span></div>
+</section>
+
+<!-- ============ SLIDE 4 : Part 8 — two design decisions ============ -->
+<section class="slide">
+  <div class="kicker">Part 8 · Design decisions</div>
+  <h1 class="small">Two decisions — and the alternatives we rejected</h1>
+  <div class="dec">
+    <div class="d">
+      <header><div class="n">Decision 1</div><h2>Claims are stored apart from ownership periods</h2></header>
+      <div class="body">
+        <div class="row"><div class="k no">Rejected</div><div>One <i>owner</i> column per period (or on the object).</div></div>
+        <div class="row"><div class="k">Why</div><div>One column forces the museum to pick one version and delete the rest — “pretending to know more than it does”. Contradictions could not be stored or queried.</div></div>
+        <div class="ex">Proof: <code>Q3</code> finds 5 pairs of contradicting claims — impossible with one owner column.</div>
+      </div>
+    </div>
+    <div class="d">
+      <header><div class="n">Decision 2</div><h2>Every date is a range of years</h2></header>
+      <div class="body">
+        <div class="row"><div class="k no">Rejected</div><div>One exact <code>DATE</code> column per start and end.</div></div>
+        <div class="row"><div class="k">Why</div><div>“About 1920” and “1935 or 1937” cannot become one date without inventing precision. Ranges let a query separate what is certain from what is only possible.</div></div>
+        <div class="ex">Proof: <code>Q1</code> reports only gaps we are sure of (it uses the latest possible end).</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>All 8 decisions + 3 smaller ones: <b>solution document, design decisions</b></span><span>Member 1 · Part 8 of 8 (with Member 6)</span></div>
+</section>
+
+<!-- ============ SLIDE 5 : backup for questions ============ -->
+<section class="slide">
+  <div class="backup">Backup · for questions</div>
+  <div class="kicker">Difficult cases</div>
+  <h1 class="small">Every hard line of the story has a place in the model</h1>
+  <table>
+    <thead><tr><th style="width:30%">In the story</th><th style="width:44%">How the model handles it</th><th>Proved by</th></tr></thead>
+    <tbody>
+      <tr><td><q>until about 1920</q></td><td>End stored as a year range: <b>end_from 1915 – end_to 1925</b></td><td class="qid">Q1</td></tr>
+      <tr><td><q>owned by a family</q></td><td><b>PARTY</b> with party_type = FAMILY (not a person, not an institution)</td><td class="qid">Q4</td></tr>
+      <tr><td><q>sold in 1935 or 1937</q></td><td>Each source makes its own <b>CLAIM</b>; both are kept</td><td class="qid">Q10, Q3</td></tr>
+      <tr><td><q>confiscated</q></td><td><b>ACQUISITION</b> with method = CONFISCATION</td><td class="qid">Q6</td></tr>
+      <tr><td><q>restored three times</q></td><td><b>RESTORATION</b> events; M:N with <b>CONSERVATOR</b></td><td class="qid">Q8</td></tr>
+      <tr><td><q>loaned to six exhibitions</q></td><td><b>LOAN</b> never changes owner; LOAN — EXHIBITION is M:N</td><td class="qid">Q7</td></tr>
+      <tr><td><q>fragments in other museums</q></td><td><b>OBJECT is part of OBJECT</b> (any depth), each part has its own holder</td><td class="qid">Q2</td></tr>
+      <tr><td><q>sources that disagree</q></td><td>Contradictions are stored, then found — not prevented</td><td class="qid">Q3, Q9</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>Full table (18 cases): <b>solution document, difficult cases</b></span><span>Member 1 · backup</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Member 1 Guide — Museum Provenance</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4; margin: 17mm 16mm 17mm 16mm;
+    @bottom-left { content: "Museum Provenance · Member 1 guide"; font: 8pt "Source Sans 3", sans-serif; color: #94a3b8; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "Source Sans 3", sans-serif; color: #94a3b8; }
+  }
+  @page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+  @page wide { size: A4 landscape; margin: 11mm 12mm 12mm 12mm; }
+  :root { --navy:#1f3a5f; --teal:#0f766e; --teal-soft:#e6f4f1; --ink:#1e293b; --muted:#5b6b80; --line:#d5dde7; --wash:#f4f6f9; --amber:#b45309; --amber-soft:#fdf6ec; --red:#b91c1c; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); }
+  h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; color: var(--navy); line-height: 1.15; }
+  h1 { font-size: 22pt; margin: 0 0 4pt; letter-spacing: -.01em; }
+  h2 { font-size: 14pt; margin: 18pt 0 6pt; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 13pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  .chapter { break-before: page; }
+  .eyebrow { font-size: 8.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin-bottom: 3pt; }
+  .intro { color: var(--muted); font-size: 10.5pt; margin-bottom: 10pt; max-width: 165mm; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.8pt; }
+  b, strong { font-weight: 700; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 8.8pt; line-height: 1.35; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th { background: var(--navy); color: #fff; text-align: left; font-weight: 700; font-size: 7.6pt; letter-spacing: .06em; text-transform: uppercase; padding: 5pt 6pt; vertical-align: bottom; }
+  td { padding: 4.5pt 6pt; border-bottom: 1px solid #e3e8ef; vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+  td.n { font-weight: 700; color: var(--navy); white-space: nowrap; width: 1%; }
+  td.q { color: var(--teal); font-weight: 700; white-space: nowrap; }
+  td.ent { font-weight: 700; color: var(--navy); white-space: nowrap; }
+  tr.pick td { background: var(--teal-soft) !important; }
+  .star { color: var(--teal); font-weight: 800; }
+  .box { width: 9pt; height: 9pt; border: 1.2pt solid var(--navy); border-radius: 2pt; display: inline-block; vertical-align: -1pt; }
+
+  .callout { border-left: 3pt solid var(--teal); background: var(--teal-soft); padding: 7pt 10pt; margin: 8pt 0 10pt; break-inside: avoid; }
+  .callout.amber { border-color: var(--amber); background: var(--amber-soft); }
+  .callout.navy { border-color: var(--navy); background: var(--wash); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout .t { font-weight: 700; color: var(--navy); margin-bottom: 2pt; }
+  .callout.amber .t { color: var(--amber); }
+  .ar { font-family: "Noto Naskh Arabic", "Segoe UI", serif; direction: rtl; text-align: right; font-size: 11pt; line-height: 1.7; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .card { border: 1px solid var(--line); border-radius: 5pt; padding: 8pt 10pt; break-inside: avoid; }
+  .card h3 { margin-top: 0; }
+  ul.tight, ol.tight { margin: 2pt 0 8pt; padding-left: 14pt; }
+  ul.tight li, ol.tight li { margin-bottom: 2.5pt; }
+  .pdoc p { font-family: "Source Serif 4", Georgia, serif; font-size: 10.5pt; line-height: 1.55; }
+
+  /* cover */
+  .cover { page: cover; height: 297mm; position: relative; background: var(--navy); color: #fff; padding: 30mm 22mm 20mm; overflow: hidden; }
+  .cover .tag { font-size: 9pt; letter-spacing: .2em; text-transform: uppercase; color: #9fd6cc; font-weight: 700; }
+  .cover h1 { color: #fff; font-size: 38pt; margin: 8mm 0 4mm; line-height: 1.04; }
+  .cover .sub { font-size: 14pt; color: #cbd8e6; max-width: 150mm; line-height: 1.4; }
+  .cover .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; margin-top: 18mm; }
+  .cover .stat { border-top: 1.5pt solid #9fd6cc; padding-top: 3mm; }
+  .cover .stat b { display: block; font-family: "Source Serif 4", serif; font-size: 22pt; color: #fff; }
+  .cover .stat span { font-size: 9pt; color: #cbd8e6; }
+  .cover .keyline { position: absolute; left: 22mm; right: 22mm; bottom: 26mm; border-top: 1px solid rgba(255,255,255,.25); padding-top: 7mm; }
+  .cover .keyline .en { font-family: "Source Serif 4", serif; font-size: 15pt; line-height: 1.35; color: #fff; }
+  .cover .keyline .ar { color: #cbd8e6; margin-top: 4mm; font-size: 12.5pt; }
+  .cover .meta { position: absolute; left: 22mm; bottom: 12mm; font-size: 8.5pt; color: #8fa3bb; }
+
+  /* contents */
+  .toc { columns: 2; column-gap: 12mm; margin-top: 6pt; }
+  .toc div { break-inside: avoid; padding: 4pt 0; border-bottom: 1px dotted #cbd5e1; display: flex; justify-content: space-between; gap: 8pt; }
+  .toc span { color: var(--muted); font-size: 8.8pt; }
+
+  /* script */
+  .slide-row { display: grid; grid-template-columns: 66mm 1fr; gap: 7mm; margin: 8pt 0 12pt; }
+  .slide-row > div:first-child { break-inside: avoid; }
+  .slide-row img { width: 66mm; border: 1px solid var(--line); border-radius: 3pt; display: block; }
+  .slide-row .meta { font-size: 8.5pt; color: var(--muted); margin-top: 4pt; }
+  .say { font-family: "Source Serif 4", Georgia, serif; font-size: 10.4pt; line-height: 1.55; color: #0f2236; }
+  .say p { margin: 0 0 6pt; }
+  .do { font-family: "Source Sans 3", sans-serif; font-style: normal; font-size: 8.4pt; font-weight: 700; color: var(--teal); background: var(--teal-soft); border-radius: 3pt; padding: 0 4pt; letter-spacing: .02em; }
+  .opt { color: #64748b; }
+  .timebar { display: flex; height: 18pt; border-radius: 3pt; overflow: hidden; margin: 6pt 0 4pt; font-size: 7.8pt; font-weight: 700; }
+  .timebar div { display: flex; align-items: center; justify-content: center; color: #fff; border-right: 1px solid #fff; }
+  .timebar .me { background: var(--teal); }
+  .timebar .them { background: #c7d2de; color: #33475e; }
+
+  .wide { page: wide; break-before: page; }
+  .wide img { display: block; max-width: 100%; max-height: 160mm; margin: 2mm auto 0; }
+  .wide .cap { font-size: 8.5pt; color: var(--muted); text-align: center; margin-top: 2mm; }
+  .compact { font-size: 9.3pt; line-height: 1.38; }
+  .compact h2 { margin-top: 12pt; } .compact h3 { margin-top: 9pt; }
+  .compact .callout { padding: 5pt 9pt; margin: 6pt 0 7pt; }
+  .qa dt { font-weight: 700; color: var(--navy); margin-top: 7pt; break-after: avoid; }
+  .qa dd { margin: 2pt 0 0 0; padding-left: 10pt; border-left: 2pt solid #e2e8f0; break-before: avoid; }
+  .qa dd .where { color: var(--muted); font-size: 8.5pt; }
+</style>
+</head>
+<body>
+
+<!-- ================================================================ COVER -->
+<section class="cover">
+  <div class="tag">Information Modeling · Idea 4 · Museum Provenance</div>
+  <h1>Member 1<br>Team lead · Story ·<br>E-R diagram</h1>
+  <div class="sub">Everything Member 1 does, hands in, presents and says, from the first meeting to the last question in the discussion.</div>
+  <div class="stats">
+    <div class="stat"><b>9</b><span>tasks, M1-01 to M1-09</span></div>
+    <div class="stat"><b>3</b><span>presentation parts: 1, 2 and 8</span></div>
+    <div class="stat"><b>≈ 4¾</b><span>minutes of the 15-minute talk</span></div>
+    <div class="stat"><b>5 + 2 + 2</b><span>marks this role touches most: discussion, report, completeness</span></div>
+  </div>
+  <div class="keyline">
+    <div class="en">“We separate what the sources say (claims) from what the museum concludes (ownership periods), so we can store uncertain, contradicting information without lying.”</div>
+    <div class="ar">«إحنا فصلنا بين اللي المصادر بتقوله (claims) واللي المتحف استنتجه (ownership periods)، عشان كده نقدر نخزن معلومات متناقضة ومش أكيدة من غير ما نكذب.»</div>
+  </div>
+  <div class="meta">Sources: the project brief (as quoted in the team plan), “Modeling Project Tasks — Museum Provenance” and “Museum Provenance — شرح المشروع وخطة التيم”. Prepared with AI help; see the citation note in section 2.10.</div>
+</section>
+
+<!-- ================================================================ CONTENTS -->
+<section>
+  <div class="eyebrow">Contents</div>
+  <h1>What is in this guide</h1>
+  <p class="intro">Read section 1 first; it tells you what to do and when. Section 2 is the text that goes into the solution document, ready to paste. Sections 4 and 5 are what you say in the room.</p>
+  <div class="toc">
+    <div><b>1 · Your job at a glance</b><span>tasks, files, schedule</span></div>
+    <div><b>2 · Solution document (your sections)</b><span>M1-01, 02, 03, 05, 06, 07</span></div>
+    <div><b>3 · The E-R diagram</b><span>M1-04 · how to read, edit, export</span></div>
+    <div><b>4 · Your presentation</b><span>M1-09 · slides + word-for-word script</span></div>
+    <div><b>5 · Questions you will be asked</b><span>model answers</span></div>
+    <div><b>6 · Surprise change request</b><span>method + 7 drills</span></div>
+    <div><b>7 · Query review before submission</b><span>M1-08 · expected results</span></div>
+    <div><b>8 · Websites and tools</b><span>to open and run the diagram files</span></div>
+    <div><b>9 · Final checklist</b><span>the day before, and on the day</span></div>
+  </div>
+
+  <h2>1 · Your job at a glance</h2>
+  <p>Member 1 turns the client’s story into one model the whole team agrees on, draws the E-R diagram, assembles the solution document and opens and closes the presentation. You present Parts 1, 2 and 8, you review every query result, and you are the person the instructor is most likely to ask about the model as a whole.</p>
+
+  <h3>1.1 Your nine tasks</h3>
+  <table>
+    <thead><tr><th>ID</th><th style="width:34%">What you do</th><th>Done when…</th><th>Where in this guide</th><th>Day</th><th></th></tr></thead>
+    <tbody>
+      <tr><td class="n">M1-01</td><td>Write the business problem in your own words (half a page).</td><td>Section 1 of the solution document is written in the team’s words, not copied from the brief.</td><td>2.1, 2.2</td><td>1</td><td><span class="box"></span></td></tr>
+      <tr><td class="n">M1-02</td><td>Lead the client interview: ≥ 10 questions, with the assumption for each unanswered one.</td><td>Table of 16 questions + assumptions + effect on the model.</td><td>2.3</td><td>1</td><td><span class="box"></span></td></tr>
+      <tr><td class="n">M1-03</td><td>List the difficult cases hidden in the story and how the model handles each.</td><td>Difficult-cases table (18 rows) agreed by the team.</td><td>2.4</td><td>1</td><td><span class="box"></span></td></tr>
+      <tr><td class="n">M1-04</td><td>Draw the conceptual E-R diagram in draw.io: subtypes, recursive part-of, no foreign keys. Export PNG; keep the .drawio.</td><td><code>er_diagram.drawio</code> + PNG in the hand-in; frozen with the team on Day 3.</td><td>3</td><td>2–3</td><td><span class="box"></span></td></tr>
+      <tr><td class="n">M1-05</td><td>Assemble the solution document: collect definitions and relationship sentences from Members 2, 3, 4; make the wording consistent.</td><td>Every entity has a definition; every relationship has two must/may sentences; names match the diagram.</td><td>2.5, 2.6</td><td>5</td><td><span class="box"></span></td></tr>
+      <tr><td class="n">M1-06</td><td>Write the design decisions with the rejected alternatives.</td><td>Decisions table (8 main + 3 smaller) and the model’s known limits.</td><td>2.7, 2.8</td><td>5</td><td><span class="box"></span></td></tr>
+      <tr><td class="n">M1-07</td><td>Add the citation note; check every member can explain every part.</td><td>Citation section in the document; cross-review ring done.</td><td>2.10</td><td>5–6</td><td><span class="box"></span></td></tr>
+      <tr><td class="n">M1-08</td><td>Check every query result against the sample data by hand.</td><td>Review checklist signed off, including the cases that must NOT appear.</td><td>7</td><td>6</td><td><span class="box"></span></td></tr>
+      <tr><td class="n">M1-09</td><td>Present: the problem, the key idea, 3 client questions, the whole E-R diagram, 2 design decisions.</td><td>Timed rehearsal under 5 minutes for your three parts; you can answer the questions in section 5 alone.</td><td>4, 5</td><td>7</td><td><span class="box"></span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.2 Files in your hand-in folder (<code>member1/</code>)</h3>
+  <table>
+    <thead><tr><th style="width:36%">File</th><th>What it is</th><th style="width:22%">Open it with</th></tr></thead>
+    <tbody>
+      <tr><td><code>diagrams/er_diagram.drawio</code></td><td>The editable E-R diagram, two pages (tabs at the bottom): Crow’s Foot and Chen. Use the page that matches your lectures. Keep it open during the discussion for the surprise change.</td><td>app.diagrams.net</td></tr>
+      <tr><td><code>diagrams/er_diagram_crowsfoot.png</code><br><code>diagrams/er_diagram_chen.png</code></td><td>Exported images for the solution document and slides.</td><td>any image viewer</td></tr>
+      <tr><td><code>diagrams/er_diagram_crowsfoot.drawio</code>, <code>…_chen.drawio</code></td><td>The same two pages as separate single-page files.</td><td>app.diagrams.net</td></tr>
+      <tr><td><code>diagrams/er_diagram.mmd</code></td><td>The same model as Mermaid text: a quick, code-based backup.</td><td>mermaid.live</td></tr>
+      <tr><td><code>diagrams/logical_model.dbml</code></td><td>Bonus for Member 5: the 17-table logical model as code.</td><td>dbdiagram.io</td></tr>
+      <tr><td><code>Member1_Solution_Sections.docx</code></td><td>Your solution-document sections (2.1–2.10 of this guide) as an editable Word file to merge into the team document.</td><td>Word / Google Docs</td></tr>
+      <tr><td><code>Member1_Slides.pdf</code></td><td>Your 4 slides + 1 backup slide (16:9). Give them to Member 6 for the team deck.</td><td>any PDF viewer</td></tr>
+      <tr><td><code>tools/</code></td><td>The scripts that generate the diagrams and these PDFs from one source (<code>content.py</code>). Change the text there and run <code>python tools/build_all.py</code>.</td><td>Python 3</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.3 Your week</h3>
+  <table>
+    <thead><tr><th>Day</th><th>With the team</th><th>Your own work</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td>Lead the 2-hour kick-off (T-01): read the story aloud, go through the 16 questions, agree the assumptions and the entity list, start the problems log.</td><td>M1-01 problem statement · M1-02 questions · M1-03 difficult cases.</td></tr>
+      <tr><td class="n">2</td><td>—</td><td>Start the E-R diagram (M1-04) while Members 2, 3, 4 write their definitions and sentences.</td></tr>
+      <tr><td class="n">3</td><td>Review the diagram together and <b>freeze it</b>. After today, changes go through you.</td><td>Export the PNGs; send them to Member 5 for the logical model.</td></tr>
+      <tr><td class="n">4</td><td>—</td><td>Collect definitions and sentences; check them against the diagram (section 2.6 checklist).</td></tr>
+      <tr><td class="n">5</td><td>First full run: schema → data → queries; log what breaks.</td><td>M1-05, M1-06, M1-07: assemble the document.</td></tr>
+      <tr><td class="n">6</td><td>Cross-review ring (you review Member 2; Member 6 reviews you). Everyone draws the diagram from memory in 5 minutes.</td><td>M1-08 query review (section 7). Check the extras are listed.</td></tr>
+      <tr><td class="n">7</td><td>Timed rehearsal (T-05), then the surprise-change drill (T-04). You read the rules out.</td><td>Submit. Print the diagram on A3.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================================================================ SOLUTION DOCUMENT -->
+<section class="chapter">
+  <div class="eyebrow">Section 2 · Solution document</div>
+  <h1>Your sections of the solution document</h1>
+  <p class="intro">This is the text to hand in, in English, ready to paste (the same text is in <code>Member1_Solution_Sections.docx</code>). Read it aloud once: if a sentence does not sound like you, rewrite it in your own words. The instructor will ask you to explain it (Rule 3).</p>
+
+  <h2>2.1 The business problem in our own words <span class="star">M1-01</span></h2>
+  <div class="pdoc">{{PROBLEM}}</div>
+
+  <h2>2.2 The key idea</h2>
+  <div class="callout"><p>{{KEY_IDEA}}</p></div>
+
+  <h2>2.3 Client interview: questions and assumptions <span class="star">M1-02</span></h2>
+  <p>Rule 1 asks for at least 10 questions and the assumption made where the answer is unknown. We wrote 16. Each assumption is tied to a design choice, so if the instructor asks “why did you do it this way?”, the answer is “because we assumed …”. The <span class="star">highlighted</span> rows are the three on your slide.</p>
+  {{QUESTIONS}}
+
+  <h2>2.4 The difficult cases hidden in the story <span class="star">M1-03</span></h2>
+  <p>The brief says that finding the difficult cases is part of the work, and “the difficult cases are handled” is in the Features &amp; Completeness grade. Every row names the query that proves the case is handled; the last rows are the <b>negative</b> cases that must NOT appear in a result.</p>
+  {{CASES}}
+
+  <h2>2.5 Entity classes <span class="star">M1-05</span></h2>
+  <p>For every entity class: what makes something an instance, and what makes one instance different from another (its identifier, which becomes the primary key). 14 entity classes; the three M:N relationships become link tables in the logical model. <b>OBJECT</b> is called <code>MUSEUM_OBJECT</code> in SQL because OBJECT is a reserved word in some database systems.</p>
+  {{ENTITIES}}
+  <h3>Associative entities (they appear when the M:N relationships are mapped)</h3>
+  {{ASSOC}}
+
+  <h2>2.6 Every relationship in two sentences <span class="star">M1-05</span></h2>
+  <p><b>must</b> = mandatory (the foreign key is NOT NULL), <b>may</b> = optional. <b>exactly one</b> / <b>one or more</b> = the cardinality. The rule to remember: the foreign key goes to the side that says “exactly one” about the other; if both sides say “one or more”, the relationship is M:N and needs a link table. The last column shows who wrote the sentence, so you know whom to ask. <b>#22 is new</b>: while assembling we found that the logical model has <code>EXHIBITION.organiser_id</code> but the list had no sentence for it.</p>
+  {{RELS}}
+  <div class="callout navy">
+    <div class="t">Notice #13 and #14 together</div>
+    <p>The same sale ends the seller’s period and starts the buyer’s. So one event can be the <code>end_event</code> of one period and the <code>start_event</code> of another. That is exactly the answer to “how events relate to periods” in the brief.</p>
+  </div>
+  <h3>Consistency checklist when you assemble (do it on Day 4)</h3>
+  <ul class="tight">
+    <li>The entity names are the same everywhere: diagram, definitions, sentences, logical model (OBJECT ↔ MUSEUM_OBJECT is the only renaming, and it is explained).</li>
+    <li>Every “must” sentence matches a solid “||” end in the diagram and a NOT NULL foreign key in the SQL; every “may” matches an “o”.</li>
+    <li>Every relationship in the diagram has two sentences, and every sentence has a line in the diagram (22 relationships, 24 lines because #15 and #16 have two each).</li>
+    <li>Every M:N (#5, #17, #18) has a link table in the logical model, with any relationship attribute (stance, role) on it.</li>
+    <li>No foreign keys in the conceptual diagram or in the entity definitions.</li>
+    <li>Same tense and pattern: “Each X must/may … exactly one / one or more Y.”</li>
+  </ul>
+
+  <h2>2.7 Design decisions and the alternatives we rejected <span class="star">M1-06</span></h2>
+  <p>Decisions 1 and 2 are the two you present in Part 8. Every team member must be able to defend any row: “why didn’t you just…?” is one of the most common discussion questions.</p>
+  {{DECISIONS}}
+
+  <h2>2.8 Known limits of the model</h2>
+  <p>Say these honestly if asked. Knowing the weak points of your own model earns marks; hiding them loses them.</p>
+  {{LIMITS}}
+
+  <h2>2.9 Extras (Features &amp; Completeness)</h2>
+  {{EXTRAS}}
+
+  <h2>2.10 Citation note <span class="star">M1-07</span></h2>
+  <div class="callout amber"><div class="t">Rule 3: “Everything must be explained.”</div>{{CITATION}}</div>
+</section>
+
+<!-- ================================================================ ER DIAGRAM -->
+<section class="wide">
+  <div class="eyebrow">Section 3 · The E-R diagram · M1-04</div>
+  <h1 style="font-size:17pt">Conceptual E-R diagram, Crow’s Foot notation</h1>
+  <img src="../diagrams/er_diagram_crowsfoot_tight.png" alt="Crow's Foot E-R diagram">
+  <div class="cap">File: diagrams/er_diagram.drawio, page “Crow's Foot”. 14 entity classes · 22 relationships · disjoint EVENT subtypes (d) · overlapping PARTY subtypes (o) · recursive part-of and lies-within · no foreign keys.</div>
+</section>
+
+<section class="wide">
+  <div class="eyebrow">Section 3 · The E-R diagram · M1-04</div>
+  <h1 style="font-size:17pt">The same model in Chen notation</h1>
+  <img src="../diagrams/er_diagram_chen.png" alt="Chen E-R diagram">
+  <div class="cap">File: diagrams/er_diagram.drawio, page “Chen”. Use this page if your lectures draw relationships as diamonds. Same entities, same 22 relationships.</div>
+</section>
+
+<section class="chapter compact">
+  <div class="eyebrow">Section 3 · The E-R diagram</div>
+  <h1>How to read, explain and change the diagram</h1>
+
+  <h3>3.1 Which notation?</h3>
+  <p>Check your lecture slides first: the instructor grades against the notation that was taught. Both pages are in the same file, so you can hand in either. If the lectures use diamonds, hand in the <b>Chen</b> page; if they use “crow’s feet” at the line ends, hand in <b>Crow’s Foot</b>. Present with the one you hand in.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Reading a Crow’s Foot line</h3>
+      <p>Each end of a line has two marks: the <b>inner</b> mark (next to the entity) is the most, the <b>outer</b> mark is the least.</p>
+      <ul class="tight">
+        <li><b>||</b> exactly one: “must … exactly one”</li>
+        <li><b>o|</b> zero or one: “may … exactly one”</li>
+        <li><b>o&lt;</b> zero or many: “may … one or more”</li>
+      </ul>
+      <p>Read an end from the entity at the <i>other</i> end: the double bar at SOURCE says “each claim must be made by <b>exactly one</b> source”.</p>
+    </div>
+    <div class="card">
+      <h3>Reading a Chen diamond</h3>
+      <p>ENTITY — ⟨relationship⟩ — ENTITY. The number next to an entity says how many of <i>that</i> entity take part: “<b>1</b> SOURCE makes <b>N</b> CLAIMs”. <b>M</b>…<b>N</b> means many-to-many.</p>
+      <p>A <b>double line</b> means total participation (must): every CLAIM must be made by a SOURCE. Ovals on a diamond (stance, role) are attributes of the relationship itself.</p>
+    </div>
+  </div>
+
+  <h3>3.2 The 30-second tour (the order you present it in)</h3>
+  <ol class="tight">
+    <li><b>Top left, evidence:</b> SOURCE makes CLAIMs; a CLAIM is about one OBJECT and may name one PARTY as owner or date one EVENT.</li>
+    <li><b>Centre, the key idea:</b> CLAIM is evidence (supports / contradicts) for OWNERSHIP_PERIOD, many-to-many.</li>
+    <li><b>Ownership:</b> each period belongs to one OBJECT and has one owner PARTY. PARTY → PERSON, INSTITUTION, CONSERVATOR (overlapping, o); FAMILY is a party type.</li>
+    <li><b>Events:</b> OBJECT undergoes EVENTs; EVENT → ACQUISITION, LOAN, RESTORATION (disjoint and total, d + double line). An event starts or ends a period.</li>
+    <li><b>Loans:</b> lent by a PARTY, borrowed by an INSTITUTION, shown at one or more EXHIBITIONs.</li>
+    <li><b>Recursion:</b> OBJECT is part of OBJECT (fragments, any depth); LOCATION lies within LOCATION.</li>
+    <li><b>Physical side:</b> INSTITUTION holds OBJECT; OBJECT kept at LOCATION; EXHIBITION held at a LOCATION and organised by an INSTITUTION.</li>
+  </ol>
+
+  <h3>3.3 Editing the diagram in draw.io (for the surprise change)</h3>
+  <ol class="tight">
+    <li>Go to <b>app.diagrams.net</b> → <i>Open Existing Diagram</i> → choose <code>er_diagram.drawio</code> (or drag the file onto the page). Pick the page with the tabs at the bottom.</li>
+    <li>Turn on the ER shapes: <i>+ More Shapes</i> (bottom left) → tick <b>Entity Relation</b> → Apply.</li>
+    <li><b>New entity:</b> copy an existing box (Ctrl+D) and rename it, so the style stays the same. <b>New attribute:</b> select a row inside a box → Ctrl+Enter duplicates the row.</li>
+    <li><b>New relationship:</b> hover an entity, drag from the blue arrow to the other entity. Select the line; in the right panel, <i>Line start</i> / <i>Line end</i> → ERmandOne, ERzeroToOne, ERzeroToMany… Double-click the line to type the verb.</li>
+    <li>Show the change in a different colour (right panel → Line colour), so the instructor can see what changed.</li>
+    <li><b>Export:</b> <i>File → Export as → PNG</i>, zoom 200 %, border 10, “Selection only” off. Save the .drawio too (<i>File → Save</i>).</li>
+  </ol>
+  <div class="callout amber"><div class="t">Common mistake (in the team doc too)</div><p>Never draw foreign keys in the conceptual diagram. Foreign keys only exist in the logical model. If the instructor asks “where is the foreign key?”, answer: “The conceptual model has relationships, not keys. In the logical model the key goes to the ‘many’ side, here <code>claim.source_id</code>.”</p></div>
+</section>
+
+<!-- ================================================================ PRESENTATION -->
+<section class="chapter">
+  <div class="eyebrow">Section 4 · Your presentation · M1-09</div>
+  <h1>Parts 1, 2 and 8: slides and what to say</h1>
+  <p class="intro">You open the presentation, show the whole model, and close it. The script is written to be said at a calm 130 words per minute. Sentences in <span class="opt">[grey brackets]</span> can be dropped if you are short of time. Green tags are what you do with your hands.</p>
+
+  <div class="timebar">
+    <div class="me" style="flex:2">1 · You · 2:00</div>
+    <div class="me" style="flex:2">2 · You · 2:00</div>
+    <div class="them" style="flex:1.5">3 · M2</div>
+    <div class="them" style="flex:1.5">4 · M3</div>
+    <div class="them" style="flex:1.5">5 · M4</div>
+    <div class="them" style="flex:2">6 · M5</div>
+    <div class="them" style="flex:3">7 · M6 live demo</div>
+    <div class="me" style="flex:1.5">8 · M6 + You</div>
+  </div>
+  <p style="font-size:8.5pt;color:var(--muted)">15 minutes in total. In Part 8, Member 6 shows two problems from the log (about 45 s), then you show two design decisions (about 45 s) and close.</p>
+
+  <h2>Part 1 · The problem and the key idea (2:00)</h2>
+  <div class="slide-row">
+    <div><img src="slide_1.png" alt="Slide 1"><div class="meta">Slide 1 · about 65 seconds</div></div>
+    <div class="say">
+      <p>Good morning. We are the Museum Provenance team. I’m <b>[name]</b>, the team lead, and I’ll start with the problem and the whole model.</p>
+      <p><span class="do">point at the left column</span> A museum holds eighty thousand objects and has to answer one question for each of them: <i>whose was it, and when?</i> The trouble is that the history is incomplete. Take our bronze vase. It was owned by a family until <i>about</i> 1920; sold in 1935 <i>or</i> 1937, because two documents disagree; confiscated in 1938; restored three times; lent to six exhibitions; and parts of it are now in other museums. <span class="opt">[Every one of these phrases hides a modelling problem; those are the green labels.]</span></p>
+      <p><span class="do">point at the box on the right, top to bottom</span> So the one idea behind our design is this: we separate <b>what the sources say</b> from <b>what the museum concludes</b>. Every statement a source makes is stored as a CLAIM, with a confidence and the original wording. The museum’s best reconstruction is a separate OWNERSHIP PERIOD, and the claims are linked to it as evidence, supporting or contradicting. That is how we store disagreement instead of hiding it.</p>
+    </div>
+  </div>
+  <div class="slide-row">
+    <div><img src="slide_2.png" alt="Slide 2"><div class="meta">Slide 2 · about 55 seconds</div></div>
+    <div class="say">
+      <p>Before modelling, we wrote sixteen questions for the client, each with the assumption we made if there is no answer. Three of them shaped the model.</p>
+      <p><span class="do">left card</span> First: how precise are the dates? We assumed years, and often only a range, so every start and end is stored as a from–to range of years, never one invented date.</p>
+      <p><span class="do">middle card</span> Second: when sources disagree, does the museum keep one official version? We assumed yes, a best reconstruction, but every claim stays stored with its source. That is exactly why CLAIM and OWNERSHIP PERIOD are two entities.</p>
+      <p><span class="do">right card</span> Third: can one loan travel to several exhibitions? We assumed yes, a touring show, so LOAN and EXHIBITION are many-to-many.</p>
+      <p>If the client answers differently, we know exactly which entity or relationship changes.</p>
+    </div>
+  </div>
+
+  <h2>Part 2 · The whole E-R diagram (2:00)</h2>
+  <div class="slide-row">
+    <div><img src="slide_3.png" alt="Slide 3"><div class="meta">Slide 3 · 2 minutes. Better: switch to draw.io and zoom in as you talk. Keep the A3 print on the table.</div></div>
+    <div class="say">
+      <p>This is our conceptual E-R diagram in Crow’s Foot notation: fourteen entity classes, twenty-two relationships, two subtype groups, and no foreign keys. Keys only appear in the logical model, which Member 5 will show.</p>
+      <p>I’ll read it like the story, from the top left. <span class="do">SOURCE → CLAIM</span> A SOURCE makes claims; each claim is made by exactly one source, which is the double bar on the source side. The CLAIM, in green because it is the key idea, is always about exactly one OBJECT; it may name one PARTY as the owner, or give the date of one EVENT. <span class="do">CLAIM → OWNERSHIP_PERIOD</span> And CLAIM is linked to OWNERSHIP PERIOD many-to-many, as evidence, with a stance: supports or contradicts.</p>
+      <p><span class="do">PERIOD → PARTY</span> An ownership period belongs to exactly one object and has exactly one owner, a PARTY. A party is a person, an institution or a family. A conservator is a role that a person or a studio plays, so that subtype group is overlapping: the small <i>o</i>.</p>
+      <p><span class="do">EVENT and the d</span> Events happen to objects. EVENT has three disjoint subtypes, acquisition, loan and restoration, and the double line means every event is one of them. An event can start one period and end another: the same sale ends the seller’s period and starts the buyer’s. That is our answer to how events relate to periods. <span class="opt">[A loan never changes the owner: it is lent by a party, borrowed by an institution and shown at one or more exhibitions.]</span></p>
+      <p><span class="do">the two loops</span> Two relationships are recursive: an object can be part of an object, which gives us fragments at any depth, and a location lies within a location: room, site, city, country.</p>
+      <p><span class="opt">[Last, the physical side: an institution holds objects, objects are kept at locations, and an exhibition is held at one venue and organised by an institution.]</span> <b>[Member 2]</b>, over to you for objects, fragments and loans.</p>
+    </div>
+  </div>
+
+  <h2>Part 8 · Two design decisions, then close (≈ 0:45)</h2>
+  <div class="slide-row">
+    <div><img src="slide_4.png" alt="Slide 4"><div class="meta">Slide 4 · after Member 6’s two problems from the log</div></div>
+    <div class="say">
+      <p>I’ll finish with two design decisions, and what we rejected.</p>
+      <p><span class="do">left</span> First, we store claims apart from ownership periods. The alternative was one owner column. That would force the museum to choose one version and delete the others, which is exactly the “pretending to know more than it does” the client warned us about, and Q3, which finds five contradicting pairs, would be impossible.</p>
+      <p><span class="do">right</span> Second, every date is a range of years. One exact DATE column can’t hold “about 1920” or “1935 or 1937” without inventing precision. With ranges, Q1 reports only the gaps we are sure of.</p>
+      <p>Thank you. We’re happy to take your questions.</p>
+    </div>
+  </div>
+  <div class="slide-row">
+    <div><img src="slide_5.png" alt="Slide 5"><div class="meta">Slide 5 · backup, show only if asked about the difficult cases</div></div>
+    <div>
+      <div class="callout navy" style="margin-top:0"><div class="t">Delivery tips</div>
+        <ul class="tight">
+          <li>Say the key sentence slowly; it is the one the instructor remembers. Use the same words again in Part 8.</li>
+          <li>Point at the diagram while you talk; never read the slide.</li>
+          <li>Hand over by name (“Member 2, over to you…”) so the change of speaker is clean.</li>
+          <li>If you lose your place, go back to the reading order: evidence → key idea → ownership → events → recursion → physical.</li>
+          <li>If you don’t know an answer, say how you would find it. The mark is for understanding.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ Q&A -->
+<section class="chapter">
+  <div class="eyebrow">Section 5 · Discussion (Individual Work, 5 marks)</div>
+  <h1>Questions you will probably be asked</h1>
+  <p class="intro">“Each member answers questions alone and explains their own part.” As team lead and owner of the diagram, you will also get questions about the whole model. Practise saying each answer in under 30 seconds, without reading.</p>
+  <dl class="qa">
+    <dt>1. Why did you separate CLAIM from OWNERSHIP_PERIOD?</dt>
+    <dd>A claim is what one source says; a period is what the museum believes after weighing the claims. If we stored only periods, we would have to delete the sources that disagree, which is pretending to know more than we do. With both, we keep every statement and still give one best answer, and PERIOD_EVIDENCE shows which claims support or contradict each period. <span class="where">(2.2, decision 1)</span></dd>
+    <dt>2. What makes something a CLAIM, and what makes two claims different?</dt>
+    <dd>One statement, by one source, about one object: an owner for a stretch of time, or the date of an event. Two claims differ by claim_id, because the same source can make two claims about the same object (two different periods), so (source, object) is not enough. <span class="where">(2.5)</span></dd>
+    <dt>3. Read this line in two sentences. <i>(The instructor points at a line.)</i></dt>
+    <dd>Start from one end: “Each <i>X</i> must/may … exactly one / one or more <i>Y</i>”, then the other way. The mark next to <i>Y</i> gives the answer for “each X”. Example, EVENT–PERIOD “starts”: each ownership period may be started by exactly one event; each event may start at most one ownership period. <span class="where">(2.6, 3.1)</span></dd>
+    <dt>4. Why PARTY and not an OWNER table?</dt>
+    <dd>Because “owner” is a role, not a kind of thing. The same museum is an owner, a lender, a borrower and a holder. With one PARTY, each organisation is stored once and plays several roles through relationships. <span class="where">(decision 4)</span></dd>
+    <dt>5. Why is FAMILY not a subtype? Why is CONSERVATOR overlapping?</dt>
+    <dd>FAMILY has no attributes of its own, so a value of party_type is enough; it would become a subtype the day it needs its own attributes. CONSERVATOR is a role a person or a studio plays, so one party can be both PERSON and CONSERVATOR: overlapping (o). EVENT subtypes are disjoint (d): an event is exactly one kind. <span class="where">(2.5)</span></dd>
+    <dt>6. Why year ranges instead of a date? Why integers? Why do exhibitions use DATE?</dt>
+    <dd>“About 1920” and “1935 or 1937” are ranges; one date would invent precision. Provenance is almost always known to the year, and integers make range arithmetic simple. Exhibition dates are exact and known, so they keep DATE. <span class="where">(decisions 2, 3)</span></dd>
+    <dt>7. Where is the ownership gap stored?</dt>
+    <dd>Nowhere: it is derived data. Q1 calculates it from the periods. A stored gap would become wrong as soon as someone adds or corrects a period. <span class="where">(decision 11)</span></dd>
+    <dt>8. Why are fragments in the same entity as objects?</dt>
+    <dd>A fragment has the same attributes as an object (a number, a holder, a history) and can be split again. One recursive “is part of” relationship handles any depth; a FRAGMENT table could not hold a fragment of a fragment without another table. <span class="where">(decision 5)</span></dd>
+    <dt>9. Why is LOAN–EXHIBITION many-to-many? How did you find it?</dt>
+    <dd>A touring loan goes to several venues, and a venue shows many loans. Normalising the exhibition sheet showed it: the insurance value repeated for every venue of the same loan, because it depends on the loan, not on the exhibition. <span class="where">(decision 8)</span></dd>
+    <dt>10. What is the difference between the holder and the owner?</dt>
+    <dd>The holder is the institution that physically holds the object now (relationship #9). The owner comes from the ownership periods and can differ: an object on long-term loan, or a fragment held by another museum. <span class="where">(2.6 #7, #9)</span></dd>
+    <dt>11. Does a loan start or end an ownership period?</dt>
+    <dd>No. A loan happens inside a period and the owner does not change. Only acquisitions (purchase, gift, confiscation, restitution…) start or end periods. <span class="where">(question 8)</span></dd>
+    <dt>12. Where are the foreign keys? Map relationship #1 to tables.</dt>
+    <dd>Not in the conceptual model. When mapping, the foreign key goes to the “many” side: <code>claim.source_id → source</code>, NOT NULL because the claim must have a source. For M:N we create a link table whose primary key combines both foreign keys (PERIOD_EVIDENCE). A subtype’s primary key is also a foreign key to its supertype. <span class="where">(3.3)</span></dd>
+    <dt>13. Why is accession_no optional if it identifies objects?</dt>
+    <dd>Some fragments have no number (the base sherd). So the identifier is object_id; accession_no is unique when it exists but may be empty. <span class="where">(2.5, case 9)</span></dd>
+    <dt>14. How do you know two claims contradict each other? <i>(Q3, owned by Member 4; you must still explain it.)</i></dt>
+    <dd>Same object, different owners, and their “cores” overlap. The core is the part of a claim that is certain: from the latest possible start to the earliest possible end. We use strict &lt;, so “A until 1936, B from 1936” is a handover, not a contradiction; the ceramic plate proves it.</dd>
+    <dt>15. Explain Q1 in four steps. <i>(Owned by Member 3; you must still explain it.)</i></dt>
+    <dd>(1) Turn each period into a span; an unknown or ongoing end counts as open. (2) Sort the periods per object and keep a running maximum of the end, so overlapping periods don’t create false gaps (the gold pendant). (3) Find the gaps between coverage and the next start, plus the gap before the first period and objects with no periods at all. (4) Clip each gap to 1933–1945 and keep those over 5 years.</dd>
+    <dt>16. What is the weakest point of your model?</dt>
+    <dd>Pick one from 2.8: for example, SQL alone cannot force every LOAN-type event to have its LOAN row; that needs a trigger. Then say why you accepted it. <span class="where">(2.8)</span></dd>
+    <dt>17. What did you use AI for?</dt>
+    <dd>Say what is in the citation note: planning ideas, the first draft of questions and entities, the diagram layout and SQL patterns. Everything was checked against the brief, rewritten in our words and tested on our data, and each of us can explain it. <span class="where">(2.10)</span></dd>
+    <dt>18. If the client said co-owners are possible, what changes?</dt>
+    <dd>That is surprise drill 1: the period–owner relationship becomes M:N, with a new PERIOD_OWNER (period_id, party_id, share_pct); owner_id leaves OWNERSHIP_PERIOD; Q1, Q3 and Q4 join through the new table. <span class="where">(section 6)</span></dd>
+  </dl>
+</section>
+
+<!-- ================================================================ SURPRISE CHANGE -->
+<section class="chapter compact">
+  <div class="eyebrow">Section 6 · Rule 2</div>
+  <h1>The surprise change request</h1>
+  <p class="intro">“At the discussion the instructor adds one new business rule. Your team must say which entity classes, relationships and tables change, before touching the database.” As team lead you coordinate the answer. The point is to think like modellers, not to type SQL quickly.</p>
+  <h3>Answer in four steps (about 3 minutes)</h3>
+  <ol class="tight">
+    <li><b>Repeat the rule in your own words and ask one clarifying question</b>, exactly as in the client interview. (“Co-owners in equal shares, or with a percentage each?”)</li>
+    <li><b>Name the type of change:</b> a new entity? a new attribute? a moved attribute? a cardinality change (e.g. N:1 becomes M:N, the most common exam case)?</li>
+    <li><b>Say which entities and relationships change</b>, and write the new relationship as two sentences on the board.</li>
+    <li><b>Say which tables change</b> (CREATE / ALTER), which queries are affected, and what happens to the existing data. Only then open the SQL.</li>
+  </ol>
+  <div class="callout"><div class="t">Tip</div><p>Open <code>er_diagram.drawio</code> during the discussion and colour the parts that change in front of the instructor. It shows you understand the model rather than having memorised it.</p></div>
+  <h3>Seven practice rules, with answers (from the team doc). Drill them on Day 7.</h3>
+  <table>
+    <thead><tr><th style="width:21%">New rule</th><th style="width:16%">Type of change</th><th style="width:31%">Entities and relationships that change</th><th>Tables that change</th></tr></thead>
+    <tbody>
+      <tr><td>An object can have several co-owners at the same time, each with a share</td><td>Cardinality: period–owner becomes M:N</td><td>OWNERSHIP_PERIOD no longer has one owner. New: “each period must have one or more owners”</td><td>New PERIOD_OWNER (period_id, party_id, share_pct); drop owner_id from OWNERSHIP_PERIOD; Q1, Q3, Q4 join through it</td></tr>
+      <tr><td>Insurance value is set per exhibition venue, not per loan</td><td>An attribute moves</td><td>The LOAN–EXHIBITION link gets an attribute</td><td>Add insurance_value to LOAN_EXHIBITION; drop it from LOAN; Q7 unchanged</td></tr>
+      <tr><td>Record which curator entered each claim, and when</td><td>New role + attributes</td><td>CURATOR (a PERSON) records CLAIM: each claim must be recorded by exactly one curator</td><td>claim.recorded_by FK → PERSON; claim.recorded_on DATE</td></tr>
+      <tr><td>Heirs can file restitution requests for an object</td><td>New entity</td><td>RESTITUTION_REQUEST: filed by one PARTY, about one OBJECT, has a status</td><td>New table (claimant_id, object_id, filed_on, status); new query “open requests for confiscated objects”</td></tr>
+      <tr><td>A source can cite another source (a book quoting an archive)</td><td>New recursive relationship (M:N)</td><td>SOURCE cites SOURCE</td><td>New SOURCE_CITATION (citing_source_id, cited_source_id)</td></tr>
+      <tr><td>Keep the full history of where an object was kept, not only today’s room</td><td>1:N history</td><td>OBJECT was kept at LOCATION during a period</td><td>New OBJECT_LOCATION (object_id, location_id, from_date, to_date); current_location_id becomes derivable</td></tr>
+      <tr><td>One exhibition can be held at several venues</td><td>Cardinality: exhibition–venue becomes M:N</td><td>EXHIBITION is held at one or more LOCATIONs</td><td>New EXHIBITION_VENUE (exhibition_id, location_id, start_date, end_date); drop venue_location_id and the dates from EXHIBITION</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:8.8pt;color:var(--muted)">One more you can prepare, from client question 13: <i>“Keep the history of which institution held each fragment.”</i> → 1:N history: new OBJECT_HOLDING (object_id, institution_id, from_year, to_year); holder_id on MUSEUM_OBJECT becomes derivable; Q2 uses the current holding.</p>
+</section>
+
+<!-- ================================================================ QUERY REVIEW -->
+<section class="chapter compact">
+  <div class="eyebrow">Section 7 · M1-08</div>
+  <h1>Query review before submission</h1>
+  <p class="intro">Grading, Correct Functionality (3 marks): “Your model and database answer the required queries correctly on your test data.” On Day 6, open <code>outputs/query_results.txt</code> from Member 6 and tick each row by hand. A query is correct only if the right rows appear <b>and</b> the rows that must not appear are missing.</p>
+  {{QUERY_REVIEW}}
+  <div class="callout amber"><div class="t">If Member 6 changed the sample data</div><p>The expected results above come from the starter data in the team doc. If rows were added or changed, work out the new expected answer on paper first, then compare with the output. Never adjust the expected answer to match the output.</p></div>
+  <h3>How to check by hand (10 minutes per query)</h3>
+  <ol class="tight">
+    <li>Read the question and predict the answer from <code>02_sample_data.sql</code> before looking at the result.</li>
+    <li>For every row in the result, find the rows in the data that produce it.</li>
+    <li>For every negative case, find why it is excluded (which condition removes it).</li>
+    <li>Write one sentence “why this result is right” for Member 6’s queries section.</li>
+  </ol>
+</section>
+
+<!-- ================================================================ WEBSITES -->
+<section class="chapter">
+  <div class="eyebrow">Section 8 · Tools</div>
+  <h1>Websites to open and run the diagram files</h1>
+  <p class="intro">All of these are free and run in the browser. Nothing needs to be installed.</p>
+  <table>
+    <thead><tr><th style="width:24%">Website</th><th style="width:22%">Use it for</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td><b>app.diagrams.net</b><br><span class="mono">https://app.diagrams.net</span></td><td><code>er_diagram.drawio</code> and the two single-page files: view, edit, export PNG / PDF / SVG</td><td><i>Open Existing Diagram</i> → <i>Device</i> → pick the file, or drag it onto the page. The two notations are tabs at the bottom. Save to Google Drive so the whole team works on one copy.</td></tr>
+      <tr><td><b>viewer.diagrams.net</b><br><span class="mono">https://viewer.diagrams.net</span></td><td>Read-only view of a .drawio file (good for the projector)</td><td><i>File → Open</i>, or open a .drawio file stored on Google Drive or GitHub by its link.</td></tr>
+      <tr><td><b>draw.io Desktop</b><br><span class="mono">https://github.com/jgraph/drawio-desktop/releases</span></td><td>The same editor offline, on the demo laptop</td><td>Install it; double-click the .drawio file. Useful if the room has no internet during the surprise change.</td></tr>
+      <tr><td><b>VS Code + “Draw.io Integration”</b><br><span class="mono">hediet.vscode-drawio</span></td><td>Editing the .drawio inside VS Code, next to the SQL</td><td>Install the extension; open the .drawio file in VS Code.</td></tr>
+      <tr><td><b>Mermaid Live Editor</b><br><span class="mono">https://mermaid.live</span></td><td><code>er_diagram.mmd</code>: the model as text, drawn automatically</td><td>Paste the file’s content into the code panel; the diagram draws on the right. Export PNG / SVG from <i>Actions</i>. Mermaid has no ISA symbol, so subtypes appear as “is a” lines.</td></tr>
+      <tr><td><b>dbdiagram.io</b><br><span class="mono">https://dbdiagram.io/d</span></td><td><code>logical_model.dbml</code>: Member 5’s 17-table logical model with PKs and FKs</td><td>Paste the file into the left panel. <i>Export</i> → PNG / PDF, or <i>Export → MySQL / PostgreSQL</i> to compare with <code>01_schema.sql</code>.</td></tr>
+      <tr><td><b>ERDPlus</b><br><span class="mono">https://erdplus.com</span></td><td>Redrawing in strict Chen notation, if the lectures require ERDPlus</td><td>It cannot import .drawio; redraw from the Chen page. It can turn a Chen diagram into a relational schema automatically; check the result by hand.</td></tr>
+      <tr><td><b>MySQL Workbench / pgAdmin / DBeaver</b></td><td>Proving the SQL matches the diagram (Member 5 / 6)</td><td><i>Database → Reverse Engineer</i> draws a diagram from the real database; compare it with the logical model.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout navy"><div class="t">If you change the model</div><p>Edit the text in <code>tools/content.py</code> and the boxes and lines in <code>tools/build_diagrams.py</code>, then run <code>python tools/build_all.py</code> (Python 3 with PyMuPDF, Pillow and python-docx, plus Chrome). It regenerates the diagrams, the PNGs, the slides, this guide and the Word file, so they never disagree. Small edits can also be made directly in draw.io; then export the PNG again.</p></div>
+</section>
+
+<!-- ================================================================ FINAL CHECKLIST -->
+<section class="chapter">
+  <div class="eyebrow">Section 9</div>
+  <h1>Final checklist</h1>
+  <div class="grid2">
+    <div class="card">
+      <h3>Hand-in (Day 7)</h3>
+      <ul class="tight" style="list-style:none;padding-left:0">
+        <li><span class="box"></span>&nbsp; Solution document, sections 1–2: problem, key idea, 16 questions + assumptions</li>
+        <li><span class="box"></span>&nbsp; Difficult-cases table</li>
+        <li><span class="box"></span>&nbsp; 14 entity definitions + 3 associative entities</li>
+        <li><span class="box"></span>&nbsp; 22 relationships, two sentences each</li>
+        <li><span class="box"></span>&nbsp; Design decisions + limits + extras</li>
+        <li><span class="box"></span>&nbsp; Citation note</li>
+        <li><span class="box"></span>&nbsp; E-R diagram PNG in the document, the course’s notation</li>
+        <li><span class="box"></span>&nbsp; <code>er_diagram.drawio</code> in the hand-in folder</li>
+        <li><span class="box"></span>&nbsp; Query review signed off (section 7)</li>
+        <li><span class="box"></span>&nbsp; Names consistent between diagram, document and SQL</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Presentation day</h3>
+      <ul class="tight" style="list-style:none;padding-left:0">
+        <li><span class="box"></span>&nbsp; Timed rehearsal done: Parts 1 + 2 under 4:15</li>
+        <li><span class="box"></span>&nbsp; Your slides are in Member 6’s deck, in order 1-2-3 … 4 at the end</li>
+        <li><span class="box"></span>&nbsp; draw.io open on the laptop with the diagram (and offline backup)</li>
+        <li><span class="box"></span>&nbsp; A3 print of the diagram + logical model on the table</li>
+        <li><span class="box"></span>&nbsp; You can draw the diagram from memory in 5 minutes</li>
+        <li><span class="box"></span>&nbsp; You can explain Q1 and Q3 in four steps each</li>
+        <li><span class="box"></span>&nbsp; You can answer every question in section 5 without notes</li>
+        <li><span class="box"></span>&nbsp; The 7 surprise drills practised as a team</li>
+        <li><span class="box"></span>&nbsp; The key sentence ready, word for word</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:14pt"><div class="t">The one sentence to remember</div><p style="font-family:'Source Serif 4',serif;font-size:12pt">We separated what the sources say (claims) from what the museum concludes (ownership periods), so we can store uncertain, contradicting information without lying.</p></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+// Museum Provenance: logical model (17 tables), mapped from the conceptual E-R diagram.
+// Paste into https://dbdiagram.io/d to draw it. Member 5 owns the real 01_schema.sql;
+// if the two differ, the schema wins and this file should be updated.
+// Relationship numbers (#n) match the solution document.
+
+Project museum_provenance {
+  database_type: 'PostgreSQL'
+  Note: 'Conceptual model by Member 1; logical mapping for Member 5. Years are integers; exact dates only on EXHIBITION.'
+}
+
+Table location {
+  location_id int [pk]
+  name varchar [not null]
+  location_type varchar [note: 'COUNTRY / CITY / SITE / BUILDING / ROOM']
+  parent_location_id int [ref: > location.location_id, note: '#11 lies within (recursive)']
+}
+
+Table party {
+  party_id int [pk]
+  name varchar [not null]
+  party_type varchar [not null, note: 'PERSON / INSTITUTION / FAMILY']
+}
+
+Table person {
+  party_id int [pk, ref: - party.party_id, note: 'subtype of PARTY']
+  birth_year int
+  death_year int
+}
+
+Table institution {
+  party_id int [pk, ref: - party.party_id, note: 'subtype of PARTY']
+  institution_type varchar [note: 'MUSEUM / DEALER / AUCTION_HOUSE / STATE / LIBRARY / STUDIO']
+  location_id int [ref: > location.location_id, note: '#21 is based at']
+}
+
+Table conservator {
+  party_id int [pk, ref: - party.party_id, note: 'subtype of PARTY (overlapping: a person or a studio)']
+  specialty varchar
+}
+
+Table museum_object {
+  object_id int [pk]
+  accession_no varchar [unique, note: 'optional: some fragments have none']
+  title varchar [not null]
+  object_type varchar
+  parent_object_id int [ref: > museum_object.object_id, note: '#8 is part of (recursive)']
+  holder_id int [ref: > institution.party_id, note: '#9 holds (current holder only)']
+  current_location_id int [ref: > location.location_id, note: '#10 is kept at']
+}
+
+Table source {
+  source_id int [pk]
+  title varchar [not null]
+  source_type varchar [note: 'ARCHIVE / CATALOGUE / LETTER / INVENTORY / INTERVIEW / BOOK']
+  author varchar
+  pub_year int
+  reference varchar
+  reliability varchar [note: 'HIGH / MEDIUM / LOW']
+}
+
+Table event {
+  event_id int [pk]
+  object_id int [not null, ref: > museum_object.object_id, note: '#12 undergoes']
+  event_type varchar [not null, note: 'ACQUISITION / LOAN / RESTORATION (disjoint, total)']
+  year_from int
+  year_to int
+  location_id int [ref: > location.location_id, note: '#20 takes place at']
+  notes text
+  indexes { (event_id, event_type) [unique, note: 'target of the subtype composite FKs'] }
+}
+
+Table acquisition {
+  event_id int [pk, ref: - event.event_id, note: 'subtype of EVENT; with event_type = ACQUISITION']
+  method varchar [not null, note: 'PURCHASE / GIFT / CONFISCATION / RESTITUTION / INHERITANCE']
+  to_party_id int [not null, ref: > party.party_id, note: '#15a transfers to']
+  from_party_id int [ref: > party.party_id, note: '#15b transfers from (seller may be unknown)']
+  price_amount decimal
+  currency varchar
+}
+
+Table loan {
+  event_id int [pk, ref: - event.event_id, note: 'subtype of EVENT; with event_type = LOAN']
+  lender_id int [not null, ref: > party.party_id, note: '#16a is lent by']
+  borrower_id int [not null, ref: > institution.party_id, note: '#16b is borrowed by']
+  insurance_value decimal
+}
+
+Table restoration {
+  event_id int [pk, ref: - event.event_id, note: 'subtype of EVENT; with event_type = RESTORATION']
+  treatment text
+  condition_before varchar
+  condition_after varchar
+}
+
+Table exhibition {
+  exhibition_id int [pk]
+  title varchar [not null]
+  start_date date
+  end_date date
+  venue_location_id int [not null, ref: > location.location_id, note: '#19 is held at']
+  organiser_id int [ref: > institution.party_id, note: '#22 organises']
+}
+
+Table claim {
+  claim_id int [pk]
+  source_id int [not null, ref: > source.source_id, note: '#1 makes']
+  object_id int [not null, ref: > museum_object.object_id, note: '#2 is about']
+  claim_type varchar [not null, note: 'OWNERSHIP / EVENT']
+  owner_party_id int [ref: > party.party_id, note: '#3 names as owner']
+  event_id int [ref: > event.event_id, note: '#4 dates']
+  start_from int
+  start_to int
+  end_from int
+  end_to int
+  confidence varchar [not null, note: 'CERTAIN / PROBABLE / POSSIBLE / DOUBTFUL']
+  wording text [note: 'the source or curator, word for word']
+  page_ref varchar
+}
+
+Table ownership_period {
+  period_id int [pk]
+  object_id int [not null, ref: > museum_object.object_id, note: '#6 has']
+  owner_id int [not null, ref: > party.party_id, note: '#7 owns']
+  start_from int
+  start_to int
+  end_from int
+  end_to int
+  is_ongoing boolean [not null, default: false]
+  certainty varchar
+  start_event_id int [unique, ref: - event.event_id, note: '#13 starts']
+  end_event_id int [unique, ref: - event.event_id, note: '#14 ends']
+}
+
+Table period_evidence {
+  period_id int [ref: > ownership_period.period_id]
+  claim_id int [ref: > claim.claim_id]
+  stance varchar [not null, note: 'SUPPORTS / CONTRADICTS']
+  indexes { (period_id, claim_id) [pk] }
+  Note: '#5 CLAIM is evidence for OWNERSHIP_PERIOD (M:N)'
+}
+
+Table loan_exhibition {
+  loan_event_id int [ref: > loan.event_id]
+  exhibition_id int [ref: > exhibition.exhibition_id]
+  indexes { (loan_event_id, exhibition_id) [pk] }
+  Note: '#17 LOAN is shown at EXHIBITION (M:N)'
+}
+
+Table restoration_conservator {
+  event_id int [ref: > restoration.event_id]
+  conservator_id int [ref: > conservator.party_id]
+  role varchar
+  indexes { (event_id, conservator_id) [pk] }
+  Note: '#18 CONSERVATOR carries out RESTORATION (M:N)'
+}
