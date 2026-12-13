@@ -1,0 +1,66 @@
+== 04_q1_definite_gaps.sql
++--------------+--------------------------+----------+--------+-----------+---------------+--------------+------------+
+| accession_no | title                    | gap_from | gap_to | gap_years | missing_years | gap_position | gap_status |
++--------------+--------------------------+----------+--------+-----------+---------------+--------------+------------+
+| CMC-1009     | Ink drawing of a harbour |     1933 |   1945 |        12 |            13 | BEFORE_FIRST | DEFINITE   |
+| CMC-1006     | Bronze helmet            |     1933 |   1945 |        12 |            13 | NO_PERIODS   | DEFINITE   |
+| CMC-1002     | Carved ivory panel       |     1938 |   1945 |         7 |             7 | INTERNAL     | DEFINITE   |
+| CMC-1001     | Bronze vase              |     1939 |   1945 |         6 |             6 | INTERNAL     | DEFINITE   |
++--------------+--------------------------+----------+--------+-----------+---------------+--------------+------------+
+
+== 05_q1p_possible_gaps.sql
+(0 rows)
+
+== 06_q4_provenance.sql
++-----------+------------------+------------+----------+----------+--------+------------+-----------+------------------------------------+-------------------------------+
+| period_id | owner            | start_from | start_to | end_from | end_to | is_ongoing | certainty | supported_by                       | contradicted_by               |
++-----------+------------------+------------+----------+----------+--------+------------+-----------+------------------------------------+-------------------------------+
+|         1 | Weber family     |       NULL |     NULL |     1915 |   1925 |          0 | PROBABLE  | NULL                               | NULL                          |
+|         2 | Ludwig Kaufmann  |       1935 |     1937 |     1937 |   1937 |          0 | POSSIBLE  | #1 Lepke sale catalogue (PROBABLE) | #2 Kaufmann letter (POSSIBLE) |
+|         3 | Becker           |       1937 |     1937 |     1938 |   1938 |          0 | PROBABLE  | #2 Kaufmann letter (POSSIBLE)      | NULL                          |
+|         4 | German Reich     |       1938 |     1938 |     1939 |   1939 |          0 | CERTAIN   | #3 State inventory (CERTAIN)       | NULL                          |
+|         5 | Galerie Hartmann |       1952 |     1952 |     1960 |   1960 |          0 | DOUBTFUL  | NULL                               | NULL                          |
+|         6 | City Museum      |       1960 |     1960 |     NULL |   NULL |          1 | CERTAIN   | NULL                               | NULL                          |
++-----------+------------------+------------+----------+----------+--------+------------+-----------+------------------------------------+-------------------------------+
+
+== 07_q6_confiscated.sql
++--------------+--------------+-----------+---------+-----------------+--------------+----------------+
+| accession_no | title        | year_from | year_to | taken_from      | taken_by     | current_holder |
++--------------+--------------+-----------+---------+-----------------+--------------+----------------+
+| CMC-1001     | Bronze vase  |      1938 |    1938 | Becker          | German Reich | City Museum    |
+| CMC-1008     | Gold pendant |      1938 |    1938 | Ludwig Kaufmann | German Reich | City Museum    |
++--------------+--------------+-----------+---------+-----------------+--------------+----------------+
+
+== 08_q8_restorations.sql
++--------------+-------------+--------------+--------------+-----------+-------------------------+
+| accession_no | title       | restorations | conservators | event_ids | conservator_names       |
++--------------+-------------+--------------+--------------+-----------+-------------------------+
+| CMC-1001     | Bronze vase |            3 |            2 | 3, 4, 5   | Conservator A, Studio B |
++--------------+-------------+--------------+--------------+-----------+-------------------------+
+
+== 09_team_a_parts.sql
++-----------+---------+------------------+-----------+---------------------+
+| object_id | part_id | part_description | holder_id | holding_institution |
++-----------+---------+------------------+-----------+---------------------+
+|         1 |      10 | Vase handle      |         6 | City Museum         |
+|         1 |      11 | Vase lid         |        10 | North Museum        |
+|         1 |      12 | Vase base        |        11 | South Museum        |
+|         1 |      14 | Vase rim         |        10 | North Museum        |
+|         4 |      15 | Chest lid        |         6 | City Museum         |
+|         4 |      16 | Chest panel      |        10 | North Museum        |
++-----------+---------+------------------+-----------+---------------------+
+
+== 10_team_b_claim_pairs.sql
++-----------+---------+-----------------+----------------------+---------+-----------------+-----------------+
+| object_id | claim_a | owner_a         | source_a             | claim_b | owner_b         | source_b        |
++-----------+---------+-----------------+----------------------+---------+-----------------+-----------------+
+|         1 |       1 | Ludwig Kaufmann | Lepke sale catalogue |       2 | Becker          | Kaufmann letter |
+|         1 |       2 | Becker          | Kaufmann letter      |       3 | German Reich    | State inventory |
+|         1 |       2 | Becker          | Kaufmann letter      |       4 | Ludwig Kaufmann | Kaufmann letter |
+|         2 |       5 | Ludwig Kaufmann | Lepke sale catalogue |       6 | Becker          | Kaufmann letter |
+|         8 |       7 | Ludwig Kaufmann | Kaufmann letter      |       8 | German Reich    | State inventory |
++-----------+---------+-----------------+----------------------+---------+-----------------+-----------------+
+
+== 11_integrity_checks.sql
+(0 rows)
+
