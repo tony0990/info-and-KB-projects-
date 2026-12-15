@@ -12,6 +12,8 @@ Open **`ontology/smarthome_final.owl`** in Protégé 5.5 or 5.6. This is the fil
 | Visualization | Window → Tabs → OntoGraf |
 | Functional demo | open `ontology/demo/smarthome_demo_functional_violation.owl` and start HermiT. The result is inconsistent on purpose; click Explain |
 
+**Using Protégé 4.3?** See [`protege_4.3_guide.md`](protege_4.3_guide.md). The ontology works there as it is; the guide explains the graph tabs (OntoGraf vs OWLViz/Graphviz).
+
 The versions handed between members are `ontology/smarthome_v1_classes.owl` … `smarthome_v5_reasoning.owl`.
 
 ## Run in Python
