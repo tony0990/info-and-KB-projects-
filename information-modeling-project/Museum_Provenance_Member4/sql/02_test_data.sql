@@ -5,7 +5,8 @@
 -- sale date of 1937 (claim 15). Q3 returns the same pairs either way.
 -- Added for Member 4: source details, wording/page_ref, claims 11-17, the disputed sale
 -- (event 9) and more evidence links.
---  * Q3: 5 pairs; same-year handover (claims 9/10) and unknown-start claims (11, 12) must NOT appear.
+--  * Q3: 6 pairs, incl. (5,12): claim 12 has no start year but 'until 1930' still
+--    contradicts Kaufmann 1920-1938. Same-year handover (9/10) and claim 11 must NOT appear.
 --  * Q9: claim 2 (MEDIUM reliability) before claim 12 (LOW).
 --  * Q10: sale dated 1935 vs 1937 (claims 14/15); claim 16 (1935-1937) overlaps both.
 BEGIN;

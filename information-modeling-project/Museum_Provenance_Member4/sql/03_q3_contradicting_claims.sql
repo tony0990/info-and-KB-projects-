@@ -9,24 +9,31 @@
 -- (not the widest possible ranges) stops vague claims creating false
 -- contradictions, and the strict < means a same-year handover
 -- ("A until 1936", "B from 1936") is not a contradiction.
--- A claim with an unknown start_to or end_from has no definite core,
--- so the comparison is NULL and the pair is not reported: no definite
--- core, no definite contradiction.
+-- A claim with one unknown bound still proves ownership in the year
+-- it does know: "until 1930" means the owner held it in 1930. COALESCE
+-- falls back to that known year, so such a claim is compared too.
+-- Only a claim with both bounds unknown (or two current owners with
+-- no end year) cannot be compared.
 -- =====================================================================
 SELECT o.accession_no,
        a.claim_id AS claim_a, pa.name AS owner_a,
        sa.title AS source_a, a.confidence AS confidence_a,
        b.claim_id AS claim_b, pb.name AS owner_b,
        sb.title AS source_b, b.confidence AS confidence_b,
-       CASE WHEN a.start_to > b.start_to THEN a.start_to ELSE b.start_to END AS overlap_from,
-       CASE WHEN a.end_from < b.end_from THEN a.end_from ELSE b.end_from END AS overlap_to
+       GREATEST(COALESCE(a.start_to, a.end_from),
+                COALESCE(b.start_to, b.end_from)) AS overlap_from,
+       LEAST(COALESCE(a.end_from, a.start_to),
+             COALESCE(b.end_from, b.start_to)) AS overlap_to
 FROM claim a
 JOIN claim b
   ON b.object_id = a.object_id
  AND a.claim_id < b.claim_id              -- each pair once, never a claim with itself
  AND a.owner_party_id <> b.owner_party_id -- different owners
- AND a.start_to < b.end_from              -- cores overlap (strict: handover is safe)
- AND b.start_to < a.end_from
+ AND COALESCE(a.start_to, a.end_from) < COALESCE(b.end_from, b.start_to)
+ AND COALESCE(b.start_to, b.end_from) < COALESCE(a.end_from, a.start_to)
+                                           -- cores overlap (strict: handover is safe);
+                                           -- COALESCE uses the known year when one
+                                           -- bound is unknown ("until 1930")
 JOIN museum_object o ON o.object_id = a.object_id
 JOIN party pa ON pa.party_id = a.owner_party_id
 JOIN party pb ON pb.party_id = b.owner_party_id
