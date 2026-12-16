@@ -100,8 +100,9 @@ DECISIONS = [
 EDGE_CASES = [
     ("Same-year handover", "Plate: Becker until 1936, City Museum from 1936 (claims 9/10).",
      "Q3 must stay silent: cores touch at 1936, strict < means no overlap."),
-    ("Unknown start", "Weber family, until about 1920, start unknown (claim 11).",
-     "No definite core, so Q3 reports no definite contradiction for it."),
+    ("Unknown start", "Weber family, until about 1920 (claim 11); Weber panel, until 1930 (claim 12).",
+     "COALESCE uses the known end year: claim 11 contradicts nobody, claim 12 "
+     "contradicts Kaufmann 1920-1938 and Q3 reports pair (5,12)."),
     ("Same owner, two sources", "Kaufmann in the catalogue and in his letter (claims 1/4).",
      "Agreement on the owner is not a contradiction: Q3 requires different owners."),
     ("Weak support only", "Hartmann period supported only by a POSSIBLE oral interview.",
@@ -140,9 +141,9 @@ QA = [
      "With <=, 'A until 1936' and 'B from 1936' would overlap at 1936 and be reported "
      "as a contradiction. That is a normal handover, so the comparison is strict."),
     ("What if a claim's start is unknown?",
-     "start_to is NULL, the core comparison is NULL, and Q3 does not report the pair. "
-     "No definite core means no definite contradiction. The claim is still stored and "
-     "still counts as evidence in Q4/Q5/Q9."),
+     "The known end year still proves ownership in that year: 'until 1930' means the "
+     "owner held it in 1930. Q3 uses COALESCE to fall back to that year, so the claim "
+     "is compared. Only two current owners with no end year cannot be compared."),
     ("Why can a claim not name an owner and date an event?",
      "Because then nobody could tell what the statement asserts. chk_claim_target "
      "forces exactly one target, chosen by claim_type."),

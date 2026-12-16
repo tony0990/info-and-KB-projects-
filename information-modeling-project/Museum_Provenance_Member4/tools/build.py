@@ -378,13 +378,14 @@ def build_pdf():
          "whose definite cores overlap. The self-join pairs each claim with another "
          "claim about the same object; claim_id &lt; prevents mirror pairs and "
          "self-pairs; cores overlap when each core starts before the other core ends. "
-         "The strict &lt; means a same-year handover is not reported. A claim with an "
-         "unknown bound has no definite core, the comparison is NULL, and the pair is "
-         "not reported: no definite core, no definite contradiction.",
-         "Fixture result: 5 pairs - (1,2), (2,3), (2,4) on the vase, (5,6) on the "
-         "panel, (7,8) on the pendant. The plate handover (claims 9/10), the "
-         "unknown-start claims (11, 12) and the same-owner pair (1,4) correctly "
-         "do not appear."),
+         "The strict &lt; means a same-year handover is not reported. A claim with one "
+         "unknown bound still proves ownership in the year it does know - 'until 1930' "
+         "means the owner held it in 1930 - so COALESCE falls back to that known year "
+         "and the claim is compared too.",
+         "Fixture result: 6 pairs - (1,2), (2,3), (2,4) on the vase, (5,6) and (5,12) "
+         "on the panel, (7,8) on the pendant. Pair (5,12) is the unknown-start case: "
+         "Weber 'until 1930' against Kaufmann 1920-1938. The plate handover (claims "
+         "9/10), claim 11 and the same-owner pair (1,4) correctly do not appear."),
         ("9.2 Q5 - Weakly documented periods",
          "04_q5_weakly_documented.sql",
          "Ownership periods with no supporting claim of confidence CERTAIN or "
@@ -581,9 +582,9 @@ def build_slides():
     text(s, 0.7, 1.5, 12, 5.4,
          "Self-join CLAIM x CLAIM, same object, different owners\n"
          "claim_id <  : each pair once, never a claim with itself\n"
-         "a.start_to < b.end_from AND b.start_to < a.end_from  : cores overlap\n"
+         "COALESCE(start_to, end_from) < COALESCE(other end_from, start_to)\n"
          "Strict <  : same-year handover is not a contradiction\n"
-         "Unknown bound  : no definite core, no definite contradiction\n\n"
+         "Unknown bound  : COALESCE uses the known year ('until 1930')\n\n"
          "Q5  periods with no CERTAIN/PROBABLE support\n"
          "Q9  claims contradicting accepted periods, HIGH reliability first\n"
          "Q10  two disjoint dates for one event (1935 vs 1937)\n\n"
