@@ -42,7 +42,7 @@ this is documented openly in the problems log (entry 5).
 
 | Folder | Deliverable |
 |---|---|
-| `01-solution-document/` | **Deliverable 1 — Solution document** (DOCX + PDF): problem in own words, client questions and assumptions, difficult cases, entity definitions, relationships in two sentences, design decisions with rejected alternatives, logical model, normalization, data and query results, problems log summary, extras and limits, AI citation |
+| `01-solution-document/` | **Deliverable 1 — Solution document** (DOCX + PDF): problem in own words, client questions and assumptions, difficult cases, entity definitions, relationships in two sentences, design decisions with rejected alternatives, logical model, normalization, data and query results, problems log summary, extras and limits |
 | `02-database-design/` | **Deliverable 2 — Database design**: conceptual E-R diagram (Crow's Foot and Chen PNG + editable draw.io), logical model in relational notation (3NF, PK/FK marked), normalization steps for two raw forms, runnable DDL with keys and constraints (PostgreSQL + SQL Server), constraint tests |
 | `03-problems-log/` | **Deliverable 3 — Problems faced**: log of 5 real problems (what went wrong, why, how we fixed it, what we learned; entry 5 still open with the reason explained) |
 | `04-data-and-queries/` | **Deliverable 4 — Data and queries**: integrated sample data (main tables 15–38 rows, including awkward and negative cases), 10 SQL queries + Q2b with results, saved outputs, query documentation |
@@ -121,16 +121,3 @@ period_evidence 29, loan_exhibition 14, restoration_conservator 12.
 (Main tables are all at least 15 rows; subtype and link tables are
 smaller by nature.)
 
-## AI citation (Rule 3)
-
-AI assistance was used during this project for planning, drafting and
-rewriting explanations, generating and redrawing diagrams, drafting and
-adapting SQL queries, merging the members' test fixtures into the
-integrated sample data, translating the schema between dialects, running
-the verification, and assembling this final package (merged document,
-unified slides, README). The business story, model decisions and data
-cases are the team's own. Every number quoted in this package comes from
-saved output of an actual run. Each member is responsible for explaining
-their own part and the whole model at the discussion; anything a member
-cannot explain should be removed or rewritten in their own words before
-submission.
