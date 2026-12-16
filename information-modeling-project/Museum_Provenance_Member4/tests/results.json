@@ -1,0 +1,153 @@
+{
+  "passed": 21,
+  "total": 21,
+  "results": [
+    {
+      "id": "Q3",
+      "scenario": "Contradicting pairs (claim_a, claim_b)",
+      "expected": "[(1, 2), (2, 3), (2, 4), (5, 6), (7, 8)]",
+      "actual": "[(1, 2), (2, 3), (2, 4), (5, 6), (7, 8)]",
+      "status": "Pass"
+    },
+    {
+      "id": "Q3-N1",
+      "scenario": "Same-year handover (claims 9/10, plate 1936) excluded",
+      "expected": "absent",
+      "actual": "absent",
+      "status": "Pass"
+    },
+    {
+      "id": "Q3-N2",
+      "scenario": "Unknown-start claims 11/12 (no definite core) excluded",
+      "expected": "absent",
+      "actual": "absent",
+      "status": "Pass"
+    },
+    {
+      "id": "Q3-N3",
+      "scenario": "Same-owner claims 1/4 not paired",
+      "expected": "absent",
+      "actual": "absent",
+      "status": "Pass"
+    },
+    {
+      "id": "Q5",
+      "scenario": "Weak periods: 3 and 5 POSSIBLE-only, the rest have no evidence",
+      "expected": "[3, 5, 6, 8, 9, 10, 11, 16, 17]",
+      "actual": "[3, 5, 6, 8, 9, 10, 11, 16, 17]",
+      "status": "Pass"
+    },
+    {
+      "id": "Q9",
+      "scenario": "Contradicting claims ordered MEDIUM before LOW",
+      "expected": "[(2, 'MEDIUM'), (12, 'LOW')]",
+      "actual": "[(2, 'MEDIUM'), (12, 'LOW')]",
+      "status": "Pass"
+    },
+    {
+      "id": "Q10",
+      "scenario": "Vase sale 1935 vs 1937 reported",
+      "expected": "[(14, 15)]",
+      "actual": "[(14, 15)]",
+      "status": "Pass"
+    },
+    {
+      "id": "Q10-N1",
+      "scenario": "Overlapping range claim 16 (1935-1937) excluded",
+      "expected": "absent",
+      "actual": "absent",
+      "status": "Pass"
+    },
+    {
+      "id": "INT",
+      "scenario": "Integrity checks C1-C5 (6 statements) return 0 rows",
+      "expected": "all zero",
+      "actual": "all zero",
+      "status": "Pass"
+    },
+    {
+      "id": "N01",
+      "scenario": "OWNERSHIP claim with an event_id as well",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "Pass"
+    },
+    {
+      "id": "N02",
+      "scenario": "EVENT claim with an owner as well",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "Pass"
+    },
+    {
+      "id": "N03",
+      "scenario": "OWNERSHIP claim with no owner",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "Pass"
+    },
+    {
+      "id": "N04",
+      "scenario": "Confidence outside the 4-level scale",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "Pass"
+    },
+    {
+      "id": "N05",
+      "scenario": "Reliability outside HIGH/MEDIUM/LOW",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "Pass"
+    },
+    {
+      "id": "N06",
+      "scenario": "Inverted claim start range (start_from > start_to)",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "Pass"
+    },
+    {
+      "id": "N07",
+      "scenario": "Impossible core (start_to > end_from)",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "Pass"
+    },
+    {
+      "id": "N08",
+      "scenario": "EVENT claim dating an event of a different object",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "Pass"
+    },
+    {
+      "id": "N09",
+      "scenario": "Duplicate period_evidence row",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "Pass"
+    },
+    {
+      "id": "N10",
+      "scenario": "Evidence stance outside SUPPORTS/CONTRADICTS",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "Pass"
+    },
+    {
+      "id": "N11",
+      "scenario": "Claim from a source that does not exist",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "Pass"
+    },
+    {
+      "id": "N12",
+      "scenario": "Ongoing period with an end year",
+      "expected": "rejected",
+      "actual": "rejected",
+      "status": "Pass"
+    }
+  ]
+}
