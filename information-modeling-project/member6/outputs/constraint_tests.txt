@@ -1,0 +1,12 @@
+Museum Provenance - constraint tests (8 statements that must fail)
+Produced by an actual run on PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit
+File: postgresql/04_constraint_tests.sql (PostgreSQL translation of Member 5's tests; the sqlserver/ folder keeps Member 5's original, whose saved output shows the same 8 PASS lines on SQL Server).
+
+NOTICE:  PASS 1 - subtype type enforced: insert or update on table "person" violates foreign key constraint "fk_person_party"
+NOTICE:  PASS 2 - event year range enforced: new row for relation "event" violates check constraint "ck_event_year_range"
+NOTICE:  PASS 3 - event subtype FK enforced: insert or update on table "acquisition" violates foreign key constraint "fk_acquisition_event_type"
+NOTICE:  PASS 4 - recursive self-parent check enforced: new row for relation "museum_object" violates check constraint "ck_object_not_own_part"
+NOTICE:  PASS 5 - claim target check enforced: new row for relation "claim" violates check constraint "ck_claim_target"
+NOTICE:  PASS 6 - ongoing period check enforced: new row for relation "ownership_period" violates check constraint "ck_period_ongoing"
+NOTICE:  PASS 7 - confidence check enforced: new row for relation "ownership_period" violates check constraint "ck_period_certainty"
+NOTICE:  PASS 8 - unique start event enforced: duplicate key value violates unique constraint "ux_period_start_event"
