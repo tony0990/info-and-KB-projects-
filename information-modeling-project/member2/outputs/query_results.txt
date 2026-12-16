@@ -1,0 +1,40 @@
+SQLite 3.45.1, fixture data (not the team's final sample data)
+
+== q2 ==
+object_id | title | holder_count
+1 | Statue | 3
+
+== q2b ==
+root_object_id | root_title | part_object_id | part_title | holder_id | holder_name
+1 | Statue | 2 | Statue body | 101 | Institution A
+1 | Statue | 3 | Statue head | 102 | Institution B
+1 | Statue | 4 | Statue eye | 103 | Institution C
+1 | Statue | 5 | Statue arm | NULL | NULL
+
+== q7 ==
+object_id | title | loan_count | exhibition_count
+1 | Statue | 0 | 0
+2 | Statue body | 0 | 0
+3 | Statue head | 0 | 0
+4 | Statue eye | 0 | 0
+5 | Statue arm | 0 | 0
+10 | Vase | 0 | 0
+11 | Vase part 1 | 0 | 0
+12 | Vase part 2 | 0 | 0
+13 | Vase part 3 | 0 | 0
+20 | Mask | 2 | 3
+30 | Never-loaned tablet | 0 | 0
+
+== checks ==
+check_name | violation_count
+loan_without_loan_event | 0
+borrower_not_institution | 0
+holder_not_institution | 0
+exhibition_without_venue | 0
+object_is_own_parent | 0
+location_is_own_parent | 0
+location_parent_not_higher_level | 0
+duplicate_loan_exhibition_link | 0
+
+constraint test: loan on a RESTORATION event rejected (FOREIGN KEY constraint failed)
+ALL TESTS PASSED
