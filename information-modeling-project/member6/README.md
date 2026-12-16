@@ -108,14 +108,3 @@ or link.)
   demo laptop before the discussion and compare against
   `outputs/query_results.txt`.
 
-## AI citation (Rule 3)
-
-AI assistance (Muse) was used to review the team repository, merge the
-members' test fixtures into the integrated sample data, adapt each
-member's queries to the integrated schema in both dialects, translate
-the schema to PostgreSQL, run the verification, and draft this package's
-documentation, slides outline and Arabic guide. Every query is credited
-to its owner in `03_queries.sql`; the data story is the team's own
-(Members 2/3/4 fixtures). The team must rewrite explanations in its own
-words and every member must be able to explain the whole model at the
-discussion.

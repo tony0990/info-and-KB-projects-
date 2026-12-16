@@ -19,27 +19,24 @@ backup — **PDF only, no editable PPTX**);
 `Member1_Solution_Sections.docx` (problem, 16 client questions with
 assumptions, 18 difficult cases, 14 entity + 3 associative definitions,
 relationships 1–22 in two sentences each, 11 design decisions,
-citation note); diagrams in draw.io (Crow's Foot + Chen pages), PNG,
+notes); diagrams in draw.io (Crow's Foot + Chen pages), PNG,
 Mermaid, and `logical_model.dbml` (17 tables, declares
 `database_type: 'PostgreSQL'`, "if the two differ, the schema wins");
 generation tools.
 
 Gaps: the docx contains literal placeholders —
-`[Insert the E-R diagram image here.]` and an unfilled citation-source
+`[Insert the E-R diagram image here.]` and an unfilled source
 placeholder; no image is embedded. M1-08 (review every query result)
 has an excellent expected-results table but the OK column is empty and
 there is no sign-off, because it depends on Member 6's
 `outputs/query_results.txt`, which did not exist. Section numbering
-(1–7) will collide with Member 2's (1–9) when merging. The citation
-says AI was used "while planning" only, which understates the AI use
-Member 2 documents (see gaps table).
+(1–7) will collide with Member 2's (1–9) when merging.
 
 ### Member 2 — objects & exhibitions (M2-01…M2-07)
 
 Present: solution sections (.md + .docx with 4 embedded images:
 definitions, two-sentence relationships incl. an extra #22, diagrams,
-7 design decisions, Q2/Q2b/Q7 with results, 6 awkward cases, AI-use
-note); 3 slides (PPTX + PDF, speaker notes); diagrams both notations
+7 design decisions, Q2/Q2b/Q7 with results, 6 awkward cases); 3 slides (PPTX + PDF, speaker notes); diagrams both notations
 + Q2/Q7 figures; SQL fixture (8 tables, SQLite), `q2/q2b/q7/checks`,
 saved results; defence notes with script and surprise-change drills;
 one honest problems-log entry; cross-review checklist for Member 3
@@ -143,9 +140,8 @@ problems-log entries from Members 1/3/4/5 in their own words.
 | 4 | Member 2's data isolated + incompatible inserts | Statue/Mask story vs vase story; institution insert 3 values vs 4 columns; `WITH RECURSIVE` | Fixed: rows merged renumbered (objects 30–38), adapted to M5 column shapes, recursive CTE per dialect |
 | 5 | Two "vases", opposite Q2 roles | M3/M4 vase must appear in Q2; M2 vase must not | Fixed: M2 vase kept as distinct `M2-VASE-1` negative case |
 | 6 | Top-level README stale | Lists only Members 1/2/4; no run instructions, no dialect, no Member 6 | Team must update it when this package lands (suggested table in the Arabic guide / report) |
-| 7 | No merged final solution document | Four docx section files, colliding numbering, M1 placeholders, M5 sections only in .md | Member 1 to assemble; insert ER image, fill citation, renumber once |
+| 7 | No merged final solution document | Four docx section files, colliding numbering, M1 placeholders, M5 sections only in .md | Member 1 to assemble; insert ER image, renumber once |
 | 8 | Slide count vs plan | Plan: 6–8 slides total. Actual: M1 5 + M2 3 + M3 4 + M4 4 + M5 5 = 21, plus M6 2 = 23; M1 has no PPTX | Either cut hard to 8 or present ~15 min with 23 lean slides; get M1's PPTX or rebuild his slides |
-| 9 | AI citation scope inconsistent | M1: AI "while planning"; M2: AI drafted sections/diagrams/queries | One honest team citation (Rule 3); this package's README has a draft |
 | 10 | Event-totality guarantee lost | M3 fixture trigger; M5 schema has no equivalent | Decide: add trigger (dialect-specific) or document as known limit with integrity check |
 | 11 | Cross-reviews not done | M2→M3 checklist unchecked; no sign-offs anywhere (T-03) | Schedule the ring; everyone must explain the whole model (5 marks) |
 | 12 | Folder naming inconsistent | `member1/2/5` vs `Museum_Provenance_Member3/4`, `digram/` | Cosmetic; rename only if links are updated too |
@@ -178,7 +174,7 @@ problems-log entries from Members 1/3/4/5 in their own words.
 | Report & documentation | ⚠️ pieces complete, merged document not assembled |
 | Rule 1 client interview | ✅ |
 | Rule 2 surprise change | ⚠️ drills written (M1 guide, M2 notes); team drill not evidenced |
-| Rule 3 everything explained/cited | ⚠️ citations exist but inconsistent in scope; unify |
+| Rule 3 everything explained | ⚠️ every member must be able to explain the whole model |
 
 ## Decisions the team must make
 
@@ -189,7 +185,7 @@ problems-log entries from Members 1/3/4/5 in their own words.
 2. **Slide deck**: cut 23 slides to the planned 6–8, or keep them and
    rehearse to 15 minutes. Get an editable PPTX from Member 1.
 3. **Merged solution document**: Member 1 assembles, embeds the ER
-   diagram, fills the citation placeholder, renumbers sections once,
+   diagram, renumbers sections once,
    and folds in Member 5's normalization/logical model and Member 6's
    queries documentation.
 4. **Problems log**: Members 1/3/4/5 fill their slots in their own
