@@ -1,0 +1,174 @@
+Museum Provenance - query results (Q1-Q10 + Q2b)
+Produced by an actual run on PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit
+Files: 02-database-design/postgresql/01_schema.sql, 04-data-and-queries/postgresql/02_sample_data.sql and 03_queries.sql (throwaway server via pip package pgserver).
+The sqlserver/ folders hold the same schema, data and query logic in T-SQL; on SQL Server the same rows must come back (is_ongoing shows as 1/0 instead of true/false).
+
+== Row counts ==
+location: 24
+party: 22
+person: 6
+institution: 13
+conservator: 4
+museum_object: 33
+source: 15
+event: 36
+acquisition: 15
+loan: 11
+restoration: 10
+exhibition: 15
+ownership_period: 26
+claim: 38
+period_evidence: 29
+loan_exhibition: 14
+restoration_conservator: 12
+
+== Q1 ==
+accession_no | title                    | gap_from | gap_to | gap_years | missing_years | gap_position | gap_status
+-------------+--------------------------+----------+--------+-----------+---------------+--------------+-----------
+CMC-1009     | Ink drawing of a harbour | 1933     | 1945   | 12        | 13            | BEFORE_FIRST | DEFINITE  
+CMC-1006     | Bronze helmet            | 1933     | 1945   | 12        | 13            | NO_PERIODS   | DEFINITE  
+CMC-1002     | Carved ivory panel       | 1938     | 1945   | 7         | 7             | INTERNAL     | DEFINITE  
+CMC-1001     | Bronze vase              | 1939     | 1945   | 6         | 6             | INTERNAL     | DEFINITE  
+(4 rows)
+
+== Q2 ==
+accession_no | title                | number_of_parts | institutions_holding_parts
+-------------+----------------------+-----------------+---------------------------
+CMC-1001     | Bronze vase          | 5               | 3                         
+CMC-1004     | Painted wooden chest | 2               | 2                         
+STATUE-1     | Statue               | 4               | 3                         
+(3 rows)
+
+== Q2b ==
+root_accession_no | root_title           | part_accession_no | part_title                 | holder_name        
+------------------+----------------------+-------------------+----------------------------+--------------------
+CMC-1001          | Bronze vase          | CMC-1001-F1       | Vase handle                | City Museum        
+CMC-1001          | Bronze vase          | CMC-1001-F2       | Vase lid                   | British Museum     
+CMC-1001          | Bronze vase          | CMC-1001-F3       | Vase base                  | Louvre Museum      
+CMC-1001          | Bronze vase          | NULL              | Base sherd, holder unknown | NULL               
+CMC-1001          | Bronze vase          | CMC-1001-F4       | Vase rim                   | British Museum     
+CMC-1004          | Painted wooden chest | CMC-1004-F1       | Chest lid                  | City Museum        
+CMC-1004          | Painted wooden chest | CMC-1004-F2       | Chest panel                | Metropolitan Museum
+STATUE-1          | Statue               | STATUE-BODY       | Statue body                | Institution A      
+STATUE-1          | Statue               | STATUE-HEAD       | Statue head                | Institution B      
+STATUE-1          | Statue               | STATUE-EYE        | Statue eye                 | Institution C      
+STATUE-1          | Statue               | NULL              | Statue arm                 | NULL               
+(11 rows)
+
+== Q3 ==
+accession_no | claim_a | owner_a         | source_a             | confidence_a | claim_b | owner_b         | source_b                  | confidence_b | overlap_from | overlap_to
+-------------+---------+-----------------+----------------------+--------------+---------+-----------------+---------------------------+--------------+--------------+-----------
+CMC-1001     | 1       | Ludwig Kaufmann | Lepke sale catalogue | PROBABLE     | 2       | Hans Becker     | Kaufmann letter           | POSSIBLE     | 1936         | 1938      
+CMC-1001     | 2       | Hans Becker     | Kaufmann letter      | POSSIBLE     | 3       | German Reich    | State inventory           | CERTAIN      | 1938         | 1939      
+CMC-1001     | 2       | Hans Becker     | Kaufmann letter      | POSSIBLE     | 4       | Ludwig Kaufmann | Kaufmann letter           | DOUBTFUL     | 1937         | 1938      
+CMC-1002     | 5       | Ludwig Kaufmann | Lepke sale catalogue | PROBABLE     | 6       | Hans Becker     | Kaufmann letter           | POSSIBLE     | 1930         | 1935      
+CMC-1002     | 5       | Ludwig Kaufmann | Lepke sale catalogue | PROBABLE     | 12      | Weber family    | Anna Weber oral interview | DOUBTFUL     | 1930         | 1930      
+CMC-1008     | 7       | Ludwig Kaufmann | Kaufmann letter      | PROBABLE     | 8       | German Reich    | State inventory           | CERTAIN      | 1938         | 1940      
+(6 rows)
+
+== Q4 ==
+period_id | owner            | start_from | start_to | end_from | end_to | is_ongoing | certainty | supported_by                                                                           | contradicted_by              
+----------+------------------+------------+----------+----------+--------+------------+-----------+----------------------------------------------------------------------------------------+------------------------------
+1         | Weber family     | NULL       | NULL     | 1915     | 1925   | False      | PROBABLE  | #11 Weber inventory (CERTAIN)                                                          | NULL                         
+2         | Ludwig Kaufmann  | 1935       | 1937     | 1937     | 1937   | False      | POSSIBLE  | #1 Lepke sale catalogue (PROBABLE)                                                     | #2 Kaufmann letter (POSSIBLE)
+3         | Hans Becker      | 1937       | 1937     | 1938     | 1938   | False      | PROBABLE  | #2 Kaufmann letter (POSSIBLE)                                                          | NULL                         
+4         | German Reich     | 1938       | 1938     | 1939     | 1939   | False      | CERTAIN   | #3 State inventory (CERTAIN)                                                           | NULL                         
+5         | Galerie Hartmann | 1952       | 1952     | 1960     | 1960   | False      | DOUBTFUL  | #13 Anna Weber oral interview (POSSIBLE); #35 Galerie Hartmann invoice copy (POSSIBLE) | NULL                         
+6         | City Museum      | 1960       | 1960     | NULL     | NULL   | True       | CERTAIN   | #18 City Museum accession register (CERTAIN)                                           | NULL                         
+(6 rows)
+
+== Q5 ==
+period_id | accession_no | title                    | owner            | start_from | start_to | end_from | end_to | is_ongoing | certainty
+----------+--------------+--------------------------+------------------+------------+----------+----------+--------+------------+----------
+3         | CMC-1001     | Bronze vase              | Hans Becker      | 1937       | 1937     | 1938     | 1938   | False      | PROBABLE 
+5         | CMC-1001     | Bronze vase              | Galerie Hartmann | 1952       | 1952     | 1960     | 1960   | False      | DOUBTFUL 
+17        | CMC-1009     | Ink drawing of a harbour | Anna Weber       | 1946       | 1946     | NULL     | NULL   | True       | PROBABLE 
+(3 rows)
+
+== Q6 ==
+accession_no | title        | year_from | year_to | taken_from      | taken_by     | current_holder
+-------------+--------------+-----------+---------+-----------------+--------------+---------------
+CMC-1001     | Bronze vase  | 1938      | 1938    | Hans Becker     | German Reich | City Museum   
+CMC-1008     | Gold pendant | 1938      | 1938    | Ludwig Kaufmann | German Reich | City Museum   
+(2 rows)
+
+== Q7 ==
+accession_no | title                      | loan_count | exhibition_count
+-------------+----------------------------+------------+-----------------
+CMC-1001     | Bronze vase                | 4          | 6               
+CMC-1002     | Carved ivory panel         | 1          | 1               
+CMC-1003     | Marble head                | 0          | 0               
+CMC-1004     | Painted wooden chest       | 1          | 1               
+CMC-1005     | Silver bowl                | 1          | 1               
+CMC-1006     | Bronze helmet              | 0          | 0               
+CMC-1007     | Ceramic plate              | 0          | 0               
+CMC-1008     | Gold pendant               | 1          | 1               
+CMC-1009     | Ink drawing of a harbour   | 1          | 1               
+CMC-1001-F1  | Vase handle                | 0          | 0               
+CMC-1001-F2  | Vase lid                   | 0          | 0               
+CMC-1001-F3  | Vase base                  | 0          | 0               
+NULL         | Base sherd, holder unknown | 0          | 0               
+CMC-1001-F4  | Vase rim                   | 0          | 0               
+CMC-1004-F1  | Chest lid                  | 0          | 0               
+CMC-1004-F2  | Chest panel                | 0          | 0               
+CMC-1005-F1  | Bowl foot                  | 0          | 0               
+CMC-1005-F2  | Bowl handle                | 0          | 0               
+CMC-1010     | Mask                       | 2          | 3               
+CMC-1011     | Never-loaned tablet        | 0          | 0               
+CMC-1012     | Bronze mirror              | 0          | 0               
+CMC-1013     | Stone amphora              | 0          | 0               
+CMC-1010-F1  | Mask strap fragment        | 0          | 0               
+CMC-1014     | Ivory comb                 | 0          | 0               
+STATUE-1     | Statue                     | 0          | 0               
+STATUE-BODY  | Statue body                | 0          | 0               
+STATUE-HEAD  | Statue head                | 0          | 0               
+STATUE-EYE   | Statue eye                 | 0          | 0               
+NULL         | Statue arm                 | 0          | 0               
+M2-VASE-1    | Member 2 vase              | 0          | 0               
+M2-VASE-P1   | Member 2 vase part 1       | 0          | 0               
+M2-VASE-P2   | Member 2 vase part 2       | 0          | 0               
+NULL         | Member 2 vase part 3       | 0          | 0               
+(33 rows)
+
+== Q8 ==
+accession_no | title       | restorations | conservators
+-------------+-------------+--------------+-------------
+CMC-1001     | Bronze vase | 3            | 2           
+(1 rows)
+
+== Q9 ==
+accession_no | period_id | accepted_owner  | claim_id | claimed_owner | confidence | source_title              | reliability
+-------------+-----------+-----------------+----------+---------------+------------+---------------------------+------------
+CMC-1001     | 2         | Ludwig Kaufmann | 2        | Hans Becker   | POSSIBLE   | Kaufmann letter           | MEDIUM     
+CMC-1002     | 7         | Ludwig Kaufmann | 12       | Weber family  | DOUBTFUL   | Anna Weber oral interview | LOW        
+(2 rows)
+
+== Q10 ==
+event_id | event_type  | accession_no | claim_a | source_a             | year_a_from | year_a_to | confidence_a | claim_b | source_b        | year_b_from | year_b_to | confidence_b
+---------+-------------+--------------+---------+----------------------+-------------+-----------+--------------+---------+-----------------+-------------+-----------+-------------
+9        | ACQUISITION | CMC-1001     | 14      | Lepke sale catalogue | 1935        | 1935      | PROBABLE     | 15      | Kaufmann letter | 1937        | 1937      | POSSIBLE    
+(1 rows)
+
+== Integrity checks (must be 0) ==
+PASS: event without subtype row = 0
+PASS: person/institution party without subtype row = 0
+PASS: family registered as conservator = 0
+PASS: evidence linking claim and period of different objects = 0
+
+== Negative-case checks ==
+PASS: Q1 excludes CMC-1008 gold pendant (overlapping periods)
+PASS: Q1 excludes CMC-1003 marble head (continuous ownership)
+PASS: Q2 excludes CMC-1005 silver bowl (parts in one place)
+PASS: Q2 excludes M2-VASE-1 Member 2 vase (parts in one place)
+PASS: Q2 includes STATUE-1 (parts at 3 institutions)
+PASS: Q3 excludes same-year handover claims 9/10 (ceramic plate 1936)
+PASS: Q3 excludes same-owner claims 1/4
+PASS: Q10 excludes overlapping range claim 16
+PASS: Q7 vase = 4 loans / 6 exhibitions
+PASS: Q7 never-loaned tablet = 0 / 0
+PASS: Q7 mask = 2 loans / 3 exhibitions (touring + research loan)
+PASS: Q8 only the vase (3 restorations, 2 conservators)
+PASS: integrity: event without subtype row
+PASS: integrity: person/institution party without subtype row
+PASS: integrity: family registered as conservator
+PASS: integrity: evidence linking claim and period of different objects
