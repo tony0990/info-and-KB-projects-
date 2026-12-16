@@ -1,0 +1,11 @@
+PASS 1 - subtype type enforced: The INSERT statement conflicted with the FOREIGN KEY constraint "fk_person_party". The conflict occurred in database "MuseumProvenanceDB", table "dbo.party".
+PASS 2 - event year range enforced: The INSERT statement conflicted with the CHECK constraint "ck_event_year_range". The conflict occurred in database "MuseumProvenanceDB", table "dbo.event".
+PASS 3 - event subtype FK enforced: The INSERT statement conflicted with the FOREIGN KEY constraint "fk_acquisition_event_type". The conflict occurred in database "MuseumProvenanceDB", table "dbo.event".
+PASS 4 - recursive self-parent check enforced: The UPDATE statement conflicted with the CHECK constraint "ck_object_not_own_part". The conflict occurred in database "MuseumProvenanceDB", table "dbo.museum_object".
+PASS 5 - claim target check enforced: The INSERT statement conflicted with the CHECK constraint "ck_claim_target". The conflict occurred in database "MuseumProvenanceDB", table "dbo.claim".
+PASS 6 - ongoing period check enforced: The INSERT statement conflicted with the CHECK constraint "ck_period_ongoing". The conflict occurred in database "MuseumProvenanceDB", table "dbo.ownership_period".
+PASS 7 - confidence check enforced: The INSERT statement conflicted with the CHECK constraint "ck_period_certainty". The conflict occurred in database "MuseumProvenanceDB", table "dbo.ownership_period", column 'certainty'.
+PASS 8 - unique start event enforced: Cannot insert duplicate key row in object 'dbo.ownership_period' with unique index 'ux_period_start_event'. The duplicate key value is (99003).
+Constraint test setup and test rows rolled back.
+
+Completion time: 2026-12-16T23:26:42.9222929+02:00
