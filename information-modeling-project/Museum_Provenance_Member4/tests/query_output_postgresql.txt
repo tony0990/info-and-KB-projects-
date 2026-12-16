@@ -4,6 +4,7 @@ CMC-1001 | 1 | Ludwig Kaufmann | Lepke sale catalogue | PROBABLE | 2 | Becker | 
 CMC-1001 | 2 | Becker | Kaufmann letter | POSSIBLE | 3 | German Reich | State inventory | CERTAIN | 1938 | 1939
 CMC-1001 | 2 | Becker | Kaufmann letter | POSSIBLE | 4 | Ludwig Kaufmann | Kaufmann letter | DOUBTFUL | 1937 | 1938
 CMC-1002 | 5 | Ludwig Kaufmann | Lepke sale catalogue | PROBABLE | 6 | Becker | Kaufmann letter | POSSIBLE | 1930 | 1935
+CMC-1002 | 5 | Ludwig Kaufmann | Lepke sale catalogue | PROBABLE | 12 | Weber family | Anna Weber oral interview | DOUBTFUL | 1930 | 1930
 CMC-1008 | 7 | Ludwig Kaufmann | Kaufmann letter | PROBABLE | 8 | German Reich | State inventory | CERTAIN | 1938 | 1940
 
 == Q5 weakly documented periods ==

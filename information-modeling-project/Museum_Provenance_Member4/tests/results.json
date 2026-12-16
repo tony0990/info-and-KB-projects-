@@ -5,8 +5,8 @@
     {
       "id": "Q3",
       "scenario": "Contradicting pairs (claim_a, claim_b)",
-      "expected": "[(1, 2), (2, 3), (2, 4), (5, 6), (7, 8)]",
-      "actual": "[(1, 2), (2, 3), (2, 4), (5, 6), (7, 8)]",
+      "expected": "[(1, 2), (2, 3), (2, 4), (5, 6), (5, 12), (7, 8)]",
+      "actual": "[(1, 2), (2, 3), (2, 4), (5, 6), (5, 12), (7, 8)]",
       "status": "Pass"
     },
     {
@@ -18,9 +18,9 @@
     },
     {
       "id": "Q3-N2",
-      "scenario": "Unknown-start claims 11/12 (no definite core) excluded",
-      "expected": "absent",
-      "actual": "absent",
+      "scenario": "Claim 11 (until about 1920) excluded; claim 12 (until 1930) paired with claim 5",
+      "expected": "11 absent, (5, 12) present",
+      "actual": "11 absent, (5, 12) present",
       "status": "Pass"
     },
     {

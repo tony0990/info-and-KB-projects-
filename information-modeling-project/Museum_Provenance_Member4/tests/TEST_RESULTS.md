@@ -8,9 +8,9 @@ on the team database. PostgreSQL only, matching the team's logical model.
 
 | ID | Scenario | Expected | Actual | Status |
 |---|---|---|---|---|
-| Q3 | Contradicting pairs (claim_a, claim_b) | [(1, 2), (2, 3), (2, 4), (5, 6), (7, 8)] | [(1, 2), (2, 3), (2, 4), (5, 6), (7, 8)] | Pass |
+| Q3 | Contradicting pairs (claim_a, claim_b) | [(1, 2), (2, 3), (2, 4), (5, 6), (5, 12), (7, 8)] | [(1, 2), (2, 3), (2, 4), (5, 6), (5, 12), (7, 8)] | Pass |
 | Q3-N1 | Same-year handover (claims 9/10, plate 1936) excluded | absent | absent | Pass |
-| Q3-N2 | Unknown-start claims 11/12 (no definite core) excluded | absent | absent | Pass |
+| Q3-N2 | Claim 11 (until about 1920) excluded; claim 12 (until 1930) paired with claim 5 | 11 absent, (5, 12) present | 11 absent, (5, 12) present | Pass |
 | Q3-N3 | Same-owner claims 1/4 not paired | absent | absent | Pass |
 | Q5 | Weak periods: 3 and 5 POSSIBLE-only, the rest have no evidence | [3, 5, 6, 8, 9, 10, 11, 16, 17] | [3, 5, 6, 8, 9, 10, 11, 16, 17] | Pass |
 | Q9 | Contradicting claims ordered MEDIUM before LOW | [(2, 'MEDIUM'), (12, 'LOW')] | [(2, 'MEDIUM'), (12, 'LOW')] | Pass |
@@ -31,6 +31,6 @@ on the team database. PostgreSQL only, matching the team's logical model.
 | N12 | Ongoing period with an end year | rejected | rejected | Pass |
 
 Negative cases matter as much as positive ones: the same-year handover (Q3-N1),
-the unknown-start claims (Q3-N2), the same-owner pair (Q3-N3) and the overlapping
+claim 11 (Q3-N2), the same-owner pair (Q3-N3) and the overlapping
 date range (Q10-N1) must NOT appear, and they do not.
 Raw query output is saved in `query_output_postgresql.txt`.

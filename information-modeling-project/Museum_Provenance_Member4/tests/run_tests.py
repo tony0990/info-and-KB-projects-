@@ -71,15 +71,16 @@ def main():
     capture("Q3 contradicting claim pairs", cols, rows)
     pairs = [(r[1], r[5]) for r in rows]
     record("Q3", "Contradicting pairs (claim_a, claim_b)",
-           [(1, 2), (2, 3), (2, 4), (5, 6), (7, 8)], pairs,
-           pairs == [(1, 2), (2, 3), (2, 4), (5, 6), (7, 8)])
+           [(1, 2), (2, 3), (2, 4), (5, 6), (5, 12), (7, 8)], pairs,
+           pairs == [(1, 2), (2, 3), (2, 4), (5, 6), (5, 12), (7, 8)])
     record("Q3-N1", "Same-year handover (claims 9/10, plate 1936) excluded",
            "absent", "absent" if (9, 10) not in pairs else "present",
            (9, 10) not in pairs)
-    record("Q3-N2", "Unknown-start claims 11/12 (no definite core) excluded",
-           "absent",
-           "absent" if all(11 not in p and 12 not in p for p in pairs) else "present",
-           all(11 not in p and 12 not in p for p in pairs))
+    record("Q3-N2", "Claim 11 (until about 1920) excluded; claim 12 (until 1930) paired with claim 5",
+           "11 absent, (5, 12) present",
+           f"11 {'absent' if all(11 not in p for p in pairs) else 'present'}, "
+           f"(5, 12) {'present' if (5, 12) in pairs else 'absent'}",
+           all(11 not in p for p in pairs) and (5, 12) in pairs)
     record("Q3-N3", "Same-owner claims 1/4 not paired",
            "absent", "absent" if (1, 4) not in pairs else "present",
            (1, 4) not in pairs)
