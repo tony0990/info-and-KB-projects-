@@ -48,7 +48,7 @@ real bugs the first SQL Server run found are in the problems log (entries
 | `04-data-and-queries/` | **Deliverable 4 — Data and queries**: integrated sample data (main tables 15–38 rows, including awkward and negative cases), 10 SQL queries + Q2b with results, saved outputs, query documentation |
 | `05-bonus-system-design/` | **Deliverable 5 — Bonus system design** (DOCX + PDF, 6 pages): five services with table ownership for all 17 tables, architecture diagram, cross-service communication (Q2), six design patterns with class diagrams, critical-flow sequence diagram for adding a claim, roles and security; diagram PNGs included |
 | `presentation/` | Unified 8-slide presentation (PPTX + PDF) in the official order, with speaker notes |
-| `06-project-report/` | **Full project report** (DOCX + PDF): the whole workflow from the idea, client questions and diagrams to each member's work, the database, the queries, the bonus and the problems |
+| `06-project-report/` | **Full project report** in Word, PDF and PowerPoint (`Museum_Provenance_Project_Report.docx/.pdf` and the 27-slide `..._Slides.pptx/.pdf`): the whole workflow from the idea, client questions and diagrams to each member's work, the database, the queries, the bonus and the problems |
 | `verification/` | `run_sqlserver.py`: reproduces and checks the saved SQL Server outputs from this package |
 | `run_demo.sh` / `run_demo.ps1` | One-command run scripts |
 

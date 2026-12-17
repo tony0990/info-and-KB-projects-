@@ -419,9 +419,9 @@ def build():
     pic = d.add_paragraph()
     pic.alignment = WD_ALIGN_PARAGRAPH.CENTER
     pic.paragraph_format.space_after = Pt(0)
-    pic.add_run().add_picture(str(IMG / "cover.jpg"), height=Cm(9.2))
+    pic.add_run().add_picture(str(IMG / "cover.jpg"), height=Cm(9.0))
     cr = CREDITS["cover"]
-    R.p(f"The Charioteer of Delphi, Delphi Archaeological Museum — photo {cr['artist']}, {cr['license']}, via Wikimedia Commons",
+    R.p(f"Head of the Charioteer of Delphi, Delphi Archaeological Museum — photo {cr['artist']}, {cr['license']}, via Wikimedia Commons",
         size=7.5, color=GREY, italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, after=8)
     t = d.add_table(rows=0, cols=3)
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -475,8 +475,8 @@ def build():
     # ---------------------------------------------------------------- Α idea
     R.chapter("Α", 1, "The idea: “Whose was it?”", "idea",
               ["A museum must answer who owned each object, and when — without pretending to know more than it does.",
-               "The Parthenon is a fitting start: a monument everyone knows, with a long history of changing hands, "
-               "removals and claims. Our objects are smaller, but the question is the same."])
+               "Zeus of Otricoli, Vatican Museums: a Roman copy of a lost Greek original. Even the king of the gods "
+               "has a provenance: who made him, who owned him, and how he reached the museum."])
     R.h2("The business problem in our own words")
     R.p("A museum looks after about 80,000 objects and wants to know, for each one, who owned it and when. The "
         "history is incomplete and uncertain. A typical object was owned by a family until “about 1920”, sold in "
@@ -816,7 +816,7 @@ def build():
     # ---------------------------------------------------------------- Κ finish
     R.chapter("Κ", 10, "Running it, the submission and what we learned", "parthenon2",
               ["Everything in this report can be reproduced with one command.",
-               "Back to the Parthenon: a structure that lasts because every part carries its share of the load."])
+               "The Parthenon: a structure that lasts because every part carries its share of the load."])
     R.h2("Run and check everything")
     R.p("On any machine with SQL Server (Express is enough) and SSMS, open and execute in order "
         "`02-database-design/01_schema.sql`, `04-data-and-queries/02_sample_data.sql`, `04-data-and-queries/03_queries.sql` "

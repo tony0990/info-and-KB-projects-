@@ -4,8 +4,8 @@ All photos come from Wikimedia Commons and are used under the licence shown.
 
 | File | Original | Author | Licence |
 |---|---|---|---|
-| `cover.jpg` | [Aurige. Musée Delphes. Grèce.png](https://commons.wikimedia.org/wiki/File:Aurige._Mus%C3%A9e_Delphes._Gr%C3%A8ce.png) | Jebulon | CC0 |
-| `idea.jpg` | [Parthenon from west.jpg](https://commons.wikimedia.org/wiki/File:Parthenon_from_west.jpg) | User:Mountain | Public domain |
+| `cover.jpg` | [Wagenlenker von Delphi Gesicht.jpg](https://commons.wikimedia.org/wiki/File:Wagenlenker_von_Delphi_Gesicht.jpg) | Xocolatl | Public domain |
+| `idea.jpg` | [Zeus Otricoli Pio-Clementino Inv257 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Zeus_Otricoli_Pio-Clementino_Inv257_(cropped).jpg) | Unknown (Vatican Museums photo) | Public domain |
 | `questions.jpg` | [Attica 06-13 Athens 02 Archaeological Museum.jpg](https://commons.wikimedia.org/wiki/File:Attica_06-13_Athens_02_Archaeological_Museum.jpg) | A.Savin | CC BY-SA 3.0 |
 | `diagrams.jpg` | [Mycene gold mask 1 NAMA Athens Greece.jpg](https://commons.wikimedia.org/wiki/File:Mycene_gold_mask_1_NAMA_Athens_Greece.jpg) | Jebulon | CC0 |
 | `members.jpg` | [Terracotta Panathenaic prize amphora MET DT5498.jpg](https://commons.wikimedia.org/wiki/File:Terracotta_Panathenaic_prize_amphora_MET_DT5498.jpg) | Kleophrades Painter (vase); photo: The Metropolitan Museum of Art, Open Access | CC0 |
