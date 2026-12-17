@@ -16,10 +16,12 @@ os.makedirs(OUT, exist_ok=True)
 
 NAVY, TEAL, GREY, LIGHT, GOLD, RED = "#1f3a5f", "#0f766e", "#64748b", "#eef4f8", "#b45309", "#b91c1c"
 plt.rcParams["font.family"] = "DejaVu Sans"
+plt.rcParams["svg.fonttype"] = "path"
 
 
 def save(fig, name):
     fig.savefig(os.path.join(OUT, f"{name}.png"), dpi=200, bbox_inches="tight")
+    fig.savefig(os.path.join(OUT, f"{name}.svg"), bbox_inches="tight")  # vector copy for slides/PDFs
     plt.close(fig)
     print("wrote", name)
 

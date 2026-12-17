@@ -2,7 +2,7 @@
 """Draw the three bonus diagrams (architecture, design patterns, critical-flow sequence).
 
 Run: python build_diagrams.py   (needs matplotlib)
-Writes architecture.png, patterns.png and sequence.png next to this file.
+Writes architecture, patterns and sequence as .svg (vector) and .png (300 dpi) next to this file.
 """
 from pathlib import Path
 
@@ -16,6 +16,13 @@ OUT = Path(__file__).resolve().parent
 NAVY, TEAL, PURPLE, ORANGE = "#1F3A5F", "#1A7F8A", "#6B4FA0", "#C8701E"
 BEIGE, LIGHT, PALE, GREY, RED = "#F3EAD8", "#EEF3F7", "#F8FAFC", "#5B6B7B", "#B3261E"
 plt.rcParams["font.family"] = "DejaVu Sans"
+plt.rcParams["svg.fonttype"] = "path"  # text as outlines: the SVG looks the same everywhere
+
+
+def save(fig, name):
+    """Vector SVG (used in Word/PDF, sharp at any zoom) plus a 300-dpi PNG fallback."""
+    fig.savefig(OUT / f"{name}.svg")
+    fig.savefig(OUT / f"{name}.png", dpi=300)
 
 
 def canvas(w, h, inches_w):
@@ -148,7 +155,7 @@ def architecture():
     ax.text(79.8, 2.6, "asynchronous (event via broker,\ncaller does not wait)", fontsize=8, va="center")
     ax.text(2, 3.3, "No payment system: nothing is sold in this story;\nacquisition prices are recorded data, "
             "not transactions.", fontsize=7.5, color=GREY, style="italic", va="center")
-    fig.savefig(OUT / "architecture.png", dpi=170)
+    save(fig, "architecture")
     plt.close(fig)
 
 
@@ -284,7 +291,7 @@ def patterns():
         ax.text(bx + 3.3, y0 + 10.7, n, ha="center", va="center", fontsize=7.5, fontweight="bold", color=NAVY, zorder=4)
         generalize(ax, (bx + 3.3, y0 + 12.9), (x0 + 19 + i * 3.3, sy), dashed=True)
     label(ax, x0 + pw / 2, y0 + 5.3, "state changes, the claim is never deleted", fs=8, color=GREY, bg=None)
-    fig.savefig(OUT / "patterns.png", dpi=170)
+    save(fig, "patterns")
     plt.close(fig)
 
 
@@ -363,7 +370,7 @@ def sequence():
         mark(4, yy, letter)
         ax.text(6.3, yy, text, fontsize=9, va="center", color="black", linespacing=1.3)
         yy -= 2.6 if letter != "B" else 3.3
-    fig.savefig(OUT / "sequence.png", dpi=170)
+    save(fig, "sequence")
     plt.close(fig)
 
 

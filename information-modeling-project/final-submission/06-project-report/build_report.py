@@ -12,6 +12,7 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+matplotlib.rcParams["svg.fonttype"] = "path"
 import matplotlib.pyplot as plt  # noqa: E402
 from docx import Document  # noqa: E402
 from docx.enum.section import WD_SECTION  # noqa: E402
@@ -120,7 +121,8 @@ def workflow(path):
     arr((72, 20.5), (77, 20.5))
     ax.text(52, 7.5, "Every arrow is a hand-over: the next step starts from the saved output of the one before.",
             fontsize=10, color="#" + GREY, style="italic")
-    fig.savefig(path, dpi=170)
+    fig.savefig(path, dpi=300)
+    fig.savefig(Path(path).with_suffix(".svg"))
     plt.close(fig)
 
 
@@ -399,8 +401,8 @@ class Report:
 
 # ============================================================================ content
 def build():
-    meander(GEN / "meander.png")
-    meander(GEN / "meander_thin.png", width_units=150, s=8)
+    meander(GEN / "meander.png", s=40)
+    meander(GEN / "meander_thin.png", width_units=150, s=26)
     workflow(GEN / "workflow.png")
     R = Report()
     d = R.d
@@ -419,7 +421,7 @@ def build():
     pic.paragraph_format.space_after = Pt(0)
     pic.add_run().add_picture(str(IMG / "cover.jpg"), height=Cm(9.2))
     cr = CREDITS["cover"]
-    R.p(f"Bronze god from Cape Artemision, National Archaeological Museum, Athens — photo {cr['artist']}, {cr['license']}",
+    R.p(f"The Charioteer of Delphi, Delphi Archaeological Museum — photo {cr['artist']}, {cr['license']}, via Wikimedia Commons",
         size=7.5, color=GREY, italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, after=8)
     t = d.add_table(rows=0, cols=3)
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -859,7 +861,16 @@ def build():
         "was checked against the model and the saved outputs.", size=8.5, color=GREY, italic=True)
     R.footer()
     R.save()
-    print("wrote", OUT)
+    # every diagram gets its vector (SVG) version, and Word may not compress pictures
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    from sharpen_docx import sharpen
+    er, bonus = ROOT / "02-database-design", ROOT / "05-bonus-system-design" / "diagrams"
+    pairs = [(GEN / "workflow.png", GEN / "workflow.svg")]
+    pairs += [(er / f"{n}.png", er / f"{n}.svg") for n in ("er_diagram_crowsfoot", "er_diagram_chen")]
+    pairs += [(bonus / f"{n}.png", bonus / f"{n}.svg") for n in ("architecture", "patterns", "sequence")]
+    n = sharpen(OUT, [(None, png, svg) for png, svg in pairs])
+    print("wrote", OUT, "-", n, "diagrams in vector form")
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ All photos come from Wikimedia Commons and are used under the licence shown.
 
 | File | Original | Author | Licence |
 |---|---|---|---|
-| `cover.jpg` | [Bronze Zeus or Poseidon NAMA X 15161 Athens Greece.jpg](https://commons.wikimedia.org/wiki/File:Bronze_Zeus_or_Poseidon_NAMA_X_15161_Athens_Greece.jpg) | Jebulon | CC0 |
+| `cover.jpg` | [Aurige. Musée Delphes. Grèce.png](https://commons.wikimedia.org/wiki/File:Aurige._Mus%C3%A9e_Delphes._Gr%C3%A8ce.png) | Jebulon | CC0 |
 | `idea.jpg` | [Parthenon from west.jpg](https://commons.wikimedia.org/wiki/File:Parthenon_from_west.jpg) | User:Mountain | Public domain |
 | `questions.jpg` | [Attica 06-13 Athens 02 Archaeological Museum.jpg](https://commons.wikimedia.org/wiki/File:Attica_06-13_Athens_02_Archaeological_Museum.jpg) | A.Savin | CC BY-SA 3.0 |
 | `diagrams.jpg` | [Mycene gold mask 1 NAMA Athens Greece.jpg](https://commons.wikimedia.org/wiki/File:Mycene_gold_mask_1_NAMA_Athens_Greece.jpg) | Jebulon | CC0 |
