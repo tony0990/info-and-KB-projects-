@@ -47,12 +47,13 @@ were the right way to work in parallel, but nobody owned the seam
 between them until integration.
 
 **How we fixed it:** Member 6 merged all fixtures into one integrated
-dataset on Member 5's schema (the only complete one) and shipped it in
-two dialects generated from a single canonical source: `sqlserver/`
-(T-SQL, Member 5's schema unchanged) and `postgresql/` (faithful
-translation). Queries were rewritten in widely compatible form (CASE
-instead of GREATEST/LEAST, recursive CTE per dialect). The PostgreSQL
-folder was executed end to end; results are saved in `outputs/`.
+dataset on Member 5's schema (the only complete one), generated from a
+single canonical source. Queries were rewritten in widely compatible
+form (CASE instead of GREATEST/LEAST, plain recursive CTE). At first
+the package shipped T-SQL plus a PostgreSQL translation; in the final
+integration the team made **SQL Server the one common DBMS**, converted
+every member's scripts to T-SQL and re-ran them with the same results.
+Saved outputs in `outputs/` come from SQL Server 2022.
 
 **What we learned:** "my part passes its tests" is not "the project
 runs". The DBMS decision belongs in week 1, and integration needs an
@@ -101,7 +102,7 @@ were merged the same way, adapted to Member 5's column shapes.
 test. Renumber and rename deliberately, and write down which role each
 row plays.
 
-## 5. Member 6 — No SQL Server available to verify the T-SQL folder
+## 5. Member 6 — No SQL Server available to verify the T-SQL folder (closed)
 
 **What went wrong:** the build machine has no SQL Server, PostgreSQL or
 Docker installed, so the `sqlserver/` folder could not be executed
@@ -112,14 +113,12 @@ laptop has SSMS.
 machine (8/8 PASS, output saved in the repo), but that environment was
 not available during integration.
 
-**How we fixed it (partially — still open):** the PostgreSQL twin was
-executed for real (throwaway server via `pip install pgserver`), and
-both folders are generated from one canonical dataset/query source so
-the logic cannot drift. The T-SQL uses only widely compatible
-constructs. **Still to do:** one full run of `sqlserver/` on the demo
-laptop before the discussion, compared row by row against
-`outputs/query_results.txt`. This entry stays open until that run is
-saved.
+**How we fixed it:** first the PostgreSQL twin was executed while the
+T-SQL waited; then the whole package ran on SQL Server 2022
+(`verification/run_sqlserver.py`): 30 of 30 checks passed, every row
+identical to the PostgreSQL run. That run found the sqlcmd
+QUOTED_IDENTIFIER problem and the nullable-UNIQUE problem, both logged
+in `../final-submission/03-problems-log/problems_log.md` (entries 6, 7).
 
 **What we learned:** a dual-dialect package is only as verified as its
 least-tested side; say so in the README instead of implying both ran.

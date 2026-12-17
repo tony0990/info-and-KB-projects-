@@ -4,6 +4,10 @@
   Creates the agreed 17-table model. Run this in a dedicated project database.
 */
 
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 SET NOCOUNT ON;
 
 /* Drop child tables before parents so the script can be rerun. */

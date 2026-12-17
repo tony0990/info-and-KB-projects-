@@ -4,7 +4,7 @@
 // Relationship numbers (#n) match the solution document.
 
 Project museum_provenance {
-  database_type: 'PostgreSQL'
+  database_type: 'SQL Server'
   Note: 'Conceptual model by Member 1; logical mapping for Member 5. Years are integers; exact dates only on EXHIBITION.'
 }
 

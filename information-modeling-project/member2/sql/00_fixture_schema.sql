@@ -1,9 +1,14 @@
 -- Minimal tables needed to test Q2, Q2b and Q7. The team schema (01_schema.sql, Member 5) replaces this file.
 -- Foreign keys are table-level on purpose: MySQL 8 / MariaDB silently ignore column-level REFERENCES.
+-- SQL Server (T-SQL) version: converted from the SQLite original for the team's common DBMS.
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 DROP TABLE IF EXISTS loan_exhibition;
 DROP TABLE IF EXISTS loan;
 DROP TABLE IF EXISTS exhibition;
-DROP TABLE IF EXISTS event;
+DROP TABLE IF EXISTS [event];
 DROP TABLE IF EXISTS museum_object;
 DROP TABLE IF EXISTS institution;
 DROP TABLE IF EXISTS party;
@@ -33,7 +38,7 @@ CREATE TABLE institution (
 
 CREATE TABLE museum_object (
     object_id INTEGER PRIMARY KEY,
-    accession_no VARCHAR(60) UNIQUE,
+    accession_no VARCHAR(60),
     title VARCHAR(160) NOT NULL,
     object_type VARCHAR(60),
     parent_object_id INTEGER,
@@ -44,15 +49,16 @@ CREATE TABLE museum_object (
     FOREIGN KEY (holder_id) REFERENCES institution(party_id),
     FOREIGN KEY (current_location_id) REFERENCES location(location_id)
 );
+CREATE UNIQUE INDEX ux_museum_object_accession_no ON museum_object(accession_no) WHERE accession_no IS NOT NULL;
 
-CREATE TABLE event (
+CREATE TABLE [event] (
     event_id INTEGER PRIMARY KEY,
     object_id INTEGER NOT NULL,
     event_type VARCHAR(20) NOT NULL CHECK (event_type IN ('ACQUISITION','LOAN','RESTORATION')),
     year_from INTEGER,
     year_to INTEGER,
     location_id INTEGER,
-    notes TEXT,
+    notes NVARCHAR(MAX),
     UNIQUE (event_id, event_type),
     FOREIGN KEY (object_id) REFERENCES museum_object(object_id),
     FOREIGN KEY (location_id) REFERENCES location(location_id)
@@ -64,7 +70,7 @@ CREATE TABLE loan (
     lender_id INTEGER NOT NULL,
     borrower_id INTEGER NOT NULL,
     insurance_value DECIMAL(14,2),
-    FOREIGN KEY (event_id, event_type) REFERENCES event(event_id, event_type),
+    FOREIGN KEY (event_id, event_type) REFERENCES [event](event_id, event_type),
     FOREIGN KEY (lender_id) REFERENCES party(party_id),
     FOREIGN KEY (borrower_id) REFERENCES institution(party_id)
 );

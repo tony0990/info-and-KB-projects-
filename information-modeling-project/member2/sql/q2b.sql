@@ -1,5 +1,10 @@
 -- Q2b: every part of each Q2 root, with current holder.
-WITH RECURSIVE part_tree AS (
+-- SQL Server (T-SQL) version: converted from the SQLite original for the team's common DBMS.
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
+WITH part_tree AS (
     SELECT root.object_id AS root_id, child.object_id AS part_id, child.holder_id
     FROM museum_object root
     JOIN museum_object child ON child.parent_object_id = root.object_id

@@ -8,6 +8,7 @@
 | Q1 results depended on the database when all dates were unknown. | PostgreSQL and MariaDB sort NULL differently. | NULL bounds are replaced before sorting. |
 | A Q&A answer said counting missing years would give 5 for the vase. | The vase is missing 1940–1945, which is 6 years. | Answer corrected; missing_years column added. |
 | SQL ran on MySQL/MariaDB only. | The shared logical model declares PostgreSQL. | PostgreSQL scripts added; MariaDB variant kept. |
+| Three SQL dialects across the team (SQL Server, PostgreSQL, MariaDB/SQLite). | The team needed one common DBMS for the demo and the final package. | All scripts converted to SQL Server T-SQL (one `sql/` folder) and re-run with `tests/run_tests.py`: 42 of 42 passed. The deferred trigger became delete triggers plus check C1 (SQL Server has no deferred triggers); UNIQUE on nullable columns became filtered unique indexes. |
 | The fixture differed from the shared model (holder, claim columns, subtype tables). | Passing tests did not show compatibility. | Test schema now follows the shared logical model. |
 | Subtype rows did not have to match party_type or event_type. | An institution could be stored as a person. | Discriminator columns with composite foreign keys. |
 | The guide contained Arabic notes. | The submission must be in English. | Translated into English. |

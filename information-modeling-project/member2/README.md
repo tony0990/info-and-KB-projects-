@@ -19,7 +19,7 @@ Museum Provenance (Idea 4). Tasks M2-01 to M2-07.
 python tools/run_tests.py
 ```
 
-`sql/00_fixture_schema.sql` is a small test schema, not the team's `01_schema.sql`. The queries still need a run on the team's schema and sample data. Only SQLite was used for the current results.
+`sql/00_fixture_schema.sql` is a small test schema, not the team's `01_schema.sql`. All SQL is SQL Server T-SQL (the team's common DBMS); the runner needs SQL Server, ODBC Driver 17/18 for SQL Server and `pip install pyodbc`, and recreates a test database `m2_test`. The current results come from SQL Server 2022 and match the first SQLite run row for row. Q2, Q2b and Q7 also run on the team's schema and sample data in `../final-submission/` (verified there).
 
 To redraw the figures: `python tools/build_figures.py` (needs Playwright with Chromium).
 

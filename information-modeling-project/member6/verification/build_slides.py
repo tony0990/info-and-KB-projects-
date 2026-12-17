@@ -60,22 +60,23 @@ slide(
     "at 3 institutions, chest 2 at 2, statue 4 at 3; the silver bowl "
     "is absent, parts in one place. Q3: six pairs; the ceramic plate "
     "same-year handover 1936 is absent. Full saved output in "
-    "outputs/query_results.txt; same data runs on SQL Server or "
-    "PostgreSQL.",
+    "outputs/query_results.txt, from a real run on SQL Server, our one "
+    "common database.",
     "Member 6 · Data & demo · part 7")
 
 slide(
     "Two problems we actually hit",
     [("Four dialects, no integration.", 30, True),
      ("Fixtures passed alone; nothing ran together. "
-      "→ One dataset, two dialects, single source.", 24, False),
+      "→ One dataset, one DBMS (SQL Server), single source.", 24, False),
      ("Plan numbers ≠ executed numbers.", 30, True),
      ("Q3 is 6 pairs, not 5 — a NULL-start bug hid a real contradiction. "
       "→ Only saved output is quoted.", 24, False)],
     "Two problems from our log. First, every member tested on a "
     "different database - SQL Server, PostgreSQL, MariaDB, SQLite - so "
     "each part passed alone and nothing ran together. We merged into "
-    "one dataset shipped in two dialects from a single source. Second, "
+    "one dataset from a single source and moved every script to SQL "
+    "Server, our one common database. Second, "
     "the plan numbers were stale: Q3 returns six pairs, not five. Since "
     "then we only quote numbers from saved output. A part passing its "
     "own tests is not the project working.",

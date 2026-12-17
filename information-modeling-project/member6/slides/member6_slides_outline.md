@@ -41,17 +41,16 @@ Speaker script (~2.5 minutes, while running the scripts):
 > though its start year is unknown.
 >
 > The full run — all ten queries, row counts and the negative-case
-> checks — is saved in outputs/query_results.txt, and the same data
-> and queries run on SQL Server or PostgreSQL, whichever is on this
-> laptop."
+> checks — is saved in outputs/query_results.txt, from a real run on
+> SQL Server, our one common database."
 
 Demo checklist before entering the room:
 
 - [ ] Database created and loaded (01 → 02) on the demo laptop
 - [ ] `03_queries.sql` open, Q1/Q2/Q3 easy to reach
 - [ ] `outputs/query_results.txt` open as backup if the laptop fails
-- [ ] One full run of the chosen dialect done and compared with the
-      saved output (especially if SQL Server — see README)
+- [ ] One full run on the demo laptop's SQL Server
+      (`python verification/run_sqlserver.py` → ALL 30 CHECKS PASSED)
 - [ ] Constraint tests ready if asked (8 PASS lines)
 
 ## Slide 2 — "Two problems we actually hit" (part 8, with Member 1)
@@ -59,7 +58,7 @@ Demo checklist before entering the room:
 On screen:
 
 - **Four dialects, no integration.** Fixtures passed; nothing ran
-  together. → One dataset, two dialects, generated from a single source.
+  together. → One dataset, one DBMS (SQL Server), generated from a single source.
 - **Plan numbers ≠ executed numbers.** Q3 was 6 pairs, not 5.
   → Only saved output is quoted.
 
@@ -68,7 +67,8 @@ Speaker script (~1 minute):
 > "Two problems from our log. First, every member tested on a different
 > database — SQL Server, PostgreSQL, MariaDB, SQLite — so each part
 > passed alone and nothing ran together. We fixed it by merging into
-> one dataset shipped in two dialects from a single source. Second, the
+> one dataset from a single source and converting every script to SQL
+> Server, our one common database. Second, the
 > numbers in our plan document were stale: Q3 returns six contradicting
 > pairs, not five, because fixing a NULL-start bug revealed a real
 > contradiction. Since then we only quote numbers from saved output.

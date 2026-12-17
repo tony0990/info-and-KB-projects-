@@ -6,6 +6,10 @@
   01_schema.sql and 02_sample_data.sql.
 */
 
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 -- =====================================================================
 -- Q1  Ownership gaps of more than 5 years, 1933-1945 (REQUIRED, M3-05)
 -- Adapted from Member 3 (04_q1_definite_gaps.sql). DEFINITE gaps only:

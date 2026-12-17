@@ -1,4 +1,4 @@
-SQLite 3.45.1, fixture data (not the team's final sample data)
+Microsoft SQL Server 2022 (RTM-GDR) (KB5136059) - 16.0.1230.4 (X64), fixture data (not the team's final sample data)
 
 == q2 ==
 object_id | title | holder_count
@@ -36,5 +36,5 @@ location_is_own_parent | 0
 location_parent_not_higher_level | 0
 duplicate_loan_exhibition_link | 0
 
-constraint test: loan on a RESTORATION event rejected (FOREIGN KEY constraint failed)
+constraint test: loan on a RESTORATION event rejected (The INSERT statement conflicted with the FOREIGN KEY constraint "FK__loan__4F7CD00D")
 ALL TESTS PASSED

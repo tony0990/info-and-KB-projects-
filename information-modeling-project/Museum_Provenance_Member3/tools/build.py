@@ -3,7 +3,7 @@ import os, re, json, base64
 from html import escape as e
 import content as C
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); D=f'{ROOT}/diagrams'
-PG=f'{ROOT}/sql/postgresql'
+PG=f'{ROOT}/sql'
 def sql(n): return open(f'{PG}/{n}').read().strip()
 R=json.load(open(f'{ROOT}/tests/results.json'))['results']
 QS=[('Q1: definite gaps','04_q1_definite_gaps.sql'),('Q1P: possible gaps','05_q1p_possible_gaps.sql'),('Q4: full provenance','06_q4_provenance.sql'),
@@ -18,7 +18,7 @@ DATES=[("Confirmed (definite) gap","No period could cover these years, even at i
 ("Adopted gap rule","Team convention: gap_to − gap_from > 5. Recommendation for team discussion: switch to missing_years > 5, which lists only gaps of six or more uncovered calendar years.")]
 INTEGRITY=[("Date order; ongoing has no end","CHECK","Both"),("Only acquisitions start or end a period, for the same object","Foreign keys","Both"),
 ("One start and one end period per event","UNIQUE","Both"),("An event cannot start and end the same period","CHECK","Both"),
-("A subtype row matches event_type; no second subtype","Composite foreign key","Both"),("Every event has a subtype row","Deferred trigger","PostgreSQL; MariaDB: transaction + check C1"),
+("A subtype row matches event_type; no second subtype","Composite foreign key","Both"),("Every event has a subtype row","Triggers on subtype delete + check C1","SQL Server (no deferred triggers)"),
 ("PERSON and INSTITUTION match party_type","Composite foreign key","Both"),("A conservator is not a FAMILY","Check query C2","Application"),
 ("Overlapping periods","Allowed by design","—"),("A loan does not change the owner","No period can reference a loan","Both")]
 NORM=[("1NF","Every column is atomic; several conservators are rows in restoration_conservator, not a list."),
@@ -33,8 +33,8 @@ LIMITS=["Member 5's 01_schema.sql and Member 6's sample data were not available.
 "holder_id records current custody only and references institution, so a private person cannot be a holder.",
 "Query B compares certain cores only; claims with a missing core bound are not paired."]
 def testrows():
-    return [(k,v['scen'],v['exp'],f"PG: {v['pg_m3'][0]} | MariaDB: {v['my_m3'][0]}",'Pass' if v['pg_m3'][1] and v['my_m3'][1] else 'FAIL') for k,v in R.items()]
-METHOD="Executed on PostgreSQL 16 and MariaDB 10.11 against the test fixture (tests/run_tests.py). These are fixture results, not integration results. Gaps are written (from, to, difference, missing years). Ids ending in p test Q1P."
+    return [(k,v['scen'],v['exp'],v['sqlserver'][0],'Pass' if v['sqlserver'][1] else 'FAIL') for k,v in R.items()]
+METHOD="Executed on SQL Server 2022 against the test fixture (tests/run_tests.py). These are fixture results, not integration results. Gaps are written (from, to, difference, missing years). Ids ending in p test Q1P."
 SCRIPT=[("Slide 1 · about 30 s","I own the people, the time and the events. An owner is a PARTY: a person, an institution or a family. An ownership period links one object to one owner. Its start and end are each a range of years, with a certainty level."),
 ("Slide 2 · about 25 s","Events are what happen to an object. Only an acquisition moves legal ownership. A loan moves custody, and a restoration is treatment. One sale can end the seller's period and start the buyer's."),
 ("Slide 3 · about 35 s","This is our bronze vase on test data. A family owned it until about 1920. It was sold in 1935 or 1937, confiscated from Becker in 1938, and after 1939 we have nothing until after the war. That gap is not stored; Query 1 calculates it. Over to Member 4, for the sources.")]
@@ -69,7 +69,7 @@ def doc_html():
     "<h2>6. Logical relational model</h2><p>Underlined = primary key, italic = foreign key. ownership_period also has composite keys (start_event_id, object_id) and (end_event_id, object_id) → event.</p>"+tb(['Relation'],[(x,) for x in C.LOGICAL],raw=True),
     fig('Logical model: PARTY','logical_party'),fig('Logical model: OWNERSHIP_PERIOD','logical_ownership'),fig('Logical model: EVENT','logical_event'),
     "<h3>Integrity enforcement</h3>",tb(['Rule','Mechanism','Platform'],INTEGRITY,[50,26,24]),"<h3>Normalization</h3>",tb(['Form','Check'],NORM,[20,80]),
-    "<h2>7. SQL queries (PostgreSQL)</h2><p>MariaDB versions are in sql/mariadb; only the aggregate functions differ.</p>","<h3>How Q1 works</h3>",tb(['Step','SQL','Meaning'],C.Q1,[15,35,50])]
+    "<h2>7. SQL queries (SQL Server)</h2><p>All scripts are T-SQL, the team's common DBMS.</p>","<h3>How Q1 works</h3>",tb(['Step','SQL','Meaning'],C.Q1,[15,35,50])]
     for t,n in QS: h.append(f"<h3>{t}</h3><pre>{hl(sql(n))}</pre>")
     for q,t,pts,exp in C.QUERIES: h.append(f"<h3>{q} explained</h3><ul>"+''.join(f'<li>{e(x)}</li>' for x in pts)+f"</ul><p>Expected on test data: {e(exp)}</p>")
     h+=["<h2>8. Edge cases and assumptions</h2><p>Overlaps are competing reconstructions. A long period hides a short one inside it. An object with no periods has a gap across the whole window. The vase timeline on the next page shows these on test data.</p>",
@@ -127,7 +127,7 @@ def word():
         else:
             from PIL import Image
             a,b=Image.open(f'{D}/{n}.png').size; d.add_picture(f'{D}/{n}.png',**({'width':Cm(25)} if a/b>25/14.5 else {'height':Cm(14.5)}))
-    d.add_heading('Queries (PostgreSQL)',1)
+    d.add_heading('Queries (SQL Server)',1)
     for t,n in QS[:5]:
         d.add_heading(t,2); r=d.add_paragraph().add_run(sql(n)); r.font.name='Consolas'; r.font.size=Pt(9)
     d.add_heading('Testing',1); d.add_paragraph(METHOD); table(['ID','Scenario','Status'],[(r[0],r[1],r[4]) for r in testrows()],[10,75,15])

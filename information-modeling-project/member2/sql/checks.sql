@@ -1,6 +1,11 @@
 -- Fixture sanity checks: every violation_count should be 0 on the fixture.
+-- SQL Server (T-SQL) version: converted from the SQLite original for the team's common DBMS.
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 SELECT 'loan_without_loan_event' AS check_name, COUNT(*) AS violation_count
-FROM loan l LEFT JOIN event e ON e.event_id=l.event_id AND e.event_type='LOAN'
+FROM loan l LEFT JOIN [event] e ON e.event_id=l.event_id AND e.event_type='LOAN'
 WHERE e.event_id IS NULL
 UNION ALL
 SELECT 'borrower_not_institution', COUNT(*) FROM loan l

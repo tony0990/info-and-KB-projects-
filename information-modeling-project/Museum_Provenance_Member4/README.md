@@ -10,7 +10,7 @@ The idea: what sources say (claims) is stored apart from what the museum conclud
 | docs/ | Technical documentation (PDF) and solution sections (Word, for Member 1 to merge) |
 | presentation/ | Slides (PPTX, 4 slides incl. Q3 backup) |
 | diagrams/ | Conceptual (Chen, Crow's Foot), logical model, vase claims, core overlap (PNG), plus editable draw.io source |
-| sql/ | Numbered PostgreSQL scripts: test schema, test data, Q3/Q5/Q9/Q10, integrity checks |
+| sql/ | Numbered SQL Server (T-SQL) scripts: test schema, test data, Q3/Q5/Q9/Q10, integrity checks |
 | tests/ | Test runner, results (21 of 21 passed) and raw query output |
 | tools/ | content.py (single text source), diagrams.py, build.py - rebuild everything |
 
@@ -20,22 +20,24 @@ The test schema and data are invented. Use an empty database, never the team dat
 It reuses Member 3's test rows so both parts tell the same vase story, and it is complete for Member 4 (source reliability, claim wording/page_ref,
 target constraint), so Q9 and Q10 can actually run on it.
 
-PostgreSQL:
+SQL Server (the team's common DBMS, 2016 or later). In SSMS create a database `m4_test`
+and execute the files in order; or with sqlcmd:
 
-    createdb m4_test
-    for f in sql/*.sql; do psql -v ON_ERROR_STOP=1 -d m4_test -f "$f"; done
+    sqlcmd -S localhost -E -C -Q "CREATE DATABASE m4_test"
+    for f in sql/*.sql; do sqlcmd -S localhost -E -C -I -b -d m4_test -i "$f"; done
 
-PostgreSQL only, matching the team's logical model. No second dialect copy.
+SQL Server only. No second dialect copy.
 
 Against the team database, run only the query files (03-07). Column names follow the
 team's logical model (`claim.owner_party_id`, `ownership_period.owner_id`).
 
 ## Tests and rebuild
 
-`python tests/run_tests.py` needs `pip install pgserver psycopg2-binary`; it starts a
-throwaway PostgreSQL instance, loads the fixture and checks the queries, the negative
-cases and 12 inserts that must be rejected. Executed on PostgreSQL 16: 21 of 21
-passed.
+`python tests/run_tests.py` needs SQL Server, ODBC Driver 17/18 for SQL Server and
+`pip install pyodbc`; it recreates the test database `m4_test`, loads the fixture and checks
+the queries, the negative cases and 12 inserts that must be rejected. Executed on SQL Server
+2022: 21 of 21 passed (first run on PostgreSQL 16, also 21 of 21). The PDF/Word/slides in
+docs/ and presentation/ were rebuilt after the switch (commands below).
 
 Rebuild documents, diagrams and slides:
 

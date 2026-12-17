@@ -1,31 +1,23 @@
 # Member 6 — Data & demo (Museum Provenance, Idea 4)
 
-**Quick decision (read this first):** if the demo laptop has **SSMS / SQL
-Server**, run the `sqlserver/` folder; if it has **pgAdmin / PostgreSQL**,
-run the `postgresql/` folder. The schema, sample data, query logic and
-expected results are identical in both — only the SQL dialect differs.
-
-Why two folders? The team never settled the final DBMS: Member 5's
-complete 17-table schema is SQL Server T-SQL (and was actually run),
-while Members 1/3/4 worked in PostgreSQL. Rather than gamble on the demo
-laptop, this package ships both, generated from one canonical dataset
-(`verification/build_data_and_queries.py`), so the demo works either way.
+**Database: SQL Server (T-SQL)** — the team's one common DBMS. Run the
+four files in `sqlserver/` in SSMS or with sqlcmd. An earlier PostgreSQL
+copy of the same files was removed when the team settled on SQL Server
+(same schema, data, logic and results; it remains in the git history).
 
 ## What's inside
 
 | Path | What it is |
 |---|---|
-| `REVIEW.md` | Review of Members 1–5, integration gaps, brief checklist, decisions for the team |
-| `sqlserver/` | `01_schema.sql` + `04_constraint_tests.sql` (Member 5's originals, unchanged), `02_sample_data.sql`, `03_queries.sql` (Q1–Q10 + Q2b in T-SQL) |
-| `postgresql/` | Same four files in PostgreSQL (schema faithfully translated from Member 5's) |
-| `outputs/query_results.txt` | Saved results from an actual PostgreSQL 16.2 run, with row counts and negative-case checks |
+| `REVIEW.md` | Review of Members 1–5, integration gaps, brief checklist, decisions for the team (written before the SQL Server decision) |
+| `sqlserver/` | `01_schema.sql` + `04_constraint_tests.sql` (Member 5's, with the `QUOTED_IDENTIFIER` header), `02_sample_data.sql`, `03_queries.sql` (Q1–Q10 + Q2b) |
+| `outputs/query_results.txt` | Saved results from an actual SQL Server 2022 run, with row counts and negative-case checks |
 | `outputs/constraint_tests.txt` | The 8 must-fail constraint tests, actual run output |
 | `queries_documentation.md` | Every query: question, SQL, result, one sentence on why it is right (M6-03) |
 | `problems_log.md` | Problems log (M6-04): Member 2's entry + real integration problems + slots for the other members |
 | `slides/` | Member 6 demo slides outline + speaker script (parts 7–8) |
 | `run_demo.ps1` / `run_demo.sh` | One-command run scripts (see below) |
-| `verification/` | How the outputs were produced and how to reproduce them |
-| `Member6_Guide_AR.pdf` | Arabic (Egyptian dialect) guide for Sarah: her tasks, the data case by case, queries, demo script, expected TA questions |
+| `verification/` | `run_sqlserver.py` (reproduces the outputs), `build_data_and_queries.py` (generates the data and queries) |
 
 ## Run it
 
@@ -33,42 +25,24 @@ Order is always: **01 schema → 02 sample data → 03 queries → 04 constraint
 tests**. Re-running is safe: `01_schema.sql` drops and recreates the 17
 tables, so start from 01 every time.
 
-### SQL Server (SSMS or sqlcmd)
-
 In SSMS: create/select a dedicated database (e.g. `MuseumProvenanceDB`),
 then open and execute the four files in `sqlserver/` in order. The query
-results must match `outputs/query_results.txt` row for row
-(`is_ongoing` shows as `1/0` instead of `true/false`).
+results must match `outputs/query_results.txt` row for row.
 
-With sqlcmd (from this folder):
+With sqlcmd (from this folder; `-I` = QUOTED_IDENTIFIER on, `-b` = stop on error):
 
 ```powershell
-sqlcmd -S localhost -E -d MuseumProvenanceDB -i sqlserver\01_schema.sql
-sqlcmd -S localhost -E -d MuseumProvenanceDB -i sqlserver\02_sample_data.sql
-sqlcmd -S localhost -E -d MuseumProvenanceDB -i sqlserver\03_queries.sql -o outputs\query_results_sqlserver.txt
-sqlcmd -S localhost -E -d MuseumProvenanceDB -i sqlserver\04_constraint_tests.sql
+sqlcmd -S localhost -E -C -Q "CREATE DATABASE MuseumProvenanceDB"
+sqlcmd -S localhost -E -C -I -b -d MuseumProvenanceDB -i sqlserver\01_schema.sql
+sqlcmd -S localhost -E -C -I -b -d MuseumProvenanceDB -i sqlserver\02_sample_data.sql
+sqlcmd -S localhost -E -C -I -b -W -d MuseumProvenanceDB -i sqlserver\03_queries.sql -o outputs\query_results_sqlcmd.txt
+sqlcmd -S localhost -E -C -I -b -d MuseumProvenanceDB -i sqlserver\04_constraint_tests.sql
 ```
 
-Or one command: `.\run_demo.ps1 -Dialect sqlserver`
+Or one command: `.\run_demo.ps1` (Windows) / `./run_demo.sh`, or the full
+automatic check: `python verification\run_sqlserver.py`.
 
-### PostgreSQL (pgAdmin or psql)
-
-In pgAdmin: create a database (e.g. `museum_provenance`), open the Query
-Tool, and execute the four files in `postgresql/` in order.
-
-With psql (from this folder):
-
-```bash
-createdb museum_provenance
-psql -v ON_ERROR_STOP=1 -d museum_provenance -f postgresql/01_schema.sql
-psql -v ON_ERROR_STOP=1 -d museum_provenance -f postgresql/02_sample_data.sql
-psql -v ON_ERROR_STOP=1 -d museum_provenance -f postgresql/03_queries.sql -o outputs/query_results_postgresql.txt
-psql -d museum_provenance -f postgresql/04_constraint_tests.sql
-```
-
-Or one command: `./run_demo.sh postgresql`
-
-## Expected results (both dialects)
+## Expected results
 
 | Query | Rows | Headline |
 |---|---|---|
@@ -92,19 +66,17 @@ period_evidence 29, loan_exhibition 14, restoration_conservator 12.
 nature — they only hold rows for parties/events that have that subtype
 or link.)
 
-## Verification status — read before quoting numbers
+## Verification status
 
-- The saved outputs come from an **actual PostgreSQL 16.2 run** of the
-  `postgresql/` folder (throwaway server via the pip package `pgserver`;
-  no PostgreSQL or SQL Server is installed on the build machine).
-  Reproduce with `verification/run_postgresql.py`.
-- The `sqlserver/` folder was **not** executed here (no SQL Server
-  available). Its schema and constraint tests are Member 5's originals,
-  which Member 5 did run (8/8 PASS, saved output in the repo). The
-  sample data and queries are generated from the same canonical source
-  as the PostgreSQL versions and use widely compatible T-SQL (no
-  GREATEST/LEAST, `is_ongoing = 1`, T-SQL recursive CTE without the
-  RECURSIVE keyword), but the team should still do one full run on the
-  demo laptop before the discussion and compare against
-  `outputs/query_results.txt`.
-
+- The saved outputs in `outputs/` come from an **actual SQL Server 2022 run**
+  of the `sqlserver/` folder: `python verification/run_sqlserver.py`
+  (needs SQL Server, ODBC Driver 17/18 for SQL Server and `pip install pyodbc`).
+  30 of 30 checks passed: row counts, Q1–Q10 + Q2b row counts, negative
+  cases, integrity checks and the 8 constraint tests.
+- Every result row is identical to the earlier PostgreSQL 16.2 run of the
+  former `postgresql/` folder (removed when the team chose SQL Server as the
+  one common DBMS; it is still in the git history). Only `is_ongoing` shows
+  `1/0` instead of `true/false`.
+- `verification/build_data_and_queries.py` regenerates `02_sample_data.sql`
+  and `03_queries.sql` from the canonical dataset; its output is identical to
+  the files in `../final-submission/`.

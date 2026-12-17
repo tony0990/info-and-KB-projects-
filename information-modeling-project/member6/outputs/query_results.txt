@@ -1,7 +1,6 @@
-Museum Provenance - Member 6 query results (Q1-Q10 + Q2b)
-Produced by an actual run on PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit
-Files: postgresql/01_schema.sql, 02_sample_data.sql, 03_queries.sql (throwaway server via pip package pgserver).
-The sqlserver/ folder holds the same schema, data and query logic in T-SQL; on SQL Server the same rows must come back (is_ongoing shows as 1/0 instead of true/false).
+Museum Provenance - query results (Q1-Q10 + Q2b)
+Produced by an actual run on Microsoft SQL Server 2022 (RTM-GDR) (KB5136059) - 16.0.1230.4 (X64)
+Database: MuseumProvenanceDB. Files: 02-database-design/01_schema.sql, 04-data-and-queries/02_sample_data.sql and 03_queries.sql (verification/run_sqlserver.py).
 
 == Row counts ==
 location: 24
@@ -69,20 +68,20 @@ CMC-1008     | 7       | Ludwig Kaufmann | Kaufmann letter      | PROBABLE     |
 == Q4 ==
 period_id | owner            | start_from | start_to | end_from | end_to | is_ongoing | certainty | supported_by                                                                           | contradicted_by              
 ----------+------------------+------------+----------+----------+--------+------------+-----------+----------------------------------------------------------------------------------------+------------------------------
-1         | Weber family     | NULL       | NULL     | 1915     | 1925   | False      | PROBABLE  | #11 Weber inventory (CERTAIN)                                                          | NULL                         
-2         | Ludwig Kaufmann  | 1935       | 1937     | 1937     | 1937   | False      | POSSIBLE  | #1 Lepke sale catalogue (PROBABLE)                                                     | #2 Kaufmann letter (POSSIBLE)
-3         | Hans Becker      | 1937       | 1937     | 1938     | 1938   | False      | PROBABLE  | #2 Kaufmann letter (POSSIBLE)                                                          | NULL                         
-4         | German Reich     | 1938       | 1938     | 1939     | 1939   | False      | CERTAIN   | #3 State inventory (CERTAIN)                                                           | NULL                         
-5         | Galerie Hartmann | 1952       | 1952     | 1960     | 1960   | False      | DOUBTFUL  | #13 Anna Weber oral interview (POSSIBLE); #35 Galerie Hartmann invoice copy (POSSIBLE) | NULL                         
-6         | City Museum      | 1960       | 1960     | NULL     | NULL   | True       | CERTAIN   | #18 City Museum accession register (CERTAIN)                                           | NULL                         
+1         | Weber family     | NULL       | NULL     | 1915     | 1925   | 0          | PROBABLE  | #11 Weber inventory (CERTAIN)                                                          | NULL                         
+2         | Ludwig Kaufmann  | 1935       | 1937     | 1937     | 1937   | 0          | POSSIBLE  | #1 Lepke sale catalogue (PROBABLE)                                                     | #2 Kaufmann letter (POSSIBLE)
+3         | Hans Becker      | 1937       | 1937     | 1938     | 1938   | 0          | PROBABLE  | #2 Kaufmann letter (POSSIBLE)                                                          | NULL                         
+4         | German Reich     | 1938       | 1938     | 1939     | 1939   | 0          | CERTAIN   | #3 State inventory (CERTAIN)                                                           | NULL                         
+5         | Galerie Hartmann | 1952       | 1952     | 1960     | 1960   | 0          | DOUBTFUL  | #13 Anna Weber oral interview (POSSIBLE); #35 Galerie Hartmann invoice copy (POSSIBLE) | NULL                         
+6         | City Museum      | 1960       | 1960     | NULL     | NULL   | 1          | CERTAIN   | #18 City Museum accession register (CERTAIN)                                           | NULL                         
 (6 rows)
 
 == Q5 ==
 period_id | accession_no | title                    | owner            | start_from | start_to | end_from | end_to | is_ongoing | certainty
 ----------+--------------+--------------------------+------------------+------------+----------+----------+--------+------------+----------
-3         | CMC-1001     | Bronze vase              | Hans Becker      | 1937       | 1937     | 1938     | 1938   | False      | PROBABLE 
-5         | CMC-1001     | Bronze vase              | Galerie Hartmann | 1952       | 1952     | 1960     | 1960   | False      | DOUBTFUL 
-17        | CMC-1009     | Ink drawing of a harbour | Anna Weber       | 1946       | 1946     | NULL     | NULL   | True       | PROBABLE 
+3         | CMC-1001     | Bronze vase              | Hans Becker      | 1937       | 1937     | 1938     | 1938   | 0          | PROBABLE 
+5         | CMC-1001     | Bronze vase              | Galerie Hartmann | 1952       | 1952     | 1960     | 1960   | 0          | DOUBTFUL 
+17        | CMC-1009     | Ink drawing of a harbour | Anna Weber       | 1946       | 1946     | NULL     | NULL   | 1          | PROBABLE 
 (3 rows)
 
 == Q6 ==
@@ -155,7 +154,19 @@ PASS: person/institution party without subtype row = 0
 PASS: family registered as conservator = 0
 PASS: evidence linking claim and period of different objects = 0
 
-== Negative-case checks ==
+== Checks ==
+PASS: row counts match the documented counts
+PASS: Q1 returns 4 rows
+PASS: Q2 returns 3 rows
+PASS: Q2b returns 11 rows
+PASS: Q3 returns 6 rows
+PASS: Q4 returns 6 rows
+PASS: Q5 returns 3 rows
+PASS: Q6 returns 2 rows
+PASS: Q7 returns 33 rows
+PASS: Q8 returns 1 rows
+PASS: Q9 returns 2 rows
+PASS: Q10 returns 1 rows
 PASS: Q1 excludes CMC-1008 gold pendant (overlapping periods)
 PASS: Q1 excludes CMC-1003 marble head (continuous ownership)
 PASS: Q2 excludes CMC-1005 silver bowl (parts in one place)

@@ -1,0 +1,31 @@
+Member 4 query output on Microsoft SQL Server 2022 (RTM-GDR) (KB5136059) - 16.0.1230.4 (X64)
+
+== Q3 contradicting claim pairs ==
+accession_no | claim_a | owner_a | source_a | confidence_a | claim_b | owner_b | source_b | confidence_b | overlap_from | overlap_to
+CMC-1001 | 1 | Ludwig Kaufmann | Lepke sale catalogue | PROBABLE | 2 | Becker | Kaufmann letter | POSSIBLE | 1936 | 1938
+CMC-1001 | 2 | Becker | Kaufmann letter | POSSIBLE | 3 | German Reich | State inventory | CERTAIN | 1938 | 1939
+CMC-1001 | 2 | Becker | Kaufmann letter | POSSIBLE | 4 | Ludwig Kaufmann | Kaufmann letter | DOUBTFUL | 1937 | 1938
+CMC-1002 | 5 | Ludwig Kaufmann | Lepke sale catalogue | PROBABLE | 6 | Becker | Kaufmann letter | POSSIBLE | 1930 | 1935
+CMC-1002 | 5 | Ludwig Kaufmann | Lepke sale catalogue | PROBABLE | 12 | Weber family | Anna Weber oral interview | DOUBTFUL | 1930 | 1930
+CMC-1008 | 7 | Ludwig Kaufmann | Kaufmann letter | PROBABLE | 8 | German Reich | State inventory | CERTAIN | 1938 | 1940
+
+== Q5 weakly documented periods ==
+period_id | accession_no | title | owner | start_from | start_to | end_from | end_to | is_ongoing | certainty
+3 | CMC-1001 | Bronze vase | Becker | 1937 | 1937 | 1938 | 1938 | 0 | PROBABLE
+5 | CMC-1001 | Bronze vase | Galerie Hartmann | 1952 | 1952 | 1960 | 1960 | 0 | DOUBTFUL
+6 | CMC-1001 | Bronze vase | City Museum | 1960 | 1960 |  |  | 1 | CERTAIN
+8 | CMC-1002 | Carved ivory panel | City Museum | 1946 | 1946 |  |  | 1 | CERTAIN
+9 | CMC-1003 | Marble head | City Museum | 1900 | 1900 |  |  | 1 | CERTAIN
+10 | CMC-1004 | Painted wooden chest | City Museum | 1910 | 1910 |  |  | 1 | CERTAIN
+11 | CMC-1005 | Silver bowl | City Museum | 1925 | 1925 |  |  | 1 | CERTAIN
+16 | CMC-1008 | Gold pendant | City Museum | 1946 | 1946 |  |  | 1 | CERTAIN
+17 | CMC-1009 | Ink drawing of a harbour | Anna Weber | 1946 | 1946 |  |  | 1 | CERTAIN
+
+== Q9 claims contradicting accepted periods ==
+accession_no | period_id | accepted_owner | claim_id | claimed_owner | confidence | source_title | reliability
+CMC-1001 | 2 | Ludwig Kaufmann | 2 | Becker | POSSIBLE | Kaufmann letter | MEDIUM
+CMC-1002 | 7 | Ludwig Kaufmann | 12 | Weber family | DOUBTFUL | Anna Weber oral interview | LOW
+
+== Q10 two dates claimed for one event ==
+event_id | event_type | accession_no | claim_a | source_a | year_a_from | year_a_to | confidence_a | claim_b | source_b | year_b_from | year_b_to | confidence_b
+9 | ACQUISITION | CMC-1001 | 14 | Lepke sale catalogue | 1935 | 1935 | PROBABLE | 15 | Kaufmann letter | 1937 | 1937 | POSSIBLE

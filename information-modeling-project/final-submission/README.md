@@ -21,34 +21,35 @@ Names and student IDs are on the cover page of the solution document.
 
 ## Database decision
 
-**PostgreSQL is the submitted and verified version.** The team's logical
-model declares PostgreSQL, Members 3 and 4 built and tested their queries
-on it, and the integrated database in this package was executed end to end
-on PostgreSQL 16.2 (schema, sample data, Q1–Q10 + Q2b, and the 8
-constraint tests), with the saved outputs in
-`04-data-and-queries/outputs/`.
+**SQL Server (T-SQL) is the team's one common DBMS**, and the whole package
+was executed end to end on **SQL Server 2022**: schema, sample data,
+Q1–Q10 + Q2b, 4 integrity checks, the negative cases and the 8 constraint
+tests (`verification/run_sqlserver.py`: 30 of 30 checks passed). The saved
+outputs are in `04-data-and-queries/outputs/`.
 
-An equivalent **SQL Server (T-SQL)** version is included alongside
-(`sqlserver/` folders) because Member 5's original 17-table schema was
-written and run in T-SQL (8/8 constraint tests passed on SQL Server). The
-schema, sample data, query logic and expected results are identical; only
-the dialect differs. If the demo laptop has SSMS instead of pgAdmin, run
-the `sqlserver/` files and compare against the saved PostgreSQL outputs
-row for row (`is_ongoing` shows as `1/0` instead of `true/false`). The
-T-SQL folder still needs that one confirmation run on a real SQL Server;
-this is documented openly in the problems log (entry 5).
+Why SQL Server: Member 5's complete 17-table schema was written and tested
+in T-SQL, and SSMS is what the lab and the demo laptop have. The members
+had tested their parts in four dialects (SQL Server, PostgreSQL, MariaDB,
+SQLite). In the final integration every member's scripts were converted to
+T-SQL and re-run with the same results (Member 2: same rows as on SQLite;
+Member 3: 42 of 42; Member 4: 21 of 21), so no information was lost. The
+earlier PostgreSQL copy of this package gave row-for-row identical query
+results; it is kept only in the git history. Conversion rules and the two
+real bugs the first SQL Server run found are in the problems log (entries
+2, 5, 6, 7).
 
 ## Contents — the four core deliverables plus the bonus
 
 | Folder | Deliverable |
 |---|---|
 | `01-solution-document/` | **Deliverable 1 — Solution document** (DOCX + PDF): problem in own words, client questions and assumptions, difficult cases, entity definitions, relationships in two sentences, design decisions with rejected alternatives, logical model, normalization, data and query results, problems log summary, extras and limits |
-| `02-database-design/` | **Deliverable 2 — Database design**: conceptual E-R diagram (Crow's Foot and Chen PNG + editable draw.io), logical model in relational notation (3NF, PK/FK marked), normalization steps for two raw forms, runnable DDL with keys and constraints (PostgreSQL + SQL Server), constraint tests |
-| `03-problems-log/` | **Deliverable 3 — Problems faced**: log of 5 real problems (what went wrong, why, how we fixed it, what we learned; entry 5 still open with the reason explained) |
+| `02-database-design/` | **Deliverable 2 — Database design**: conceptual E-R diagram (Crow's Foot and Chen PNG + editable draw.io), logical model in relational notation (3NF, PK/FK marked), normalization steps for two raw forms, runnable SQL Server DDL with keys and constraints, constraint tests |
+| `03-problems-log/` | **Deliverable 3 — Problems faced**: log of 7 real problems (what went wrong, why, how we fixed it, what we learned) |
 | `04-data-and-queries/` | **Deliverable 4 — Data and queries**: integrated sample data (main tables 15–38 rows, including awkward and negative cases), 10 SQL queries + Q2b with results, saved outputs, query documentation |
 | `05-bonus-system-design/` | **Deliverable 5 — Bonus system design** (DOCX + PDF, 6 pages): five services with table ownership for all 17 tables, architecture diagram, cross-service communication (Q2), six design patterns with class diagrams, critical-flow sequence diagram for adding a claim, roles and security; diagram PNGs included |
 | `presentation/` | Unified 8-slide presentation (PPTX + PDF) in the official order, with speaker notes |
-| `verification/` | Script that reproduces the saved PostgreSQL outputs from this package |
+| `06-project-report/` | **Full project report** (DOCX + PDF): the whole workflow from the idea, client questions and diagrams to each member's work, the database, the queries, the bonus and the problems |
+| `verification/` | `run_sqlserver.py`: reproduces and checks the saved SQL Server outputs from this package |
 | `run_demo.sh` / `run_demo.ps1` | One-command run scripts |
 
 ## Run it
@@ -57,48 +58,28 @@ Order is always: **01 schema → 02 sample data → 03 queries → 04 constraint
 tests**. Re-running is safe: `01_schema.sql` drops and recreates the 17
 tables, so start from 01 every time.
 
-### PostgreSQL (submitted version — pgAdmin or psql)
-
-In pgAdmin: create a database (e.g. `museum_provenance`), open the Query
-Tool, and execute in order:
-`02-database-design/postgresql/01_schema.sql`,
-`04-data-and-queries/postgresql/02_sample_data.sql`,
-`04-data-and-queries/postgresql/03_queries.sql`,
-`02-database-design/postgresql/04_constraint_tests.sql`.
-
-With psql (from this folder):
-
-```bash
-createdb museum_provenance
-psql -v ON_ERROR_STOP=1 -d museum_provenance -f 02-database-design/postgresql/01_schema.sql
-psql -v ON_ERROR_STOP=1 -d museum_provenance -f 04-data-and-queries/postgresql/02_sample_data.sql
-psql -v ON_ERROR_STOP=1 -d museum_provenance -f 04-data-and-queries/postgresql/03_queries.sql -o 04-data-and-queries/outputs/query_results_postgresql.txt
-psql -d museum_provenance -f 02-database-design/postgresql/04_constraint_tests.sql
-```
-
-Or one command: `./run_demo.sh postgresql`
-
-### SQL Server (equivalent alternative — SSMS or sqlcmd)
-
 In SSMS: create/select a dedicated database (e.g. `MuseumProvenanceDB`),
 then open and execute in order:
-`02-database-design/sqlserver/01_schema.sql`,
-`04-data-and-queries/sqlserver/02_sample_data.sql`,
-`04-data-and-queries/sqlserver/03_queries.sql`,
-`02-database-design/sqlserver/04_constraint_tests.sql`.
+`02-database-design/01_schema.sql`,
+`04-data-and-queries/02_sample_data.sql`,
+`04-data-and-queries/03_queries.sql`,
+`02-database-design/04_constraint_tests.sql`.
 
-With sqlcmd (from this folder):
+With sqlcmd (from this folder; `-I` turns QUOTED_IDENTIFIER on, `-b` stops on the first error):
 
 ```powershell
-sqlcmd -S localhost -E -d MuseumProvenanceDB -i 02-database-design\sqlserver\01_schema.sql
-sqlcmd -S localhost -E -d MuseumProvenanceDB -i 04-data-and-queries\sqlserver\02_sample_data.sql
-sqlcmd -S localhost -E -d MuseumProvenanceDB -i 04-data-and-queries\sqlserver\03_queries.sql -o 04-data-and-queries\outputs\query_results_sqlserver.txt
-sqlcmd -S localhost -E -d MuseumProvenanceDB -i 02-database-design\sqlserver\04_constraint_tests.sql
+sqlcmd -S localhost -E -C -Q "IF DB_ID('MuseumProvenanceDB') IS NULL CREATE DATABASE MuseumProvenanceDB"
+sqlcmd -S localhost -E -C -I -b -d MuseumProvenanceDB -i 02-database-design\01_schema.sql
+sqlcmd -S localhost -E -C -I -b -d MuseumProvenanceDB -i 04-data-and-queries\02_sample_data.sql
+sqlcmd -S localhost -E -C -I -b -W -d MuseumProvenanceDB -i 04-data-and-queries\03_queries.sql -o 04-data-and-queries\outputs\query_results_sqlcmd.txt
+sqlcmd -S localhost -E -C -I -b -d MuseumProvenanceDB -i 02-database-design\04_constraint_tests.sql
 ```
 
-Or one command: `.\run_demo.ps1 -Dialect sqlserver`
+Or one command: `.\run_demo.ps1` (Windows; `-Server` and `-Database` are optional)
+or `./run_demo.sh`. Full automatic check with pass/fail per item:
+`python verification\run_sqlserver.py` (needs ODBC Driver 17/18 for SQL Server and `pip install pyodbc`).
 
-## Expected results (both dialects)
+## Expected results
 
 | Query | Rows | Headline |
 |---|---|---|

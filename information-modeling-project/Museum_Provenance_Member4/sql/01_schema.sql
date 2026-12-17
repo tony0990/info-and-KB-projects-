@@ -1,9 +1,13 @@
--- Member 4 TEST schema (postgresql): the tables Member 4's queries need, following the
+-- Member 4 TEST schema (SQL Server): the tables Member 4's queries need, following the
 -- team's logical model (member1/diagrams/logical_model.dbml) and Anthony's column names.
 -- This is NOT Member 5's 01_schema.sql and NOT the team database. Exhibition, loan,
 -- restoration-subtype and location tables are omitted because Q3/Q5/Q9/Q10 do not need them.
 -- SOURCE and CLAIM are complete here (reliability, wording, page_ref, target constraint),
 -- unlike reduced fixtures that cannot run Q9/Q10.
+-- SQL Server (T-SQL) version: converted from the PostgreSQL original for the team's common DBMS.
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
 
 CREATE TABLE party (
   party_id INT PRIMARY KEY,
@@ -14,7 +18,7 @@ CREATE TABLE party (
 
 CREATE TABLE museum_object (
   object_id INT PRIMARY KEY,
-  accession_no VARCHAR(20) UNIQUE,
+  accession_no VARCHAR(20),
   title VARCHAR(160) NOT NULL,
   parent_object_id INT,
   CONSTRAINT fk_object_parent FOREIGN KEY (parent_object_id)
@@ -22,15 +26,16 @@ CREATE TABLE museum_object (
   CONSTRAINT chk_object_not_own_part
     CHECK (parent_object_id IS NULL OR parent_object_id <> object_id)
 );
+CREATE UNIQUE INDEX ux_museum_object_accession_no ON museum_object(accession_no) WHERE accession_no IS NOT NULL;
 
-CREATE TABLE event (
+CREATE TABLE [event] (
   event_id INT PRIMARY KEY,
   object_id INT NOT NULL,
   event_type VARCHAR(12) NOT NULL
     CONSTRAINT chk_event_type CHECK (event_type IN ('ACQUISITION','LOAN','RESTORATION')),
   year_from INT,
   year_to INT,
-  notes TEXT,
+  notes NVARCHAR(MAX),
   CONSTRAINT chk_event_year_range
     CHECK (year_from IS NULL OR year_to IS NULL OR year_from <= year_to),
   CONSTRAINT uq_event_id_object UNIQUE (event_id, object_id),
@@ -46,10 +51,10 @@ CREATE TABLE ownership_period (
   start_to INT,
   end_from INT,
   end_to INT,
-  is_ongoing BOOLEAN NOT NULL DEFAULT FALSE,
+  is_ongoing BIT NOT NULL DEFAULT 0,
   certainty VARCHAR(10),
-  start_event_id INT UNIQUE,
-  end_event_id INT UNIQUE,
+  start_event_id INT,
+  end_event_id INT,
   CONSTRAINT chk_period_start_range
     CHECK (start_from IS NULL OR start_to IS NULL OR start_from <= start_to),
   CONSTRAINT chk_period_end_range
@@ -59,7 +64,7 @@ CREATE TABLE ownership_period (
   CONSTRAINT chk_period_core
     CHECK (start_to IS NULL OR end_from IS NULL OR start_to <= end_from),
   CONSTRAINT chk_period_ongoing
-    CHECK (NOT is_ongoing OR (end_from IS NULL AND end_to IS NULL AND end_event_id IS NULL)),
+    CHECK (is_ongoing = 0 OR (end_from IS NULL AND end_to IS NULL AND end_event_id IS NULL)),
   CONSTRAINT chk_period_certainty
     CHECK (certainty IS NULL OR certainty IN ('CERTAIN','PROBABLE','POSSIBLE','DOUBTFUL')),
   CONSTRAINT chk_period_events_differ
@@ -70,12 +75,14 @@ CREATE TABLE ownership_period (
     REFERENCES party (party_id),
   -- A period's start/end event must concern the same object (composite FK).
   CONSTRAINT fk_period_start_event FOREIGN KEY (start_event_id, object_id)
-    REFERENCES event (event_id, object_id),
+    REFERENCES [event] (event_id, object_id),
   CONSTRAINT fk_period_end_event FOREIGN KEY (end_event_id, object_id)
-    REFERENCES event (event_id, object_id)
+    REFERENCES [event] (event_id, object_id)
 );
+CREATE UNIQUE INDEX ux_ownership_period_start_event_id ON ownership_period(start_event_id) WHERE start_event_id IS NOT NULL;
+CREATE UNIQUE INDEX ux_ownership_period_end_event_id ON ownership_period(end_event_id) WHERE end_event_id IS NOT NULL;
 
-CREATE TABLE source (
+CREATE TABLE [source] (
   source_id INT PRIMARY KEY,
   title VARCHAR(200) NOT NULL,
   source_type VARCHAR(12)
@@ -105,7 +112,7 @@ CREATE TABLE claim (
   confidence VARCHAR(10) NOT NULL
     CONSTRAINT chk_claim_confidence
     CHECK (confidence IN ('CERTAIN','PROBABLE','POSSIBLE','DOUBTFUL')),
-  wording TEXT,
+  wording NVARCHAR(MAX),
   page_ref VARCHAR(40),
   -- Exactly one target: an OWNERSHIP claim names an owner and no event;
   -- an EVENT claim dates an event and names no owner. Both or neither is rejected.
@@ -123,14 +130,14 @@ CREATE TABLE claim (
   CONSTRAINT chk_claim_core
     CHECK (start_to IS NULL OR end_from IS NULL OR start_to <= end_from),
   CONSTRAINT fk_claim_source FOREIGN KEY (source_id)
-    REFERENCES source (source_id),
+    REFERENCES [source] (source_id),
   CONSTRAINT fk_claim_object FOREIGN KEY (object_id)
     REFERENCES museum_object (object_id),
   CONSTRAINT fk_claim_owner FOREIGN KEY (owner_party_id)
     REFERENCES party (party_id),
   -- An EVENT claim must date an event of the same object it is about.
   CONSTRAINT fk_claim_event_same_object FOREIGN KEY (event_id, object_id)
-    REFERENCES event (event_id, object_id)
+    REFERENCES [event] (event_id, object_id)
 );
 
 CREATE TABLE period_evidence (

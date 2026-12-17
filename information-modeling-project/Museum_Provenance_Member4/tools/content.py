@@ -176,4 +176,4 @@ DRILLS = [
 
 AI_NOTE = ("AI tools were used as drafting and review aids during preparation. "
            "All design decisions were checked against the team model, and the queries "
-           "were executed on Member 4's test data (21 of 21 tests passed on PostgreSQL 16).")
+           "were executed on Member 4's test data (21 of 21 tests passed on SQL Server 2022).")

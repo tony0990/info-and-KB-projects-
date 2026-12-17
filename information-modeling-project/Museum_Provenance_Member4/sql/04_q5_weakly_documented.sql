@@ -4,6 +4,11 @@
 -- PROBABLE: either it has no evidence at all, or its only support is
 -- POSSIBLE / DOUBTFUL. NOT EXISTS keeps periods with no evidence rows.
 -- =====================================================================
+-- SQL Server (T-SQL) version: converted from the PostgreSQL original for the team's common DBMS.
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 SELECT p.period_id, o.accession_no, o.title,
        owner.name AS owner, p.start_from, p.start_to,
        p.end_from, p.end_to, p.is_ongoing, p.certainty

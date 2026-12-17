@@ -1,4 +1,9 @@
 -- Member 2 awkward-case rows, for Member 6 to merge into 02_sample_data.sql (renumber IDs if they clash).
+-- SQL Server (T-SQL) version: converted from the SQLite original for the team's common DBMS.
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 INSERT INTO location VALUES
 (1,'Egypt','COUNTRY',NULL),(2,'Cairo','CITY',1),(3,'Museum X site','SITE',2),
 (4,'Main building','BUILDING',3),(5,'Gallery 4','ROOM',4),
@@ -26,7 +31,7 @@ INSERT INTO exhibition VALUES
 (501,'Cairo Faces','2026-01-10','2026-03-01',3,104),
 (502,'Alexandria Faces','2026-04-01','2026-05-15',7,104),
 (503,'Luxor Faces','2026-06-01','2026-07-15',8,NULL);
-INSERT INTO event VALUES
+INSERT INTO [event] VALUES
 (1001,20,'LOAN',2026,2026,9,'Touring loan'),
 (1002,20,'LOAN',2026,2026,9,'Research loan with no exhibition');
 INSERT INTO loan (event_id, lender_id, borrower_id, insurance_value) VALUES

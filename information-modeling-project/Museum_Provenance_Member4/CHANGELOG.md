@@ -13,9 +13,10 @@
 | Evidence could link a claim to a period of a different object. | No single-table CHECK can see both objects. | Integrity check C1 in `07_integrity_checks.sql` (must return 0 rows), alongside target/range/scale checks. |
 | Overlapping date ranges looked like disagreement in Q10. | "1935" and "1935-1937" can both be true; reporting them cries wolf. | Q10 reports only disjoint ranges. Claim 16 is the negative test. |
 
-Evidence: `tests/run_tests.py` on PostgreSQL 16, 21 of 21 passed, including the
-negative cases above. PostgreSQL only, matching the team's logical model; an
-earlier MariaDB copy was removed so there is one dialect to keep correct.
+Evidence: `tests/run_tests.py` on SQL Server 2022, 21 of 21 passed, including the
+negative cases above (first run on PostgreSQL 16, also 21 of 21).
+
+| The team used several SQL dialects (SQL Server, PostgreSQL, MariaDB, SQLite). | One common DBMS is needed for the demo and the final package. | All scripts converted to SQL Server T-SQL: `[source]`/`[event]` quoted, BOOLEAN -> BIT, GREATEST/LEAST -> CASE (works on SQL Server 2016+), UNIQUE on nullable columns -> filtered unique indexes (SQL Server allows only one NULL in a UNIQUE constraint). Re-run: 21 of 21 passed. |
 
 ## Alignment with Members 1-3
 

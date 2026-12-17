@@ -1,8 +1,8 @@
 # Member 4 test cases and results
 
-Executed on PostgreSQL 16 against the Member 4 test fixture (`tests/run_tests.py`,
-throwaway database). These are fixture results, not integration results
-on the team database. PostgreSQL only, matching the team's logical model.
+Executed on Microsoft SQL Server 2022 (RTM-GDR) (KB5136059) - 16.0.1230.4 (X64) against the Member 4 test fixture (`tests/run_tests.py`,
+fresh test database m4_test). These are fixture results, not integration results
+on the team database. SQL Server is the team's common DBMS.
 
 **21 of 21 passed.**
 
@@ -29,8 +29,3 @@ on the team database. PostgreSQL only, matching the team's logical model.
 | N10 | Evidence stance outside SUPPORTS/CONTRADICTS | rejected | rejected | Pass |
 | N11 | Claim from a source that does not exist | rejected | rejected | Pass |
 | N12 | Ongoing period with an end year | rejected | rejected | Pass |
-
-Negative cases matter as much as positive ones: the same-year handover (Q3-N1),
-claim 11 (Q3-N2), the same-owner pair (Q3-N3) and the overlapping
-date range (Q10-N1) must NOT appear, and they do not.
-Raw query output is saved in `query_output_postgresql.txt`.

@@ -3,6 +3,11 @@
   Run in the project database after 01_schema.sql. Every marked INSERT must fail.
   The setup and test rows are rolled back at the end; no permanent data is added.
 */
+
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 SET NOCOUNT ON;
 SET XACT_ABORT OFF;
 

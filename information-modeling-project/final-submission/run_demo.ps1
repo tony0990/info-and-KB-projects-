@@ -1,31 +1,26 @@
-# Run the Museum Provenance demo end to end on Windows.
-# Usage: .\run_demo.ps1 -Dialect sqlserver    (SSMS/sqlcmd machines)
-#        .\run_demo.ps1 -Dialect postgresql   (needs psql on PATH)
+# Run the Museum Provenance demo end to end on SQL Server (Windows).
+# Usage: .\run_demo.ps1                      (localhost, Windows login)
+#        .\run_demo.ps1 -Server ".\SQLEXPRESS" -Database MuseumProvenanceDB
+# Needs sqlcmd (comes with SSMS / SQL Server). -I turns QUOTED_IDENTIFIER on,
+# -b stops on the first error, -C trusts the local server certificate.
 param(
-    [ValidateSet("sqlserver", "postgresql")]
-    [string]$Dialect = "sqlserver",
-    [string]$Database = ""
+    [string]$Server = "localhost",
+    [string]$Database = "MuseumProvenanceDB"
 )
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
-
-if ($Dialect -eq "sqlserver") {
-    if (-not $Database) { $Database = "MuseumProvenanceDB" }
-    sqlcmd -S localhost -E -d $Database -i "02-database-design\sqlserver\01_schema.sql"
-    sqlcmd -S localhost -E -d $Database -i "04-data-and-queries\sqlserver\02_sample_data.sql"
-    sqlcmd -S localhost -E -d $Database -i "04-data-and-queries\sqlserver\03_queries.sql" `
-        -o "04-data-and-queries\outputs\query_results_sqlserver.txt"
-    sqlcmd -S localhost -E -d $Database -i "02-database-design\sqlserver\04_constraint_tests.sql"
-    Write-Host "Done. Compare outputs\query_results_sqlserver.txt with the saved"
-    Write-Host "outputs\query_results.txt - they must match row for row."
-} else {
-    if (-not $Database) { $Database = "museum_provenance" }
-    createdb $Database 2>$null
-    psql -v ON_ERROR_STOP=1 -d $Database -f "02-database-design/postgresql/01_schema.sql"
-    psql -v ON_ERROR_STOP=1 -d $Database -f "04-data-and-queries/postgresql/02_sample_data.sql"
-    psql -v ON_ERROR_STOP=1 -d $Database -f "04-data-and-queries/postgresql/03_queries.sql" `
-        -o "04-data-and-queries/outputs/query_results_postgresql.txt"
-    psql -d $Database -f "02-database-design/postgresql/04_constraint_tests.sql"
-    Write-Host "Done. Compare outputs\query_results_postgresql.txt with the saved"
-    Write-Host "outputs\query_results.txt - they must match row for row."
+function Invoke-Step([string]$File, [string]$Out = "") {
+    $sqlArgs = @("-S", $Server, "-E", "-C", "-I", "-b", "-W", "-d", $Database, "-i", $File)
+    if ($Out) { $sqlArgs += @("-o", $Out) }
+    & sqlcmd @sqlArgs
+    if ($LASTEXITCODE -ne 0) { throw "sqlcmd failed on $File" }
 }
+& sqlcmd -S $Server -E -C -b -Q "IF DB_ID(N'$Database') IS NULL CREATE DATABASE [$Database];"
+if ($LASTEXITCODE -ne 0) { throw "could not create database $Database" }
+Invoke-Step "02-database-design\01_schema.sql"
+Invoke-Step "04-data-and-queries\02_sample_data.sql"
+Invoke-Step "04-data-and-queries\03_queries.sql" "04-data-and-queries\outputs\query_results_sqlcmd.txt"
+Invoke-Step "02-database-design\04_constraint_tests.sql"
+Write-Host "Done. Query output: 04-data-and-queries\outputs\query_results_sqlcmd.txt"
+Write-Host "It must match outputs\query_results.txt row for row."
+Write-Host "Full automatic check: python verification\run_sqlserver.py"

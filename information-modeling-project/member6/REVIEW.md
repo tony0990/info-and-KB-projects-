@@ -1,5 +1,7 @@
 # Review of the team repository — Museum Provenance (Idea 4)
 
+> **Update (final integration):** this review was written before the team chose one DBMS. The team has since made **SQL Server** the common database: every member's SQL was converted to T-SQL and re-run (see `../final-submission/03-problems-log/problems_log.md`, entries 2, 5, 6, 7). Recommendations below about two dialects are kept as history.
+
 Scope: `information-modeling-project/` as cloned (read-only). Folders for
 Members 1, 2, 3, 4, 5 exist; **there was no Member 6 folder** — this
 package is it. Each member worked on a small test fixture to prove

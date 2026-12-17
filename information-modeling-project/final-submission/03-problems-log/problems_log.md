@@ -4,10 +4,9 @@ Requirement: at least 5 real problems; for each, what went wrong, why,
 how we fixed it, and what we learned. An unsolved problem is welcome if
 we explain why.
 
-> The five entries below are the team's documented problems log.
-> Entry 5 is still open until the SQL Server folder is run once on the
-> demo laptop; it is included as an unsolved problem with the reason
-> explained, as the brief allows.
+> The entries below are the team's documented problems log. Entry 5
+> (no SQL Server to verify the T-SQL version) was open at first and is
+> now closed; entries 6 and 7 are the problems that final run found.
 
 ---
 
@@ -46,12 +45,15 @@ were the right way to work in parallel, but nobody owned the seam
 between them until integration.
 
 **How we fixed it:** Member 6 merged all fixtures into one integrated
-dataset on Member 5's schema (the only complete one) and shipped it in
-two dialects generated from a single canonical source: `sqlserver/`
-(T-SQL, Member 5's schema unchanged) and `postgresql/` (faithful
-translation). Queries were rewritten in widely compatible form (CASE
-instead of GREATEST/LEAST, recursive CTE per dialect). The PostgreSQL
-folder was executed end to end; results are saved in `04-data-and-queries/outputs/`.
+dataset on Member 5's schema (the only complete one), generated from a
+single canonical source. Queries were rewritten in widely compatible
+form (CASE instead of GREATEST/LEAST, plain recursive CTE). At first the
+package shipped two dialects (T-SQL and a PostgreSQL translation); in
+the final integration the team made **SQL Server the one common DBMS**:
+every member's scripts (Member 2's SQLite, Member 3's PostgreSQL and
+MariaDB, Member 4's PostgreSQL, Member 6's PostgreSQL copy) were
+converted to T-SQL and re-run, with the same results as before. The
+saved outputs in `04-data-and-queries/outputs/` come from SQL Server 2022.
 
 **What we learned:** "my part passes its tests" is not "the project
 runs". The DBMS decision belongs in week 1, and integration needs an
@@ -100,7 +102,7 @@ were merged the same way, adapted to Member 5's column shapes.
 test. Renumber and rename deliberately, and write down which role each
 row plays.
 
-## 5. Member 6 — No SQL Server available to verify the T-SQL folder
+## 5. Member 6 — No SQL Server available to verify the T-SQL folder (closed)
 
 **What went wrong:** the build machine has no SQL Server, PostgreSQL or
 Docker installed, so the `sqlserver/` folder could not be executed
@@ -111,14 +113,54 @@ laptop has SSMS.
 machine (8/8 PASS, output saved in the repo), but that environment was
 not available during integration.
 
-**How we fixed it (partially — still open):** the PostgreSQL twin was
-executed for real (throwaway server via `pip install pgserver`), and
-both folders are generated from one canonical dataset/query source so
-the logic cannot drift. The T-SQL uses only widely compatible
-constructs. **Still to do:** one full run of `sqlserver/` on the demo
-laptop before the discussion, compared row by row against
-`outputs/query_results.txt`. This entry stays open until that run is
-saved.
+**How we fixed it:** first the PostgreSQL twin was executed (throwaway
+server via `pip install pgserver`) while the T-SQL waited. Then the
+whole package was run on **SQL Server 2022** (`verification/run_sqlserver.py`):
+17 row counts, Q1–Q10 + Q2b, 4 integrity checks, 12 negative-case checks
+and the 8 constraint tests — **30 of 30 checks passed**, and every result
+row is identical to the earlier PostgreSQL run (only `is_ongoing` shows
+1/0 instead of true/false). That run found problem 6 below.
 
 **What we learned:** a dual-dialect package is only as verified as its
 least-tested side; say so in the README instead of implying both ran.
+
+## 6. Integration — The schema failed under sqlcmd (QUOTED_IDENTIFIER)
+
+**What went wrong:** the first real run of the T-SQL schema with
+`sqlcmd` stopped at `CREATE UNIQUE INDEX ux_museum_object_accession ...
+WHERE accession_no IS NOT NULL` with error 1934 ("SET options have
+incorrect settings: 'QUOTED_IDENTIFIER'"), so every later table was
+missing and the sample data failed with "Invalid object name 'dbo.source'".
+
+**Why:** filtered unique indexes need `QUOTED_IDENTIFIER ON`. SSMS turns
+it on by default, but `sqlcmd` does not. Member 5 had run the schema in
+SSMS, so the problem never showed.
+
+**How we fixed it:** every T-SQL file now starts with
+`SET ANSI_NULLS ON; SET QUOTED_IDENTIFIER ON; GO`, and the run scripts
+call `sqlcmd -I`. The same files now run identically in SSMS, sqlcmd and
+Python (pyodbc).
+
+**What we learned:** "it ran on my machine" depends on the tool's hidden
+defaults; test the exact command the demo will use.
+
+## 7. Integration — UNIQUE on a nullable column behaves differently
+
+**What went wrong:** converting Member 2's and Member 3's test schemas,
+`accession_no VARCHAR(20) UNIQUE` failed on SQL Server as soon as a
+second fragment without an accession number was inserted (the statue
+arm and the vase part 3 both have none), and `start_event_id INT UNIQUE`
+would block a second period with an unknown start event.
+
+**Why:** PostgreSQL, MariaDB and SQLite allow many NULLs in a UNIQUE
+column; SQL Server treats NULL as a value and allows only one.
+
+**How we fixed it:** these became filtered unique indexes
+(`CREATE UNIQUE INDEX ... WHERE col IS NOT NULL`) — the pattern Member 5
+had already used in the team schema. Member 2's tests then gave the same
+results as on SQLite, Member 3 passed 42 of 42 and Member 4 21 of 21.
+
+**What we learned:** the meaning of a constraint can change between
+DBMSs even when the syntax is accepted; the business rule ("unique when
+known") has to be written down and tested with two unknowns.
+

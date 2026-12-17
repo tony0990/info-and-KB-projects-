@@ -1,12 +1,14 @@
 Museum Provenance - constraint tests (8 statements that must fail)
-Produced by an actual run on PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit
-File: 02-database-design/postgresql/04_constraint_tests.sql (PostgreSQL translation of Member 5's tests; the sqlserver/ folder keeps Member 5's original, whose saved output shows the same 8 PASS lines on SQL Server).
+Produced by an actual run on Microsoft SQL Server 2022 (RTM-GDR) (KB5136059) - 16.0.1230.4 (X64)
+File: 02-database-design/04_constraint_tests.sql (Member 5). All test rows are rolled back.
 
-NOTICE:  PASS 1 - subtype type enforced: insert or update on table "person" violates foreign key constraint "fk_person_party"
-NOTICE:  PASS 2 - event year range enforced: new row for relation "event" violates check constraint "ck_event_year_range"
-NOTICE:  PASS 3 - event subtype FK enforced: insert or update on table "acquisition" violates foreign key constraint "fk_acquisition_event_type"
-NOTICE:  PASS 4 - recursive self-parent check enforced: new row for relation "museum_object" violates check constraint "ck_object_not_own_part"
-NOTICE:  PASS 5 - claim target check enforced: new row for relation "claim" violates check constraint "ck_claim_target"
-NOTICE:  PASS 6 - ongoing period check enforced: new row for relation "ownership_period" violates check constraint "ck_period_ongoing"
-NOTICE:  PASS 7 - confidence check enforced: new row for relation "ownership_period" violates check constraint "ck_period_certainty"
-NOTICE:  PASS 8 - unique start event enforced: duplicate key value violates unique constraint "ux_period_start_event"
+PASS 1 - subtype type enforced: The INSERT statement conflicted with the FOREIGN KEY constraint "fk_person_party". The conflict occurred in database "MuseumProvenanceDB", table "dbo.party".
+PASS 2 - event year range enforced: The INSERT statement conflicted with the CHECK constraint "ck_event_year_range". The conflict occurred in database "MuseumProvenanceDB", table "dbo.event".
+PASS 3 - event subtype FK enforced: The INSERT statement conflicted with the FOREIGN KEY constraint "fk_acquisition_event_type". The conflict occurred in database "MuseumProvenanceDB", table "dbo.event".
+PASS 4 - recursive self-parent check enforced: The UPDATE statement conflicted with the CHECK constraint "ck_object_not_own_part". The conflict occurred in database "MuseumProvenanceDB", table "dbo.museum_object".
+PASS 5 - claim target check enforced: The INSERT statement conflicted with the CHECK constraint "ck_claim_target". The conflict occurred in database "MuseumProvenanceDB", table "dbo.claim".
+PASS 6 - ongoing period check enforced: The INSERT statement conflicted with the CHECK constraint "ck_period_ongoing". The conflict occurred in database "MuseumProvenanceDB", table "dbo.ownership_period".
+PASS 7 - confidence check enforced: The INSERT statement conflicted with the CHECK constraint "ck_period_certainty". The conflict occurred in database "MuseumProvenanceDB", table "dbo.ownership_period", column 'certainty'.
+PASS 8 - unique start event enforced: Cannot insert duplicate key row in object 'dbo.ownership_period' with unique index 'ux_period_start_event'. The duplicate key value is (99003).
+
+8 of 8 rejected as expected.

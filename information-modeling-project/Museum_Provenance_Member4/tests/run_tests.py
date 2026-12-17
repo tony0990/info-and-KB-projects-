@@ -1,17 +1,18 @@
 """Member 4 query and constraint tests.
 
-Runs the PostgreSQL scripts in sql/ against a throwaway
-PostgreSQL instance and checks Q3, Q5, Q9, Q10, the integrity checks,
-and a set of inserts that must be rejected.
+Runs the SQL Server (T-SQL) scripts in sql/ against a fresh test database
+(m4_test, dropped and recreated) and checks Q3, Q5, Q9, Q10, the integrity
+checks, and a set of inserts that must be rejected.
 
-Requirements: pip install pgserver psycopg2-binary
-(PostgreSQL only, matching the team's logical model.)
+Requirements: SQL Server 2016+ (Express is fine), ODBC Driver 17/18 for
+SQL Server, pip install pyodbc. SQL Server is the team's common DBMS.
 
-Usage: python tests/run_tests.py
-Writes tests/results.json and tests/query_output_postgresql.txt.
+Usage: python tests/run_tests.py [--server localhost]
+Writes tests/results.json, tests/query_output_sqlserver.txt and tests/TEST_RESULTS.md.
 """
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -34,28 +35,42 @@ def record(test_id, scenario, expected, actual, passed):
 
 def main():
     try:
-        import pgserver
-        import psycopg2
+        import pyodbc
     except ImportError:
-        sys.exit("Install the test dependencies first: pip install pgserver psycopg2-binary")
+        sys.exit("Install the test dependency first: pip install pyodbc")
+    server = sys.argv[sys.argv.index("--server") + 1] if "--server" in sys.argv else "localhost"
+    drv = sorted(d for d in pyodbc.drivers() if "ODBC Driver" in d and "SQL Server" in d)[-1]
 
-    server = pgserver.get_server("/tmp/member4_pg_test")
-    conn = psycopg2.connect(server.get_uri())
-    conn.autocommit = True
+    def connect(db):
+        return pyodbc.connect(f"DRIVER={{{drv}}};SERVER={server};DATABASE={db};"
+                              "Trusted_Connection=yes;TrustServerCertificate=yes;", autocommit=True)
+
+    # Fresh fixture: drop and recreate the test database, then schema + data.
+    master = connect("master")
+    master.cursor().execute("IF DB_ID('m4_test') IS NOT NULL BEGIN ALTER DATABASE m4_test SET SINGLE_USER "
+                            "WITH ROLLBACK IMMEDIATE; DROP DATABASE m4_test; END; CREATE DATABASE m4_test;")
+    master.close()
+    conn = connect("m4_test")
     cur = conn.cursor()
+    version = cur.execute("SELECT @@VERSION").fetchone()[0].splitlines()[0].strip()
 
-    # Fresh fixture: drop in reverse FK order, then schema + data.
-    cur.execute("""
-        DROP TABLE IF EXISTS period_evidence, claim, source,
-          ownership_period, event, museum_object, party CASCADE;
-    """)
-    for name in ("01_schema.sql", "02_test_data.sql"):
-        cur.execute(open(os.path.join(PG, name)).read())
+    def batches(name):
+        text = open(os.path.join(PG, name), encoding="utf-8").read()
+        return [b for b in re.split(r"(?im)^\s*GO\s*;?\s*$", text) if b.strip()]
 
     def run_file(name):
-        cur.execute(open(os.path.join(PG, name)).read())
-        cols = [d.name for d in cur.description] if cur.description else []
-        return cols, cur.fetchall()
+        cols, rows = [], []
+        for b in batches(name):
+            cur.execute(b)
+            while True:
+                if cur.description:
+                    cols, rows = [d[0] for d in cur.description], [tuple(r) for r in cur.fetchall()]
+                if not cur.nextset():
+                    break
+        return cols, rows
+
+    for name in ("01_schema.sql", "02_test_data.sql"):
+        run_file(name)
 
     output_lines = []
 
@@ -63,7 +78,7 @@ def main():
         output_lines.append(f"== {title} ==")
         output_lines.append(" | ".join(cols))
         for r in rows:
-            output_lines.append(" | ".join("" if v is None else str(v) for v in r))
+            output_lines.append(" | ".join("" if v is None else ("1" if v is True else "0" if v is False else str(v)) for v in r))
         output_lines.append("")
 
     # ---- Q3: contradicting claim pairs -------------------------------------
@@ -114,6 +129,7 @@ def main():
     # ---- Integrity checks: every statement must return 0 rows ----------------
     sql = open(os.path.join(PG, "07_integrity_checks.sql")).read()
     statements = [s.strip() for s in sql.split(";") if "SELECT" in s.upper()]
+    statements = ["\n".join(l for l in s.splitlines() if l.strip().upper() != "GO") for s in statements]
     # Strip comment lines so each statement is executable on its own.
     cleaned = []
     for s in statements:
@@ -139,7 +155,7 @@ def main():
         ("N04", "Confidence outside the 4-level scale",
          "INSERT INTO claim VALUES (904,1,1,'OWNERSHIP',2,NULL,1930,1930,1940,1940,'SURELY',NULL,NULL)"),
         ("N05", "Reliability outside HIGH/MEDIUM/LOW",
-         "INSERT INTO source VALUES (901,'Bad source','BOOK',NULL,2000,NULL,'VERY')"),
+         "INSERT INTO [source] VALUES (901,'Bad source','BOOK',NULL,2000,NULL,'VERY')"),
         ("N06", "Inverted claim start range (start_from > start_to)",
          "INSERT INTO claim VALUES (905,1,1,'OWNERSHIP',2,NULL,1940,1930,1950,1950,'PROBABLE',NULL,NULL)"),
         ("N07", "Impossible core (start_to > end_from)",
@@ -153,7 +169,7 @@ def main():
         ("N11", "Claim from a source that does not exist",
          "INSERT INTO claim VALUES (908,999,1,'OWNERSHIP',2,NULL,1930,1930,1940,1940,'PROBABLE',NULL,NULL)"),
         ("N12", "Ongoing period with an end year",
-         "INSERT INTO ownership_period VALUES (901,1,6,2020,2020,2025,2025,TRUE,'CERTAIN',NULL,NULL)"),
+         "INSERT INTO ownership_period VALUES (901,1,6,2020,2020,2025,2025,1,'CERTAIN',NULL,NULL)"),
     ]
     for test_id, scenario, stmt in negatives:
         try:
@@ -167,11 +183,19 @@ def main():
 
     with open(os.path.join(TESTS, "results.json"), "w") as f:
         json.dump({"passed": passed, "total": len(results), "results": results}, f, indent=2)
-    with open(os.path.join(TESTS, "query_output_postgresql.txt"), "w") as f:
-        f.write("\n".join(output_lines))
+    with open(os.path.join(TESTS, "query_output_sqlserver.txt"), "w", encoding="utf-8") as f:
+        f.write(f"Member 4 query output on {version}\n\n" + "\n".join(output_lines))
+    md = ["# Member 4 test cases and results", "",
+          f"Executed on {version} against the Member 4 test fixture (`tests/run_tests.py`,",
+          "fresh test database m4_test). These are fixture results, not integration results",
+          "on the team database. SQL Server is the team's common DBMS.", "",
+          f"**{passed} of {len(results)} passed.**", "",
+          "| ID | Scenario | Expected | Actual | Status |", "|---|---|---|---|---|"]
+    md += [f"| {r['id']} | {r['scenario']} | {r['expected']} | {r['actual']} | {r['status']} |" for r in results]
+    with open(os.path.join(TESTS, "TEST_RESULTS.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(md) + "\n")
 
     conn.close()
-    server.cleanup()
     sys.exit(0 if passed == len(results) else 1)
 
 

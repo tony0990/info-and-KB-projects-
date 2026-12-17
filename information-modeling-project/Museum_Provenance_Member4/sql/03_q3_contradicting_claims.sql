@@ -15,15 +15,18 @@
 -- Only a claim with both bounds unknown (or two current owners with
 -- no end year) cannot be compared.
 -- =====================================================================
+-- SQL Server (T-SQL) version: converted from the PostgreSQL original for the team's common DBMS.
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 SELECT o.accession_no,
        a.claim_id AS claim_a, pa.name AS owner_a,
        sa.title AS source_a, a.confidence AS confidence_a,
        b.claim_id AS claim_b, pb.name AS owner_b,
        sb.title AS source_b, b.confidence AS confidence_b,
-       GREATEST(COALESCE(a.start_to, a.end_from),
-                COALESCE(b.start_to, b.end_from)) AS overlap_from,
-       LEAST(COALESCE(a.end_from, a.start_to),
-             COALESCE(b.end_from, b.start_to)) AS overlap_to
+       (CASE WHEN COALESCE(a.start_to, a.end_from) > COALESCE(b.start_to, b.end_from) THEN COALESCE(a.start_to, a.end_from) ELSE COALESCE(b.start_to, b.end_from) END) AS overlap_from,
+       (CASE WHEN COALESCE(a.end_from, a.start_to) < COALESCE(b.end_from, b.start_to) THEN COALESCE(a.end_from, a.start_to) ELSE COALESCE(b.end_from, b.start_to) END) AS overlap_to
 FROM claim a
 JOIN claim b
   ON b.object_id = a.object_id
@@ -37,8 +40,8 @@ JOIN claim b
 JOIN museum_object o ON o.object_id = a.object_id
 JOIN party pa ON pa.party_id = a.owner_party_id
 JOIN party pb ON pb.party_id = b.owner_party_id
-JOIN source sa ON sa.source_id = a.source_id
-JOIN source sb ON sb.source_id = b.source_id
+JOIN [source] sa ON sa.source_id = a.source_id
+JOIN [source] sb ON sb.source_id = b.source_id
 WHERE a.claim_type = 'OWNERSHIP'
   AND b.claim_type = 'OWNERSHIP'
 ORDER BY o.accession_no, a.claim_id, b.claim_id;

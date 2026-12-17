@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the Member 6 sample-data and query files for both dialects.
+"""Generate the Member 6 sample-data and query files (SQL Server T-SQL).
 
 One canonical dataset (below) is rendered as SQL Server T-SQL and as
 PostgreSQL, so the two demo folders hold identical data. The story is the
@@ -761,12 +761,17 @@ def render_queries(dialect):
 
 
 if __name__ == "__main__":
-    for dialect in ("sqlserver", "postgresql"):
+    # SQL Server is the team's common DBMS: only the T-SQL files are written.
+    # (render_*("postgresql") still works if a PostgreSQL copy is ever needed.)
+    set_header = "SET ANSI_NULLS ON;\nSET QUOTED_IDENTIFIER ON;\nGO\n\n"
+    for dialect in ("sqlserver",):
         for filename, text in (
                 ("02_sample_data.sql", render_data(dialect)),
                 ("03_queries.sql", render_queries(dialect))):
+            end = text.index("*/") + 2
+            text = text[:end] + "\n\n" + set_header + text[end:].lstrip("\n")
             path = ROOT / dialect / filename
-            path.write_text(text, encoding="utf-8")
+            path.write_text(text, encoding="utf-8", newline="\n")
             print(path, "written")
     for table in ORDER:
         print(table, len(DATA[table][1]))

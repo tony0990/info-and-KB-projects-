@@ -158,4 +158,4 @@ ORDER BY o.object_id;
 
 # 9. AI-use note
 
-AI assistants (Muse AI and Claude by Anthropic) were used to draft these sections, the diagrams, the slides, the test fixture, the queries and the notes, starting from the team task plan and Member 1's sections and logical model. The queries were run by the AI tool on a test fixture in SQLite. Member 2 is responsible for reviewing this material and being able to explain all of it.
+AI assistants (Muse AI and Claude by Anthropic) were used to draft these sections, the diagrams, the slides, the test fixture, the queries and the notes, starting from the team task plan and Member 1's sections and logical model. The queries were first run by the AI tool on a test fixture in SQLite, then converted to SQL Server T-SQL (the team's common DBMS) and re-run there with the same results. Member 2 is responsible for reviewing this material and being able to explain all of it.

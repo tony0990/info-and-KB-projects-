@@ -425,12 +425,12 @@ def build_pdf():
 
     story.append(P("11. Testing", s_h1))
     if passed is not None:
-        story.append(P(f"The PostgreSQL scripts were executed against the Member 4 test "
-                       f"fixture: <b>{passed} of {total} tests passed</b> on PostgreSQL "
-                       f"16 (tests/run_tests.py). The suite checks the four queries, "
+        story.append(P(f"The SQL Server (T-SQL) scripts were executed against the Member 4 test "
+                       f"fixture: <b>{passed} of {total} tests passed</b> on SQL Server "
+                       f"2022 (tests/run_tests.py). The suite checks the four queries, "
                        f"the negative cases that must not appear, the integrity checks "
-                       f"(0 rows), and 12 inserts that must be rejected. PostgreSQL "
-                       f"only, matching the team's logical model - no second dialect "
+                       f"(0 rows), and 12 inserts that must be rejected. SQL Server "
+                       f"only, the team's common DBMS - no second dialect "
                        f"copy to drift out of sync."))
     story.append(P("The fixture is invented test data built on Member 3's test rows, not the "
                    "team's final sample data, and "
@@ -588,7 +588,7 @@ def build_slides():
          "Q5  periods with no CERTAIN/PROBABLE support\n"
          "Q9  claims contradicting accepted periods, HIGH reliability first\n"
          "Q10  two disjoint dates for one event (1935 vs 1937)\n\n"
-         "Fixture: 21 of 21 tests passed (PostgreSQL 16).",
+         "Fixture: 21 of 21 tests passed (SQL Server 2022).",
          22, False, navy)
     notes(s, "Backup slide. Use only if asked to explain Q3 or the other queries.")
 

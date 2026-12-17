@@ -16,6 +16,10 @@
   recreates the tables), because these INSERTs use fixed IDs.
 */
 
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 SET NOCOUNT ON;
 BEGIN TRANSACTION;
 
